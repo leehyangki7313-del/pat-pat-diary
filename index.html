@@ -7,6 +7,7 @@
 <title>마음 그림일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
@@ -31,7 +32,7 @@
     --round:22px;
     /* 제목·버튼·날짜: 카페24 써라운드 / 본문·입력·안내: 프리텐다드 / 손글씨(교보)는 도장에만 */
     --hand:'KyoboHandwriting2025lyb', 'Cafe24Ssurround', system-ui, sans-serif;
-    --title:'Cafe24Ssurround', 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --title:'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     --body:'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -50,8 +51,17 @@
   }
   button{font-family:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
   textarea::placeholder,input::placeholder{font-family:var(--body);font-weight:400;letter-spacing:-.01em}
-  .brand,.p-title,.sheet h3.s-title,.album h2,
-  .tab-btn,.done-btn,.print-btn,.btn-main,.btn-sub,.p-add,.today-pill,.who-btn,.p-pick,.row-btns button,.close-btn{font-family:var(--title);letter-spacing:0;font-weight:normal}
+  /* 글꼴 역할: 제목·날짜·긍정확언 = 고운돋움 굵게 / 본문·칩·안내·버튼·입력칸 = 프리텐다드 */
+  .brand,.p-title,.sheet h3.s-title,.album h2,.cal-head h3{font-family:var(--title);letter-spacing:0}
+  .brand,.p-title,.sheet h3.s-title,.album h2,.cal-head h3,.date-text,.aff-tx,.card-date,.pp-who,.pp-date{
+    font-weight:700 !important;-webkit-text-stroke:.35px currentColor;paint-order:stroke fill;
+  }
+  .date-text small{-webkit-text-stroke:0}
+  .tab-btn,.done-btn,.print-btn,.btn-main,.btn-sub,.p-add,.today-pill,.who-btn,.p-pick,.row-btns button,.close-btn{font-family:var(--body);letter-spacing:-.01em;font-weight:700}
+  /* 작은 안내 문구: 조금 진하게, 자간·행간 정돈 */
+  small,.date-text small,.card .txt span,.hint-line,#picked,.save-state,.save-top{letter-spacing:-.01em;line-height:1.55}
+  .date-text small,.card .txt span{color:#5d5246}
+  .q{letter-spacing:-.015em}
   .hidden{display:none !important}
 
   /* ---------- 상단 바 ---------- */
