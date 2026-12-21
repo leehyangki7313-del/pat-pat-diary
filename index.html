@@ -159,8 +159,8 @@
     fill:none;stroke:var(--rc,#e2474b);stroke-width:4.5;stroke-linecap:round;
     stroke-dasharray:400;stroke-dashoffset:400;opacity:0;
   }
-  .chip{background:#f6f0e6;color:#5d5348}
-  .chip.on{background:var(--gbg);color:var(--gfg);font-weight:700;box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.12)}
+  .chip{background:var(--gbg,#f6f0e6);color:var(--gfg,#5d5348);font-weight:600}
+  .chip.on{background:var(--gon,var(--gbg));color:#fff;font-weight:700;box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.15)}
   .chip.on .ring path{opacity:1;animation:draw .45s ease-out forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
   .picked{margin-top:12px;font-size:17px;color:#5d5246;min-height:22px}
@@ -647,13 +647,13 @@
   const STORE_KEY = 'maeumDiary.v1';
   // 비슷한 마음끼리 묶음 (묶음마다 색이 다름). 이름은 저장된 일기와 맞아야 하니 기존 이름은 그대로 둔다.
   const EMOTION_GROUPS = [
-    {bg:'#fbe3dc', fg:'#94503f', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
-    {bg:'#fbe3dc', fg:'#94503f', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
-    {bg:'#e1eedf', fg:'#4a6b4c', list:['편안했다','홀가분했다','후련했다','궁금했다']},
-    {bg:'#dfe7f3', fg:'#4a5f86', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','불행했다']},
-    {bg:'#ebe4f2', fg:'#62507e', list:['화났다','짜증났다','분했다','미웠다','괘씸했다','싫다']},
-    {bg:'#ebe4f2', fg:'#62507e', list:['무서웠다','걱정됐다','긴장됐다','당황했다','부끄러웠다','불편했다']},
-    {bg:'#dfe7f3', fg:'#4a5f86', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
+    {bg:'#ffe1e6', fg:'#a23d55', on:'#cf4a67', ring:'#7e2a3f', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
+    {bg:'#ffe1e6', fg:'#a23d55', on:'#cf4a67', ring:'#7e2a3f', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
+    {bg:'#ffe1e6', fg:'#a23d55', on:'#cf4a67', ring:'#7e2a3f', list:['편안했다','홀가분했다','후련했다','궁금했다']},
+    {bg:'#dde8f8', fg:'#335a96', on:'#4673bd', ring:'#203c6b', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','불행했다']},
+    {bg:'#dde8f8', fg:'#335a96', on:'#4673bd', ring:'#203c6b', list:['화났다','짜증났다','분했다','미웠다','괘씸했다','싫다']},
+    {bg:'#dde8f8', fg:'#335a96', on:'#4673bd', ring:'#203c6b', list:['무서웠다','걱정됐다','긴장됐다','당황했다','부끄러웠다','불편했다']},
+    {bg:'#dde8f8', fg:'#335a96', on:'#4673bd', ring:'#203c6b', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
   ];
   const EMOTIONS = EMOTION_GROUPS.flatMap(g => g.list);
   // 처음엔 대표 감정 12개만, '더 보기'로 전부
@@ -1031,7 +1031,7 @@
     const g = emoGroup(name);
     b.style.setProperty('--gbg', g.bg); b.style.setProperty('--gfg', g.fg);
     b.style.setProperty('--r', ((i * 53) % 5 - 2) * 0.8 + 'deg');
-    b.style.setProperty('--rc', g.fg);
+    b.style.setProperty('--rc', g.ring); b.style.setProperty('--gon', g.on);
     b.dataset.name = name;
     b.setAttribute('aria-pressed','false');
     b.innerHTML = `<span class="lbl">${name}</span>${ringSvg(i)}`;
