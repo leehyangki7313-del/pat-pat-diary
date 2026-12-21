@@ -7,17 +7,18 @@
 <title>마음 그림일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
   /* 교보 손글씨 2025 이유빈 (교보문고 무료 글꼴, 파일은 받은 그대로 사용) */
   @font-face{font-family:'KyoboHandwriting2025lyb';src:url('fonts/KyoboHandwriting2025lyb.ttf') format('truetype');font-display:swap}
+  /* 카페24 써라운드 (OFL) */
+  @font-face{font-family:'Cafe24Ssurround';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');font-weight:normal;font-display:swap}
   :root{
     --paper:#fffdf8;
     --desk:#f6ecdf;
     --ink:#4a4038;
-    --ink-soft:#75695d;
+    --ink-soft:#655a4f;
     --line:#dfe6f3;
     --frame:#8b9ac7;
     --pink:#f8d9df;
@@ -28,9 +29,9 @@
     --accent:#ee8b6f;
     --stamp:#e2474b;
     --round:22px;
-    /* 아이가 쓰는 글: 교보 손글씨 / 제목·날짜·좋은 말: 고운돋움 / 나머지: 프리텐다드 */
-    --hand:'KyoboHandwriting2025lyb', 'Gowun Dodum', system-ui, sans-serif;
-    --title:'Gowun Dodum', 'Pretendard Variable', system-ui, sans-serif;
+    /* 제목·버튼·날짜: 카페24 써라운드 / 본문·입력·안내: 프리텐다드 / 손글씨(교보)는 도장에만 */
+    --hand:'KyoboHandwriting2025lyb', 'Cafe24Ssurround', system-ui, sans-serif;
+    --title:'Cafe24Ssurround', 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     --body:'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -49,15 +50,17 @@
   }
   button{font-family:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
   textarea::placeholder,input::placeholder{font-family:var(--body);font-weight:400;letter-spacing:-.01em}
-  .brand,.p-title,.sheet h3.s-title,.album h2{font-family:var(--title);letter-spacing:0}
+  .brand,.p-title,.sheet h3.s-title,.album h2,
+  .tab-btn,.done-btn,.print-btn,.btn-main,.btn-sub,.p-add,.today-pill,.who-btn,.p-pick,.row-btns button,.close-btn{font-family:var(--title);letter-spacing:0;font-weight:normal}
   .hidden{display:none !important}
 
   /* ---------- 상단 바 ---------- */
   .topbar{
     max-width:760px;margin:0 auto 12px;display:flex;align-items:center;gap:10px;
   }
-  .brand{font-size:26px;flex:1;display:flex;align-items:center;gap:8px;letter-spacing:-.5px}
-  .brand svg{width:34px;height:34px}
+  .brand{font-size:clamp(19px,5.4vw,26px);flex:1;min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .brand span{overflow:hidden;text-overflow:ellipsis}
+  .brand svg{width:34px;height:34px;flex:none}
   .tab-btn{
     border:0;background:#fff;border-radius:999px;padding:12px 18px;font-size:18px;
     box-shadow:0 3px 0 #e6d6c3;min-height:50px;
@@ -81,6 +84,7 @@
   }
   .q .heart{flex:none;width:22px;height:22px;margin-top:3px;color:var(--heart)}
   .q em{font-style:normal;color:var(--pink-ink)}
+  .q-note{font-size:17px;color:#5d5246;font-weight:500;white-space:nowrap}
   .q b{font-weight:normal;color:var(--blue-ink)}
   .num{
     flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
@@ -88,8 +92,8 @@
   }
 
   /* ---------- 날짜 + 날씨 ---------- */
-  .date-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
-  .date-nav{display:flex;align-items:center;gap:6px;flex:1;min-width:280px;max-width:520px;margin:0 auto}
+  .date-row{display:flex;flex-direction:column;align-items:stretch;gap:4px}
+  .date-nav{display:flex;align-items:center;gap:6px;flex:1;min-width:0;width:100%;max-width:560px;margin:0 auto}
   .round-btn{
     width:52px;height:52px;flex:none;border-radius:50%;border:0;background:var(--blue);
     color:var(--blue-ink);display:grid;place-items:center;box-shadow:0 3px 0 #b9c8e6;
@@ -99,16 +103,17 @@
   .round-btn svg{width:26px;height:26px}
   .date-text{
     flex:1;border:0;background:transparent;text-align:center;font-family:var(--title);
-    font-size:26px;font-weight:normal;letter-spacing:0;line-height:1.15;padding:6px 4px;border-radius:14px;
+    font-size:clamp(14px,3.9vw,26px);font-weight:normal;letter-spacing:0;line-height:1.15;padding:6px 2px;border-radius:14px;white-space:nowrap;min-width:0;
   }
   .date-text:hover{background:#fbf3e6}
   .date-text u{text-decoration:underline;text-decoration-color:#c9b8a4;text-decoration-thickness:2px;text-underline-offset:4px;padding:0 2px}
-  .date-text small{display:block;margin-top:6px;font-family:var(--body);font-size:14px;font-weight:normal;color:var(--ink-soft)}
+  .date-text small{display:block;margin-top:6px;font-family:var(--body);font-size:14px;white-space:normal;font-weight:normal;color:var(--ink-soft)}
   .today-pill{
     border:0;background:#fde2cf;color:#b8603e;border-radius:999px;padding:6px 12px;font-size:15px;
   }
-  .weather{display:flex;align-items:center;gap:4px;margin-top:14px;flex-wrap:wrap;justify-content:center;width:100%}
-  .weather-label{font-size:19px;margin-right:6px}
+  .weather{display:flex;align-items:center;gap:2px;margin-top:14px;flex-wrap:nowrap;justify-content:center;width:100%;max-width:440px;margin-left:auto;margin-right:auto}
+  .weather .wbtn{flex:1 1 0;min-width:0;width:auto}
+  .weather-label{font-size:17px;margin-right:4px;flex:none;font-weight:600}
   .wbtn{
     border:3px solid transparent;background:transparent;width:66px;height:78px;border-radius:20px;padding:3px 0 0;
     display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;color:var(--ink-soft);
@@ -146,13 +151,13 @@
   .chip.on{background:var(--gbg);color:var(--gfg);font-weight:700;box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.12)}
   .chip.on .ring path{opacity:1;animation:draw .45s ease-out forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
-  .picked{margin-top:12px;font-size:16px;color:var(--ink-soft);min-height:22px}
+  .picked{margin-top:12px;font-size:17px;color:#5d5246;min-height:22px}
   .picked button{border:0;background:none;color:var(--accent);font-size:16px;text-decoration:underline;padding:4px}
 
   /* ---------- 그림판 ---------- */
   .box{border:3px solid var(--frame);border-radius:var(--round);padding:12px;background:#fff}
   .draw-wrap{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:2px dashed #e4dccf}
-  #pad{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;cursor:crosshair}
+  #pad{display:block;width:100%;height:auto;aspect-ratio:4/3;touch-action:none;cursor:crosshair}
   .pad-hint{
     position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
     color:#b9ab98;font-size:18px;font-family:var(--body);font-weight:500;
@@ -160,12 +165,13 @@
   .pad-hint > span{display:inline-flex;align-items:center;gap:6px}
   .pad-pencil{width:24px;height:24px;color:#c9a57a}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-  .colors{display:flex;flex-wrap:wrap;gap:8px}
-  .color{
-    width:42px;height:42px;border-radius:50%;border:3px solid #fff;background:var(--c);
-    box-shadow:0 0 0 2px #e8ddd0;
-  }
-  .color.on{box-shadow:0 0 0 3px var(--ink);transform:scale(1.1)}
+  .colors{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px;width:100%}
+  @media (max-width:520px){.colors{grid-template-columns:repeat(5,minmax(0,1fr))}}
+  .color{border:0;background:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+  .color .dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 2px #e8ddd0;transition:transform .15s}
+  .color .cname{font-size:13px;color:#5d5246;line-height:1.1;white-space:nowrap}
+  .color.on .dot{box-shadow:0 0 0 3px var(--ink);transform:scale(1.1)}
+  .color.on .cname{color:var(--ink);font-weight:700}
   .sizes{display:flex;gap:4px;background:#f7f1e8;border-radius:999px;padding:4px}
   .size{min-width:64px;height:58px;border-radius:999px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:14px;color:var(--ink-soft)}
   .size b{font-weight:normal;line-height:1;font-size:15px}
@@ -185,14 +191,15 @@
   .lined{
     --lh:46px;
     width:100%;border:0;outline:0;resize:none;overflow:hidden;
-    font-family:var(--hand);font-size:28px;font-weight:700;color:#3d3a5c;
+    font-family:var(--body);font-size:23px;font-weight:600;color:#34304a;letter-spacing:-.01em;
     line-height:var(--lh);padding:0 8px;min-height:calc(var(--lh) * 3);
     background:transparent repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 2px), var(--line) calc(var(--lh) - 2px) var(--lh));
     background-attachment:local;
   }
   .lined.short{min-height:calc(var(--lh) * 2)}
-  .lined::placeholder{color:#c9c1b6;font-weight:400}
-  .write-label{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink-soft);margin:16px 0 4px}
+  .lined::placeholder{color:#9a8e80;font-weight:400}
+  textarea,input{word-break:keep-all;overflow-wrap:anywhere}
+  .write-label{display:flex;align-items:center;gap:6px;font-size:17px;color:#5d5246;font-weight:600;margin:16px 0 4px}
   .write-label .spacer{flex:1}
   .story-clear{min-height:40px;padding:4px 12px;font-size:15px}
   .story-clear svg{width:18px;height:18px}
@@ -202,7 +209,7 @@
   .sub-box.blue{border-color:#c8d4ee}
 
   .hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .hints span{font-size:15px;color:var(--ink-soft);align-self:center}
+  .hints span{font-size:16px;color:#5d5246;align-self:center}
   .hint{
     border:1.5px dashed #e3b4bf;background:#fff7f8;border-radius:999px;padding:8px 14px;font-size:16px;color:#a54e64;min-height:42px;
   }
@@ -212,21 +219,22 @@
     background:#fff8e6;border-radius:var(--round);padding:18px 16px;text-align:center;
     border:2.5px solid #f3dca6;position:relative;
   }
-  .quote-card .q-label{font-size:15px;color:#b28a3a}
-  .quote-text{font-family:var(--title);font-size:28px;font-weight:normal;line-height:1.4;margin:6px 0 2px;color:#5a4a2e;word-break:keep-all}
+  .quote-card .q-label{font-size:16px;color:#8f6a22;font-weight:600}
+  .quote-text{font-family:var(--body);font-size:25px;font-weight:700;line-height:1.45;margin:6px 0 2px;color:#4a3c22;word-break:keep-all}
   .trace{position:relative;margin-top:14px;background:#fff;border-radius:16px;border:2.5px solid #f3dca6;padding:8px 12px}
-  .trace .ghost,.trace input{
-    font-family:var(--title);font-size:27px;font-weight:normal;letter-spacing:.5px;
-    width:100%;line-height:56px;height:56px;padding:0 4px;
+  .trace .ghost,.trace textarea{
+    font-family:var(--body);font-size:24px;font-weight:600;letter-spacing:0;
+    width:100%;line-height:48px;min-height:96px;padding:0 4px;margin:0;
+    white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
   }
   .trace .ghost{
-    position:absolute;left:12px;right:12px;top:8px;color:#ece3cf;pointer-events:none;white-space:nowrap;overflow:hidden;
+    position:absolute;left:12px;right:12px;top:8px;color:#d6c7a6;pointer-events:none;overflow:hidden;
   }
-  .trace input{
-    position:relative;border:0;outline:0;background:transparent;color:#4b5fa0;
-    border-bottom:2px dashed #e7d7b0;
+  .trace textarea{
+    position:relative;display:block;border:0;outline:0;background:transparent;color:#3f5296;resize:none;overflow:hidden;
+    background-image:repeating-linear-gradient(to bottom, transparent 0 46px, #ead9b4 46px 48px);
   }
-  .trace-ok{margin-top:8px;font-size:17px;color:#5e9a4c;min-height:24px}
+  .trace-ok{margin-top:8px;font-size:17px;font-weight:500;color:#5e9a4c;min-height:24px}
 
   /* ---------- 완료 버튼/도장 ---------- */
   .done-wrap{text-align:center;margin-top:30px}
@@ -236,18 +244,19 @@
   }
   .done-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #c76b52}
   .done-btn.again{background:#9fb8e6;box-shadow:0 5px 0 #7c93c2}
+  .done-btn.ok{background:#eaf4e6;color:#3f7a3c;box-shadow:0 5px 0 #c3dcbc}
   .save-state{margin-top:12px;font-size:15px;color:var(--ink-soft);min-height:20px}
 
   .stamp{
     width:150px;height:150px;border-radius:50%;border:6px solid var(--stamp);color:var(--stamp);
-    display:grid;place-items:center;text-align:center;font-family:var(--title);font-size:30px;line-height:1.05;
+    display:grid;place-items:center;text-align:center;font-family:var(--hand);font-size:32px;line-height:1.05;
     background:rgba(255,255,255,.4);
     -webkit-mask:radial-gradient(circle at 30% 40%, #000 0 60%, rgba(0,0,0,.75) 61%) ;
     box-shadow:inset 0 0 0 4px rgba(255,255,255,.6), inset 0 0 0 7px var(--stamp);
   }
   .stamp small{display:block;font-size:15px;margin-top:4px}
   .mini-stamp{
-    position:absolute;right:-6px;top:-30px;transform:rotate(-14deg) scale(.5);transform-origin:top right;z-index:3;
+    position:absolute;right:10px;top:-14px;transform:rotate(-14deg) scale(.42);transform-origin:top right;z-index:3;
   }
   .overlay{
     position:fixed;inset:0;background:rgba(74,64,56,.35);display:grid;place-items:center;z-index:50;
@@ -307,12 +316,12 @@
   .card-top{display:flex;align-items:center;gap:8px}
   .card-date{font-family:var(--title);font-weight:normal;font-size:20px;flex:1}
   .card-top svg{width:34px;height:34px}
-  .card .thumb{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:14px;border:2px solid #efe6da;background:#fff}
+  .card .thumb{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:14px;border:2px solid #efe6da;background:#fff}
   .card .tags{display:flex;flex-wrap:wrap;gap:5px}
   .card .tags i{font-style:normal;font-size:14px;padding:4px 9px;border-radius:9px}
   .card .tags i.p{background:var(--pink);color:#8d4152}
   .card .tags i.b{background:var(--blue);color:#3f5688}
-  .card .txt{font-family:var(--hand);font-size:19px;font-weight:700;line-height:1.35;color:#4a4560;margin:0;word-break:break-all}
+  .card .txt{font-family:var(--body);font-size:17px;font-weight:600;line-height:1.35;color:#4a4560;margin:0;word-break:keep-all;overflow-wrap:anywhere}
   .card .txt span{font-family:var(--body);font-weight:normal;font-size:13px;color:var(--ink-soft);display:block}
   .card .mini{position:absolute;right:10px;top:8px;transform:rotate(-12deg) scale(.38);transform-origin:top right}
   .card .open{align-self:flex-end;font-size:15px;color:var(--accent)}
@@ -324,7 +333,7 @@
   }
 
   /* ---------- 아이 프로필 ---------- */
-  .lang-btn{border:0;background:#e9f0fb;color:#4f6aa6;border-radius:999px;padding:8px 14px;font-size:16px;min-height:44px;box-shadow:0 3px 0 #c9d5ec}
+  .lang-btn{flex:none;border:1.5px solid #e3d6c6;background:transparent;color:#7a6d60;border-radius:999px;padding:4px 10px;font-size:13px;min-height:34px;font-weight:600}
   .who-btn{
     border:0;background:#fff;border-radius:999px;padding:8px 16px 8px 8px;font-size:19px;min-height:50px;
     display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 #e6d6c3;max-width:46vw;
@@ -336,15 +345,16 @@
   .streak{margin-left:auto;font-size:16px;background:#fff3d6;color:#a8742a;border-radius:999px;padding:8px 14px}
   .streak:empty{display:none}
   .p-title{font-weight:normal;font-size:30px;margin:6px 0 2px}
-  .p-sub{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
+  .p-sub{color:#5d5246;font-size:17px;margin:0 0 18px}
+  body.on-profile{padding-bottom:28px;min-height:0}
   .p-list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-  .p-list .p-card{flex:0 1 170px}
-  .p-card{position:relative;background:#fff;border-radius:24px;box-shadow:0 3px 0 #eadbc8;padding:18px 10px 14px}
-  .p-pick{border:0;background:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:22px;padding:0}
-  .p-dot{width:76px;height:76px;font-size:34px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
-  .p-meta{font-size:14px;color:var(--ink-soft)}
-  .p-edit{position:absolute;right:6px;top:6px;border:0;background:#f7f1e8;border-radius:999px;font-size:14px;padding:6px 10px;min-height:34px}
-  .p-add{margin-top:20px;border:2.5px dashed #d9c7b2;background:transparent;border-radius:20px;font-size:20px;padding:14px 22px;min-height:56px;color:var(--ink-soft)}
+  .p-list .p-card{flex:0 1 150px;min-width:132px}
+  .p-card{position:relative;background:#fff;border-radius:22px;box-shadow:0 3px 0 #eadbc8;padding:14px 10px 10px;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .p-pick{border:0;background:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:20px;padding:0}
+  .p-dot{width:62px;height:62px;font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+  .p-meta{font-size:14px;color:#5d5246;font-family:var(--body)}
+  .p-edit{position:static;border:0;background:#f7f1e8;color:#5d5246;border-radius:999px;font-size:14px;padding:4px 14px;min-height:34px}
+  .p-add{margin-top:20px;border:2.5px dashed #a88c6e;background:#fffaf2;border-radius:20px;font-size:20px;padding:14px 22px;min-height:56px;color:#5d4a38}
   .form-input{
     width:100%;font-family:var(--body);font-weight:600;font-size:22px;border:2.5px solid #e3d6c6;border-radius:16px;
     padding:8px 14px;outline:0;margin:8px 0 14px;background:#fff;color:var(--ink);
@@ -366,28 +376,50 @@
     padding:1px 6px;border:1.5px solid #f6c9b8;font-weight:normal;
   }
   .chip-divider{grid-column:1/-1;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
-  .starters{margin:0 0 8px}
-  .w6-label{font-size:15px;color:var(--ink-soft);margin:2px 0 6px}
+  .starters{margin:0 0 4px}
+  .helper-toggle{display:flex;align-items:center;gap:6px;margin:8px 0 0;border:1.5px solid #d9c7b2;background:#fffaf2;color:#5d4a38;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;min-height:44px}
+  .helper{margin-top:10px;padding:10px;border-radius:16px;background:#fbf7f0}
+  .w6-label{font-size:16px;color:#5d5246;margin:2px 0 6px}
   .w6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
   .w6-btn{position:relative;border:2px solid #e8dccb;background:#fffdf8;border-radius:14px;padding:6px 4px;text-align:center;height:64px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
   .w6-btn b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;color:var(--wc)}
   .w6-btn b::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--wc)}
-  .w6-btn small{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .w6-btn small{display:block;font-size:14px;color:#5d5246;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
   .w6-btn.used{background:#f7efe2;border-color:#dccbb3}
   .w6-btn.used::after{content:'✓';position:absolute;top:2px;right:7px;color:var(--wc);font-size:15px;font-weight:700}
   @media (min-width:640px){.w6-grid{grid-template-columns:repeat(6,1fr)}}
   .starters .hint{border-color:#b8c7e8;background:#f5f8ff;color:#4f6aa6}
   .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
-  .save-state.ok{color:#5e9a4c}
+  .save-state.ok{color:#4f8a3e}
+  .date-sub{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px;min-height:26px}
+  .save-top{font-size:14px;color:#6b5f53;background:#f5efe5;border-radius:999px;padding:3px 10px}
+  .save-top:empty{display:none}
+  .save-top.ok{color:#4f8a3e;background:#eaf4e6}
 
+  .d-short{display:none}
+  @media (max-width:520px){
+    .d-long{display:none}.d-short{display:inline}
+    .round-btn{width:42px;height:42px}
+    .round-btn svg{width:22px;height:22px}
+    .wbtn svg{width:38px;height:38px}
+    .wname{font-size:11.5px;line-height:1.05;text-align:center;letter-spacing:-.03em}
+    .wbtn{height:auto;min-height:72px;padding-bottom:4px}
+    .brand{font-size:clamp(15px,4.1vw,26px)}
+    .who-btn{max-width:30vw;font-size:15px;padding:6px 10px 6px 6px;min-height:44px}
+    .who-btn i{width:30px;height:30px;font-size:15px}
+    .brand{gap:5px}.brand svg{width:26px;height:26px}
+    .topbar{gap:6px}
+    .mini-stamp{transform:rotate(-14deg) scale(.32);top:-20px;right:4px}
+    .tab-btn{padding:10px 14px;font-size:16px;min-height:46px}
+  }
   @media (min-width:700px){
     body{padding:24px 24px 120px}
     .notebook{padding:44px 36px 40px 56px}
     .notebook::before{left:18px}
     .q{font-size:22px}
     .chip{font-size:21px;padding:13px 20px}
-    .lined{font-size:31px;--lh:50px}
+    .lined{font-size:25px;--lh:50px}
   }
 
   .card-top svg .f{fill:var(--fc)}
@@ -420,6 +452,8 @@
     body > *:not(#printArea){display:none !important}
     #printArea{display:block}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important;transition:none !important}
+  }
+  /* ---------- A4 페이지 모양 (인쇄·미리보기 공용) ---------- */
     .pp{
       position:relative;height:276mm;overflow:hidden;display:flex;flex-direction:column;gap:2mm;
       page-break-after:always;break-after:page;font-family:var(--body);color:#4a4038;
@@ -450,17 +484,24 @@
     .pp-draw img{height:100%;border-radius:2mm;border:0.3mm solid #eee}
     .pp-draw:empty{height:0}
     .pp-lines{
-      font-family:var(--hand);font-weight:700;font-size:15pt;line-height:9mm;color:#3d3a5c;flex:1;min-height:9mm;overflow:hidden;
-      background:repeating-linear-gradient(to bottom, transparent 0 8.6mm, #dfe6f3 8.6mm 9mm);word-break:break-all;
+      font-family:var(--body);font-weight:600;font-size:14pt;line-height:9mm;color:#3d3a5c;flex:1;min-height:9mm;overflow:hidden;
+      background:repeating-linear-gradient(to bottom, transparent 0 8.6mm, #dfe6f3 8.6mm 9mm);word-break:keep-all;overflow-wrap:anywhere;
     }
     .pp-short .pp-lines{height:18mm;flex:none}
     .pp-lines.one{height:9mm;flex:none}
     .pp-quote{background:#fffaf0;border-color:#f3dca6}
-    .pp-q{font-family:var(--title);font-weight:normal;font-size:14pt;color:#9a7a3a}
+    .pp-q{font-family:var(--body);font-weight:700;font-size:13pt;color:#6e5524}
     .p-stamp{position:absolute;right:7mm;top:5mm;transform:rotate(-14deg);z-index:2}
     .p-stamp .stamp{width:30mm;height:30mm;font-size:13pt;border-width:1mm;background:rgba(255,255,255,.6)}
     .p-stamp .stamp small{font-size:7pt}
-  }
+  .pv-overlay{display:block;overflow:auto;padding:0 0 30px;background:rgba(74,64,56,.55)}
+  .pv-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fffdf8;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+  .pv-title{flex:1;font-size:16px;font-weight:600}
+  .pv-bar button{border:0;border-radius:14px;font-size:17px;min-height:46px;padding:0 18px}
+  .pv-pages{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px}
+  .pv-frame{--s:1;width:calc(190mm * var(--s));height:calc(277mm * var(--s));flex:none}
+  .pv-sheet{width:190mm;transform:scale(var(--s));transform-origin:top left;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .pv-sheet .pp{height:277mm;margin:0}
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms !important;transition:none !important}
   }
@@ -507,13 +548,13 @@
         </div>
         <div class="weather" id="weather"><span class="weather-label" data-i18n="weather">날씨</span></div>
       </div>
-      <div style="text-align:center;margin-top:6px"><button class="today-pill hidden" id="goToday" data-i18n="goToday">오늘로 돌아가기</button></div>
+      <div class="date-sub"><button class="today-pill hidden" id="goToday" data-i18n="goToday">오늘로 돌아가기</button><span class="save-top" id="saveTop" aria-live="polite"></span></div>
     </section>
 
     <!-- 2. 감정 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span data-i18n="q1">오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small style="color:var(--ink-soft);font-size:15px">(여러 개 골라도 돼요)</small></span></p>
+        <span data-i18n="q1">오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small class="q-note">(여러 개 골라도 돼요)</small></span></p>
       <div class="chips" id="chips"></div>
       <div class="picked" id="picked"></div>
     </section>
@@ -524,7 +565,7 @@
         <span data-i18n="q2">왜 그런 마음이 들었는지 <b>오늘 하루를 돌아보고</b> <em>그림이나 글로</em> 표현해 보세요.</span></p>
       <div class="box">
         <div class="draw-wrap">
-          <canvas id="pad" width="800" height="500"></canvas>
+          <canvas id="pad" width="800" height="600"></canvas>
           <div class="pad-hint" id="padHint"><span><span data-i18n="padHint">여기에 손가락으로 그려 보세요</span><svg class="pad-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#fde7c4"/><path d="M14 7l3 3"/></svg></span></div>
         </div>
         <div class="tools">
@@ -539,9 +580,12 @@
         </div>
 
         <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span><span class="spacer"></span><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">다 지우기</span></button></div>
-        <div class="w6" id="w6"></div>
-        <div class="hints starters" id="starters"><span data-i18n="startersLabel">이렇게 시작해 봐요 →</span></div>
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
+        <button class="helper-toggle" id="helperToggle" aria-expanded="false"></button>
+        <div class="helper hidden" id="helper">
+          <div class="w6" id="w6"></div>
+          <div class="hints starters" id="starters"><span data-i18n="startersLabel">이렇게 시작해 봐요 →</span></div>
+        </div>
       </div>
     </section>
 
@@ -562,7 +606,7 @@
       </div>
       <div class="trace">
         <div class="ghost" id="ghost" aria-hidden="true"></div>
-        <input id="trace" autocomplete="off" data-i18n-aria="traceAria" aria-label="좋은 말 따라 쓰기">
+        <textarea id="trace" rows="2" autocomplete="off" spellcheck="false" data-i18n-aria="traceAria" aria-label="좋은 말 따라 쓰기"></textarea>
       </div>
       <div class="trace-ok" id="traceOk"></div>
     </section>
@@ -721,6 +765,15 @@
   /* ================= 아이 프로필 & 저장소 ================= */
   const PROFILE_KEY = 'maeumDiary.profiles';
   const LAST_KEY = 'maeumDiary.lastProfile';
+  const SESSION_KEY = 'maeumDiary.session';   // 새로고침하면 보던 화면으로 (탭을 닫으면 사라짐)
+  let restoring = true;
+  function saveSession(view){
+    if (restoring) return;
+    try {
+      if (view === 'profile' || !me) sessionStorage.removeItem(SESSION_KEY);
+      else sessionStorage.setItem(SESSION_KEY, JSON.stringify({id: me.id, cur, view}));
+    } catch(e){}
+  }
   const dataKey = id => 'maeumDiary.data.' + id;
   const KID_COLORS = ['#f4a3b4','#8fb3e8','#f5bd5c','#86c98a','#b9a0e3','#f29b7c','#7fcfcf','#c9a27e'];
   const loadJSON = (k, fb) => { try { const v = JSON.parse(localStorage.getItem(k)); return v == null ? fb : v; } catch(e){ return fb; } };
@@ -806,7 +859,7 @@
       title:'마음 그림일기', whoAria:'아이 바꾸기', tabWrite:'일기 쓰기', tabAlbum:'지난 일기', langBtn:'English',
       pTitle:'누가 일기를 쓸까요?', pSub:'내 이름을 눌러서 시작해요', pAdd:'+ 새 친구 추가하기',
       prevAria:'어제 일기', calAria:'달력 열기', nextAria:'다음 날 일기', weather:'날씨', goToday:'오늘로 돌아가기',
-      q1:'오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small style="color:var(--ink-soft);font-size:15px">(여러 개 골라도 돼요)</small>',
+      q1:'오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small class="q-note">(여러 개 골라도 돼요)</small>',
       q2:'왜 그런 마음이 들었는지 <b>오늘 하루를 돌아보고</b> <em>그림이나 글로</em> 표현해 보세요.',
       padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'다 지우기',
       sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', startersLabel:'이렇게 시작해 봐요 →',
@@ -816,7 +869,7 @@
       q4:'오늘의 <em>좋은 말</em>을 소리 내어 읽고, 한 줄 따라 써 보세요.', qLabel:'✦ 오늘의 좋은 말 ✦', traceAria:'좋은 말 따라 쓰기',
       q5:'오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.',
       hintsLabel:'나에게 해 주는 말 →', kindPh:'예) 속상했지만 끝까지 참은 내가 멋져!',
-      done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', printOne:'종이로 뽑기 (A4)',
+      done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', doneOk:'완료! 도장 받았어요 ✓', printOne:'종이로 뽑기 (A4)',
       albumDefault:'지난 일기 모아보기', selMode:'여러 날 골라서 종이로 뽑기', period:'기간', rangePick:'이 기간 고르기',
       selAll:'모두 고르기', selNone:'모두 빼기', selCancel:'그만하기', printSel:'인쇄하기',
       selTip:'일기 카드를 눌러서 하나씩 고르거나 뺄 수도 있어요.',
@@ -839,10 +892,10 @@
       albumSummary:(k, d, n) => `지금까지 ${k}일 일기를 썼어요. 칭찬 도장 ${d}개!` + (n ? ` 지금 ${n}일 연속이에요.` : ''),
       oftenFelt:'자주 고른 마음', times:(f, c) => `${f} ${c}번`,
       empty:'아직 쓴 일기가 없어요.<br>오늘의 마음부터 골라 볼까요?',
-      cardStory:'오늘 하루', cardThanks:'감사한 일', cardKind:'나에게 하는 말', drawingAlt:'그림',
+      cardStory:'오늘 하루', cardThanks:'감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나에게 하는 말', drawingAlt:'그림',
       toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
       pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
-      ppWho:name => `${name}의 마음 그림일기`,
+      ppWho:name => `${name}의 마음 그림일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
       pp1:'♥ 오늘 나의 마음은 어땠는지 골라 보세요.', pp2:'♥ 왜 그런 마음이 들었는지 오늘 하루를 돌아보고 그림이나 글로 표현해 보세요.',
       pp3:'♥ 오늘 있었던 일 중에서 감사한 일 한 가지를 떠올리고 써 보세요.', pp4:'♥ 오늘의 좋은 말 따라 쓰기',
       pp5:'♥ 오늘 나의 마음을 알아주세요. 그리고 자신에게 따뜻한 말 한 마디',
@@ -851,7 +904,7 @@
       title:'My Feelings Diary', whoAria:'Change child', tabWrite:'Write', tabAlbum:'My Diaries', langBtn:'한국어',
       pTitle:'Who is writing today?', pSub:'Tap your name to start', pAdd:'+ Add a new friend',
       prevAria:'Previous day', calAria:'Open calendar', nextAria:'Next day', weather:'Weather', goToday:'Back to today',
-      q1:'How did <em>my heart</em> feel today? Pick the words. <small style="color:var(--ink-soft);font-size:15px">(You can pick many)</small>',
+      q1:'How did <em>my heart</em> feel today? Pick the words. <small class="q-note">(You can pick many)</small>',
       q2:'Why did I feel that way? <b>Look back on today</b> and show it <em>with a drawing or words</em>.',
       padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear all',
       sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', startersLabel:'Try starting like this →',
@@ -861,7 +914,7 @@
       q4:'Read <em>today\'s good words</em> out loud, then copy them on the line.', qLabel:'✦ Today\'s Good Words ✦', traceAria:'Copy the good words',
       q5:'Notice how my heart feels. Then <b>say something kind to myself</b>.',
       hintsLabel:'Kind words for me →', kindPh:'e.g. I was upset, but I stayed calm. Good job, me!',
-      done:'I finished my diary!', doneAgain:'Finish again', printOne:'Print on paper (A4)',
+      done:'I finished my diary!', doneAgain:'Finish again', doneOk:'Done! Stamp received ✓', printOne:'Print on paper (A4)',
       albumDefault:'My Diaries', selMode:'Pick days to print', period:'Dates', rangePick:'Pick these days',
       selAll:'Select all', selNone:'Clear', selCancel:'Cancel', printSel:'Print',
       selTip:'You can also tap a diary card to pick it or take it out.',
@@ -884,22 +937,36 @@
       albumSummary:(k, d, n) => `You wrote ${k} diar${k === 1 ? 'y' : 'ies'} and got ${d} stamp${d === 1 ? '' : 's'}!` + (n ? ` ${n} days in a row now.` : ''),
       oftenFelt:'Feelings I picked most', times:(f, c) => `${f} ×${c}`,
       empty:"No diaries yet.<br>Let's start by picking today's feelings!",
-      cardStory:'My day', cardThanks:'Thankful for', cardKind:'Kind words to me', drawingAlt:'drawing',
+      cardStory:'My day', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'Kind words to me', drawingAlt:'drawing',
       toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
       pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
-      ppWho:name => `${name}'s Feelings Diary`,
+      ppWho:name => `${name}'s Feelings Diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
       pp1:'♥ How did my heart feel today?', pp2:'♥ Why did I feel that way? Show my day with a drawing or words.',
       pp3:'♥ One thing I am thankful for today', pp4:"♥ Copy today's good words",
       pp5:'♥ Notice how my heart feels, and say something kind to myself.',
     },
   };
+  // 지난 날짜에서는 '오늘'을 '이날'로
+  const isPastDay = k => k !== todayKey();
+  const dayize = (str, k = cur) => {
+    if (typeof str !== 'string' || !isPastDay(k)) return str;
+    return L === 'en'
+      ? str.replace(/Today's/g, "That day's").replace(/today's/g, "that day's").replace(/Today/g, 'That day').replace(/today/g, 'that day')
+      : str.replace(/오늘/g, '이날');
+  };
+  const dayWord = () => L === 'en' ? (isPastDay(cur) ? 'That day' : 'Today') : (isPastDay(cur) ? '이날' : '오늘');
+  const DAY_KEYS = ['q1','q2','q3','q4','q5','qLabel','storyPh'];
+  function renderDayTexts(){
+    document.querySelectorAll('[data-i18n]').forEach(el => { if (DAY_KEYS.includes(el.dataset.i18n)) el.innerHTML = dayize(t(el.dataset.i18n)); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (DAY_KEYS.includes(el.dataset.i18nPh)) el.placeholder = dayize(t(el.dataset.i18nPh)); });
+  }
   const t = (k, ...a) => { const v = I18N[L][k] !== undefined ? I18N[L][k] : I18N.ko[k]; return typeof v === 'function' ? v(...a) : v; };
   const stampHtml = () => `<div class="stamp">${t('stamp')}<small>★ ★ ★</small></div>`;
   // 날짜 표시 (밑줄 있는 일기장 모양)
   function dateHtml(k){
     const d = fromKey(k);
     return L === 'en'
-      ? `<u>${DOW_EN[d.getDay()]}</u>, <u>${MON_EN[d.getMonth()]}</u> <u>${d.getDate()}</u>, <u>${d.getFullYear()}</u>`
+      ? `<u><span class="d-long">${DOW_EN[d.getDay()]}</span><span class="d-short">${DOW_EN[d.getDay()].slice(0,3)}</span></u>, <u><span class="d-long">${MON_EN[d.getMonth()]}</span><span class="d-short">${MON_EN[d.getMonth()].slice(0,3)}</span></u> <u>${d.getDate()}</u>, <u>${d.getFullYear()}</u>`
       : `<u>${d.getFullYear()}</u>년 <u>${d.getMonth()+1}</u>월 <u>${d.getDate()}</u>일 <u>${DOW[d.getDay()]}</u>요일`;
   }
   const shortDate = k => { const d = fromKey(k); return L === 'en'
@@ -920,6 +987,7 @@
     if (!me) return;
     const e = Object.assign(entry(), patch);
     e.updatedAt = Date.now();
+    if (patch.done) e.doneAt = e.updatedAt + 1;
     if (isEmpty(e)) delete db[cur]; else db[cur] = e;
     clearTimeout(saveTimer);
     setSaveState(t('saving'), false);
@@ -937,7 +1005,10 @@
     }
     renderStreak();
   }
-  function setSaveState(t, ok){ const s = $('saveState'); s.textContent = t; s.classList.toggle('ok', ok); }
+  function setSaveState(t, ok){
+    ['saveState','saveTop'].forEach(id => { const s = $(id); if (s){ s.textContent = t; s.classList.toggle('ok', ok); } });
+    if (me && db[cur] && db[cur].done) renderDone();
+  }
 
   let toastTimer;
   function toast(msg){
@@ -1078,7 +1149,8 @@
     $('padHint').classList.toggle('hidden', !!src);
     if (!src) return;
     const img = new Image();
-    img.onload = () => { if (token === loadToken) ctx.drawImage(img, 0, 0, W, H); };
+    // 예전 그림(8:5)은 늘리지 않고 원래 비율 그대로 위에 그림
+    img.onload = () => { if (token === loadToken) ctx.drawImage(img, 0, 0, W, Math.min(H, W * img.naturalHeight / img.naturalWidth)); };
     img.src = src;
   }
   function refreshUndo(){ $('undo').disabled = history.length === 0; }
@@ -1088,6 +1160,7 @@
     const b = document.createElement('button');
     b.className = 'color' + (i===0?' on':''); b.style.setProperty('--c', p.c);
     b.dataset.i = i;
+    b.innerHTML = `<i class="dot"></i><span class="cname">${p.n}</span>`;
     b.onclick = () => { color = p.c; erasing = false; syncTools(); };
     colorBox.appendChild(b);
   });
@@ -1096,12 +1169,12 @@
     const b = document.createElement('button');
     b.className = 'size' + (i===1?' on':'');
     b.innerHTML = `<i style="width:${s.dot}px;height:${s.dot}px"></i><b>${t('sizes')[i]}</b>`;
-    b.onclick = () => { size = i; syncTools(); };
+    b.onclick = () => { size = i; erasing = false; syncTools(); };
     sizeBox.appendChild(b);
   });
   function syncTools(){
     colorBox.querySelectorAll('.color').forEach((b,i) => b.classList.toggle('on', !erasing && PALETTE[i].c === color));
-    sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', i === size));
+    sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', !erasing && i === size));
     $('eraser').classList.toggle('on', erasing);
   }
   $('eraser').onclick = () => { erasing = !erasing; syncTools(); };
@@ -1204,7 +1277,10 @@
       refreshStoryClear(); $('story').focus();
     });
   };
-  $('story').addEventListener('input', () => { if (storyBackup !== null && $('story').value){ storyBackup = null; refreshStoryClear(); } });
+  $('story').addEventListener('input', () => {
+    if (storyBackup !== null && $('story').value){ storyBackup = null; refreshStoryClear(); }
+    if (!$('story').value.trim() && w6Used.size){ w6Used.clear(); $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used')); }
+  });
 
   /* ================= 글 칸 ================= */
   function autoGrow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
@@ -1259,23 +1335,37 @@
   ];
   // 육하원칙: 누르면 빈칸 문장 조각을 넣고 커서를 빈칸에 둔다
   const W6 = [
-    {k:'언제', en:'When', c:'#d98a8a', q:'아침·저녁', qen:'morning', pre:'오늘 ', post:'에 ', pen:['Today ', ', ']},
-    {k:'어디서', en:'Where', c:'#d79a63', q:'학교·집', qen:'school', pre:'', post:'에서 ', pen:['at ', ', ']},
-    {k:'누구와', en:'Who', c:'#bfa14f', q:'친구·가족', qen:'friends', pre:'', post:'와/과 함께 ', pen:['with ', ' ']},
-    {k:'무엇을', en:'What', c:'#79a37f', q:'놀이·공부', qen:'play', pre:'', post:'을/를 했다. ', pen:['I ', '. ']},
-    {k:'어떻게', en:'How', c:'#7895c0', q:'신나게', qen:'happily', pre:'', post:'게 했다. ', pen:['I did it ', '. ']},
-    {k:'왜', en:'Why', c:'#9a86c0', q:'그런 까닭', qen:'reason', pre:'왜냐하면 ', post:' 때문이다.', pen:['Because ', '.']},
+    // [앞말, 고쳐 쓸 예시 낱말(선택된 채로 들어감), 뒷말]
+    {k:'언제', en:'When', c:'#d98a8a', q:'아침·저녁', qen:'morning', ko:['{D} ', '아침', '에'], pen:['{D} ', 'morning', ',']},
+    {k:'어디서', en:'Where', c:'#d79a63', q:'학교·집', qen:'school', ko:['', '학교', '에서'], pen:['at ', 'school', ',']},
+    {k:'누구와', en:'Who', c:'#bfa14f', q:'친구·가족', qen:'friends', ko:['', '친구', '와 함께'], pen:['with ', 'my friend', ',']},
+    {k:'무엇을', en:'What', c:'#79a37f', q:'놀이·공부', qen:'play', ko:['', '술래잡기', '를 했다.'], pen:['I ', 'played tag', '.']},
+    {k:'어떻게', en:'How', c:'#7895c0', q:'신나게', qen:'happily', ko:['', '아주 신나게', ' 놀았다.'], pen:['I played ', 'happily', '.']},
+    {k:'왜', en:'Why', c:'#9a86c0', q:'그런 까닭', qen:'reason', ko:['왜냐하면 ', '친구랑 놀고 싶었기', ' 때문이다.'], pen:['Because ', 'I wanted to play', '.']},
   ];
   const w6Used = new Set();
-  function insertPiece(pre, post){
+  // 문장 조각을 본문 끝에 자연스럽게 붙이고, 고쳐 쓸 낱말을 선택해 둔다
+  function insertPiece(pre, word, post){
     const ta = $('story');
-    const head = ta.value.replace(/\s+$/, '');
-    const joined = head ? head + (/\n$/.test(ta.value) ? '\n' : ' ') : '';
-    ta.value = joined + pre + post;
-    const caret = joined.length + pre.length;
+    const raw = ta.value;
+    const head = raw.replace(/[ \t]+$/, '');
+    const sep = !head || /\n$/.test(head) ? '' : ' ';
+    pre = pre.replace('{D}', dayWord());
+    if (!head && L === 'en') pre = pre.charAt(0).toUpperCase() + pre.slice(1);
+    ta.value = head + sep + pre + word + post;
+    const start = head.length + sep.length + pre.length;
     autoGrow(ta); update({story: ta.value});
-    ta.focus(); ta.setSelectionRange(caret, caret);
+    ta.focus(); ta.setSelectionRange(start, start + word.length);
   }
+  let helperOpen = false;
+  function renderHelperToggle(){
+    $('helper').classList.toggle('hidden', !helperOpen);
+    $('helperToggle').setAttribute('aria-expanded', helperOpen);
+    $('helperToggle').textContent = helperOpen
+      ? (L === 'en' ? 'Hide writing helper ▴' : '글쓰기 도우미 접기 ▴')
+      : (L === 'en' ? '✎ Need help? Writing helper ▾' : '✎ 어떻게 쓸지 모르겠으면? 글쓰기 도우미 ▾');
+  }
+  $('helperToggle').onclick = () => { helperOpen = !helperOpen; renderHelperToggle(); };
   function buildW6(){
     const box = $('w6'); box.innerHTML = '';
     const lab = document.createElement('div'); lab.className = 'w6-label';
@@ -1287,8 +1377,8 @@
       b.style.setProperty('--wc', w.c);
       b.innerHTML = `<b>${L === 'en' ? w.en : w.k}</b><small>${L === 'en' ? w.qen : w.q}</small>`;
       b.onclick = () => {
-        const [pre, post] = L === 'en' ? w.pen : [w.pre, w.post];
-        insertPiece(pre, post);
+        const [pre, word, post] = L === 'en' ? w.pen : w.ko;
+        insertPiece(pre, word, post);
         w6Used.add(w.k); b.classList.add('used');
       };
       grid.appendChild(b);
@@ -1300,16 +1390,9 @@
     const box = $('starters'); clearChipsIn(box);
     (L === 'en' ? STARTERS_EN : STARTERS).forEach(([pre, post], i) => {
       const b = document.createElement('button');
-      b.className = 'hint'; b.textContent = `${pre.trim()} ___${post.startsWith(' ') ? ' ' : ''}${post.trim()}`.trim();
-      b.onclick = () => {
-        const ta = $('story');
-        const head = ta.value.replace(/\s+$/, '');
-        const joined = head ? head + (/\n$/.test(ta.value) ? '\n' : ' ') : '';
-        ta.value = joined + pre + post;
-        const caret = joined.length + pre.length;
-        autoGrow(ta); update({story: ta.value});
-        ta.focus(); ta.setSelectionRange(caret, caret);
-      };
+      const P = dayize(pre);
+      b.className = 'hint'; b.textContent = `${P.trim()} ___${post.startsWith(' ') ? ' ' : ''}${post.trim()}`.trim();
+      b.onclick = () => insertPiece(P, '', post);
       if (i >= 6) b.classList.add('more', 'hidden');
       box.appendChild(b);
     });
@@ -1319,13 +1402,13 @@
   /* ================= 좋은 말 따라 쓰기 ================= */
   const norm = s => s.toLowerCase().replace(/[\s.,!?~'"‘’“”]/g, '');
   function renderQuote(){
-    const q = quoteFor(cur);
+    const q = dayize(quoteFor(cur));
     $('quoteText').textContent = q;
     $('trace').value = entry().trace || '';
-    checkTrace();
+    checkTrace(); requestAnimationFrame(fitTrace);
   }
   function checkTrace(){
-    const q = quoteFor(cur), v = $('trace').value;
+    const q = dayize(quoteFor(cur)), v = $('trace').value;
     const ok = v && norm(v) === norm(q);
     $('traceOk').textContent = ok ? t('traceOk') : (v ? '' : t('traceHint'));
     if (v && !ok) { // 쓰는 중에는 남은 글자만 흐리게
@@ -1336,7 +1419,12 @@
       $('ghost').style.visibility = v ? 'hidden' : 'visible';
     }
   }
-  $('trace').addEventListener('input', () => { update({trace: $('trace').value}); checkTrace(); });
+  $('trace').addEventListener('keydown', ev => { if (ev.key === 'Enter') ev.preventDefault(); });
+  $('trace').addEventListener('input', () => {
+    const ta = $('trace'); if (/\n/.test(ta.value)) ta.value = ta.value.replace(/\n/g, ' ');
+    update({trace: ta.value}); checkTrace(); fitTrace();
+  });
+  function fitTrace(){ const ta = $('trace'); ta.style.height = 'auto'; ta.style.height = Math.max(96, ta.scrollHeight, $('ghost').scrollHeight) + 'px'; }
 
   /* ================= 완료 & 도장 ================= */
   $('doneBtn').onclick = () => {
@@ -1346,7 +1434,7 @@
       toast(t('needSomething'));
       return;
     }
-    update({done:true}, true);
+    update({done:true, doneAt:Date.now() + 1}, true);
     renderDone();
     showStamp();
   };
@@ -1355,7 +1443,7 @@
     const o = document.createElement('div');
     o.className = 'overlay';
     o.innerHTML = `<div class="stamp-pop">${stampHtml()}
-      <div class="stamp-msg">${(p => p[Math.floor(Math.random()*p.length)])(t('praises'))}
+      <div class="stamp-msg">${dayize((p => p[Math.floor(Math.random()*p.length)])(t('praises')))}
       ${n > 1 ? `<br><strong style="color:#c0782a">${t('streakPop', n)}</strong>` : ''}
       <br><small style="font-size:15px;color:var(--ink-soft)">${t('tapClose')}</small></div></div>`;
     o.onclick = () => o.remove();
@@ -1374,17 +1462,20 @@
     setTimeout(() => cf.remove(), 4200);
   }
   function renderDone(){
-    const done = entry().done;
+    const e = entry(), done = e.done;
+    const edited = done && e.doneAt && e.updatedAt > e.doneAt;   // 도장 받은 뒤 고쳤는지
     $('miniStamp').classList.toggle('hidden', !done);
-    $('doneBtn').textContent = t(done ? 'doneAgain' : 'done');
+    $('doneBtn').textContent = dayize(t(!done ? 'done' : edited ? 'doneAgain' : 'doneOk'));
     $('miniStamp').innerHTML = stampHtml();
-    $('doneBtn').classList.toggle('again', done);
+    $('doneBtn').classList.toggle('again', !!edited);
+    $('doneBtn').classList.toggle('ok', done && !edited);
   }
 
   /* ================= 화면 전체 그리기 ================= */
   function renderAll(){
     const e = entry();
     renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
+    renderDayTexts(); buildStarters(); renderHelperToggle(); saveSession('write');
     ['story','thanks','kind'].forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
     storyBackup = null; refreshStoryClear();
     w6Used.clear(); if ($('w6')) $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used'));
@@ -1456,6 +1547,8 @@
     $('whoBtn').classList.toggle('hidden', name === 'profile');
     $('tabWrite').classList.toggle('on', name === 'write');
     $('tabAlbum').classList.toggle('on', name === 'album');
+    document.body.classList.toggle('on-profile', name === 'profile');
+    saveSession(name);
     window.scrollTo({top:0});
   }
   $('tabWrite').onclick = () => { saveDrawing(); showView('write'); };
@@ -1469,9 +1562,9 @@
       const d = loadJSON(dataKey(p.id), {});
       const n = Object.keys(d).length;
       return `<div class="p-card">
-        <button class="p-edit" data-edit="${p.id}" aria-label="${t('editAria', escapeHtml(p.name))}">${t('edit')}</button>
         <button class="p-pick" data-id="${p.id}"><span class="p-dot" style="--pc:${p.color}">${initial(p.name)}</span>
-          ${escapeHtml(p.name)}<span class="p-meta">${n ? t('diaryDays', n) : t('noDiary')}</span></button></div>`;
+          ${escapeHtml(p.name)}<span class="p-meta">${n ? t('diaryDays', n) : t('noDiary')}</span></button>
+        <button class="p-edit" data-edit="${p.id}" aria-label="${t('editAria', escapeHtml(p.name))}">${t('edit')}</button></div>`;
     }).join('') || `<p class="p-sub" style="grid-column:1/-1">${t('makeNameFirst')}</p>`;
   }
   $('pList').onclick = ev => {
@@ -1569,7 +1662,7 @@
           <span class="card-date">${shortDate(k)}</span></div>
         ${tags ? `<div class="tags">${tags}</div>` : ''}
         ${e.drawing ? `<img class="thumb" src="${e.drawing}" alt="${k} ${t('drawingAlt')}">` : ''}
-        ${line(t('cardStory'), e.story)}${line(t('cardThanks'), e.thanks)}${line(t('cardKind'), e.kind)}
+        ${line(dayize(t('cardStory'), k), e.story)}${line(t('cardThanks'), e.thanks)}${line(t('cardTrace'), e.trace)}${line(t('cardKind'), e.kind)}
         <span class="open">${selecting ? t(picked.has(k) ? 'toPrint' : 'tapPick') : t('openEdit')}</span>
       </button>`;
     }).join('');
@@ -1622,7 +1715,7 @@
   function printPage(k){
     const e = db[k] || blank();
     const chips = EMOTIONS.map((f, i) =>
-      `<span class="pchip${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${RING_COLORS[i % RING_COLORS.length]};background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
+      `<span class="pchip${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${emoGroup(f).fg};background:${e.emotions.includes(f) ? emoGroup(f).bg : '#f6f0e6'};color:${e.emotions.includes(f) ? emoGroup(f).fg : '#7a6d60'}">${emoLabel(f)}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
     const weather = WEATHERS.map(w => `<span class="pw${e.weather === w.id ? ' on' : ''}">${wSvg(w)}</span>`).join('');
     const text = v => escapeHtml((v || '').trim()).replace(/\n/g, '<br>');
     return `<section class="pp">
@@ -1632,23 +1725,39 @@
         <div class="pp-date">${dateHtml(k)}</div>
         <div class="pp-weather"><span>${t('weather')}</span>${weather}</div>
       </header>
-      <h4>${t('pp1')}</h4>
+      <h4>${dayize(t('pp1'), k)}</h4>
       <div class="pp-chips">${chips}</div>
-      <h4>${t('pp2')}</h4>
+      <h4>${dayize(t('pp2'), k)}</h4>
       <div class="pp-box pp-main">
         <div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>
         <div class="pp-lines">${text(e.story)}</div>
       </div>
-      <h4>${t('pp3')}</h4>
+      <h4>${dayize(t('pp3'), k)}</h4>
       <div class="pp-box pp-short pink"><div class="pp-lines">${text(e.thanks)}</div></div>
-      <h4>${t('pp4')}</h4>
-      <div class="pp-box pp-quote"><div class="pp-q">${escapeHtml(quoteFor(k))}</div><div class="pp-lines one">${text(e.trace)}</div></div>
-      <h4>${t('pp5')}</h4>
+      <h4>${dayize(t('pp4'), k)}</h4>
+      <div class="pp-box pp-quote"><div class="pp-q">${escapeHtml(dayize(quoteFor(k), k))}</div><div class="pp-lines one">${text(e.trace)}</div></div>
+      <h4>${dayize(t('pp5'), k)}</h4>
       <div class="pp-box pp-short blue"><div class="pp-lines">${text(e.kind)}</div></div>
     </section>`;
   }
+  // 인쇄 전에 앱 안에서 A4 미리보기를 먼저 보여 줌
   function printDays(keys){
     if (!keys.length) return;
+    const o = document.createElement('div'); o.className = 'overlay pv-overlay';
+    o.innerHTML = `<div class="pv-bar"><span class="pv-title">${t('pvTitle', keys.length)}</span>
+        <button class="btn-sub pv-close">${t('close')}</button><button class="btn-main pv-print">${t('printSel')}</button></div>
+      <div class="pv-pages">${keys.map(k => `<div class="pv-frame"><div class="pv-sheet">${printPage(k)}</div></div>`).join('')}</div>`;
+    const fit = () => {
+      const s = Math.min(1, (window.innerWidth - 32) / o.querySelector('.pv-sheet').offsetWidth);
+      o.querySelectorAll('.pv-frame').forEach(f => f.style.setProperty('--s', s));
+    };
+    document.body.appendChild(o);
+    fit(); window.addEventListener('resize', fit);
+    const close = () => { window.removeEventListener('resize', fit); o.remove(); };
+    o.querySelector('.pv-close').onclick = close;
+    o.querySelector('.pv-print').onclick = () => { close(); reallyPrint(keys); };
+  }
+  function reallyPrint(keys){
     const area = $('printArea');
     area.innerHTML = keys.map(printPage).join('');
     const imgs = [...area.querySelectorAll('img')];
@@ -1665,10 +1774,11 @@
     document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
-    $('langBtn').textContent = t('langBtn');
+    $('langBtn').textContent = L === 'en' ? '한국어' : 'EN';
+    $('langBtn').setAttribute('aria-label', L === 'en' ? '한국어로 보기' : 'Switch to English');
     EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').textContent = emoLabel(n); });
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
-    colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); });
+    colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); b.querySelector('.cname').textContent = L === 'en' ? p.en : p.n; });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
     buildStarters(); buildHints(); refreshStoryClear();
     $('miniStamp').innerHTML = stampHtml();
@@ -1696,6 +1806,14 @@
   syncTools();
   applyLang();
   showView('profile');
+  (() => {   // 새로고침이면 보던 아이·날짜·화면으로 돌아가기
+    let s = null; try { s = JSON.parse(sessionStorage.getItem(SESSION_KEY)); } catch(e){}
+    restoring = false;
+    if (!s || !profiles.some(p => p.id === s.id)) return;
+    selectProfile(s.id);
+    if (s.cur && s.cur <= todayKey() && s.cur !== cur) go(s.cur);
+    if (s.view === 'album') { renderAlbum(); showView('album'); }
+  })();
 })();
 </script>
 </body>
