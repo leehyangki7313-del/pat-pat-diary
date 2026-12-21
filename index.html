@@ -344,6 +344,7 @@
   .chip-divider{flex-basis:100%;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
   .starters{margin:0 0 8px}
   .starters .hint{border-color:#b8c7e8;background:#f5f8ff;color:#4f6aa6}
+  .starters .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
   .save-state.ok{color:#5e9a4c}
 
@@ -960,12 +961,24 @@
   });
   // 문장 시작 도우미: 누르면 빈칸 자리에 커서가 놓여서 바로 이어 쓸 수 있음
   const STARTERS = [
-    ['오늘은 ', '해서 기뻤어.'], ['가장 기억나는 건 ', '이야.'], ['오늘 ', ' 때문에 속상했어.'],
-    ['오늘 처음으로 ', '을/를 해 봤어.'], ['내일은 ', '하고 싶어.'],
+    ['오늘은 ', '해서 기뻤어.'],
+    ['오늘 가장 재미있었던 일은 ', '이야.'],
+    ['나는 ', ' 때문에 속상했어.'],
+    ['친구랑 ', '해서 신났어.'],
+    ['오늘은 ', '를 처음 해 봤어.'],
+    ['내일은 ', '하고 싶어.'],
+    ['가장 기억나는 건 ', '이야.'],
+    ['', '한 내가 뿌듯했어.'],
+    ['', '에게 고마웠어.'],
+    ['', '해서 조금 무서웠어.'],
+    ['', '해서 미안했어.'],
+    ['오늘 먹은 것 중에 ', '이/가 제일 맛있었어.'],
+    ['오늘 배운 것은 ', '이야.'],
+    ['다음에는 ', '해 보고 싶어.'],
   ];
-  STARTERS.forEach(([pre, post]) => {
+  STARTERS.forEach(([pre, post], i) => {
     const b = document.createElement('button');
-    b.className = 'hint'; b.textContent = `${pre.trim()} ___ ${post.trim()}`;
+    b.className = 'hint'; b.textContent = `${pre.trim()} ___${post.startsWith(' ') ? ' ' : ''}${post.trim()}`.trim();
     b.onclick = () => {
       const t = $('story');
       const head = t.value.replace(/\s+$/, '');
@@ -975,8 +988,18 @@
       autoGrow(t); update({story: t.value});
       t.focus(); t.setSelectionRange(caret, caret);
     };
+    if (i >= 6) b.classList.add('more', 'hidden');
     $('starters').appendChild(b);
   });
+  const moreBtn = document.createElement('button');
+  moreBtn.className = 'hint more-btn'; moreBtn.textContent = '더 보기 ▾';
+  moreBtn.onclick = () => {
+    const open = moreBtn.textContent.startsWith('더');
+    $('starters').querySelectorAll('.more').forEach(x => x.classList.toggle('hidden', !open));
+    moreBtn.textContent = open ? '접기 ▴' : '더 보기 ▾';
+    $('starters').appendChild(moreBtn);
+  };
+  $('starters').appendChild(moreBtn);
 
   /* ================= 좋은 말 따라 쓰기 ================= */
   const norm = s => s.replace(/[\s.,!?~'"‘’“”]/g, '');
