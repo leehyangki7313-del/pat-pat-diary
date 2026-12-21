@@ -150,10 +150,12 @@
     box-shadow:0 0 0 2px #e8ddd0;
   }
   .color.on{box-shadow:0 0 0 3px var(--ink);transform:scale(1.1)}
-  .sizes{display:flex;gap:6px;background:#f7f1e8;border-radius:999px;padding:4px}
-  .size{width:46px;height:46px;border-radius:50%;border:0;background:transparent;display:grid;place-items:center}
+  .sizes{display:flex;gap:4px;background:#f7f1e8;border-radius:999px;padding:4px}
+  .size{min-width:64px;height:58px;border-radius:999px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:14px;color:var(--ink-soft)}
+  .size b{font-weight:normal;line-height:1;font-size:15px}
+  .kind-hints{margin:0 0 10px}
   .size i{display:block;border-radius:50%;background:var(--ink)}
-  .size.on{background:#fff;box-shadow:0 2px 0 #e6d6c3}
+  .size.on{background:#fff;box-shadow:0 2px 0 #e6d6c3;color:var(--ink)}
   .tool{
     border:0;background:#f7f1e8;border-radius:14px;min-height:48px;padding:6px 12px;font-size:16px;
     display:flex;align-items:center;gap:6px;
@@ -344,7 +346,7 @@
   .chip-divider{flex-basis:100%;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
   .starters{margin:0 0 8px}
   .starters .hint{border-color:#b8c7e8;background:#f5f8ff;color:#4f6aa6}
-  .starters .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
+  .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
   .save-state.ok{color:#5e9a4c}
 
@@ -535,8 +537,8 @@
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
         <span>오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.</span></p>
+      <div class="hints kind-hints" id="hints"><span>나에게 해 주는 말 →</span></div>
       <div class="sub-box blue"><textarea class="lined short" id="kind" rows="2" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
-      <div class="hints" id="hints"><span>눌러서 써도 돼요 →</span></div>
     </section>
 
     <div class="done-wrap">
@@ -588,7 +590,13 @@
   ];
   const wSvg = (w, size) => `<svg viewBox="0 0 48 48" ${size?`width="${size}" height="${size}"`:''} style="--fc:${w.fc};--fc2:#e3eaf5" fill="none" stroke="#5d5348" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${w.svg}</svg>`;
 
-  const HINTS = ['오늘도 수고했어!','속상해도 괜찮아.','나는 소중해.','내일은 더 잘할 수 있어!','용기 낸 내가 멋져!','천천히 해도 괜찮아.'];
+  const HINTS = [
+    '오늘도 잘했어!', '나는 소중한 사람이야.', '조금 힘들었지만 포기하지 않았어.', '내일도 힘내자!',
+    '속상해도 괜찮아, 내 마음은 소중해.', '실수해도 괜찮아, 다시 하면 돼.',
+    '나는 할 수 있어!', '나는 사랑받는 아이야.', '천천히 해도 괜찮아.', '용기 낸 내가 멋져!',
+    '나는 날마다 조금씩 자라고 있어.', '내 마음을 말할 수 있어서 대단해.', '나는 나라서 좋아.',
+    '오늘 하루도 수고 많았어.', '울어도 괜찮아, 다시 웃을 수 있어.', '나는 친구에게 친절한 사람이야.',
+  ];
 
   const QUOTES = [
     '나는 나라서 참 좋아요.',
@@ -851,8 +859,7 @@
   SIZES.forEach((s, i) => {
     const b = document.createElement('button');
     b.className = 'size' + (i===1?' on':'');
-    b.setAttribute('aria-label', ['가늘게','보통','굵게'][i]);
-    b.innerHTML = `<i style="width:${s.dot}px;height:${s.dot}px"></i>`;
+    b.innerHTML = `<i style="width:${s.dot}px;height:${s.dot}px"></i><b>${['얇게','보통','굵게'][i]}</b>`;
     b.onclick = () => { size = i; syncTools(); };
     sizeBox.appendChild(b);
   });
@@ -948,6 +955,16 @@
     const t = $(id);
     t.addEventListener('input', () => { autoGrow(t); update({[id]: t.value}); });
   });
+  function addMoreToggle(box){
+    const moreBtn = document.createElement('button');
+    moreBtn.className = 'hint more-btn'; moreBtn.textContent = '더 보기 ▾';
+    moreBtn.onclick = () => {
+      const open = moreBtn.textContent.startsWith('더');
+      box.querySelectorAll('.more').forEach(x => x.classList.toggle('hidden', !open));
+      moreBtn.textContent = open ? '접기 ▴' : '더 보기 ▾';
+    };
+    box.appendChild(moreBtn);
+  }
   const hintBox = $('hints');
   HINTS.forEach(h => {
     const b = document.createElement('button');
@@ -957,8 +974,10 @@
       t.value = t.value.trim() ? t.value.replace(/\s*$/, ' ') + h : h;
       autoGrow(t); update({kind: t.value}); t.focus();
     };
+    if (HINTS.indexOf(h) >= 6) b.classList.add('more', 'hidden');
     hintBox.appendChild(b);
   });
+  addMoreToggle(hintBox);
   // 문장 시작 도우미: 누르면 빈칸 자리에 커서가 놓여서 바로 이어 쓸 수 있음
   const STARTERS = [
     ['오늘은 ', '해서 기뻤어.'],
@@ -991,15 +1010,7 @@
     if (i >= 6) b.classList.add('more', 'hidden');
     $('starters').appendChild(b);
   });
-  const moreBtn = document.createElement('button');
-  moreBtn.className = 'hint more-btn'; moreBtn.textContent = '더 보기 ▾';
-  moreBtn.onclick = () => {
-    const open = moreBtn.textContent.startsWith('더');
-    $('starters').querySelectorAll('.more').forEach(x => x.classList.toggle('hidden', !open));
-    moreBtn.textContent = open ? '접기 ▴' : '더 보기 ▾';
-    $('starters').appendChild(moreBtn);
-  };
-  $('starters').appendChild(moreBtn);
+  addMoreToggle($('starters'));
 
   /* ================= 좋은 말 따라 쓰기 ================= */
   const norm = s => s.replace(/[\s.,!?~'"‘’“”]/g, '');
