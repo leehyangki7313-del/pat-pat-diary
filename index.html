@@ -7,8 +7,10 @@
 <title>마음 그림일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poor+Story&family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
 <style>
+  /* 교보 손글씨 2025 이유빈 (교보문고 무료 글꼴, 파일은 받은 그대로 사용) */
+  @font-face{font-family:'KyoboHandwriting2025lyb';src:url('fonts/KyoboHandwriting2025lyb.ttf') format('truetype');font-display:swap}
   :root{
     --paper:#fffdf8;
     --desk:#f6ecdf;
@@ -24,8 +26,8 @@
     --accent:#ee8b6f;
     --stamp:#e2474b;
     --round:22px;
-    --hand:'Poor Story', 'Jua', system-ui, sans-serif;
-    --title:'Jua', 'Poor Story', system-ui, sans-serif;
+    --hand:'KyoboHandwriting2025lyb', 'Jua', system-ui, sans-serif;
+    --title:'Jua', system-ui, sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
