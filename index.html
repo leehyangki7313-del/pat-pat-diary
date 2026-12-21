@@ -102,14 +102,14 @@
   .weather{display:flex;align-items:center;gap:4px;margin-top:14px;flex-wrap:wrap;justify-content:center;width:100%}
   .weather-label{font-size:19px;margin-right:6px}
   .wbtn{
-    border:0;background:transparent;width:62px;height:72px;border-radius:18px;padding:4px 0 0;
+    border:3px solid transparent;background:transparent;width:66px;height:78px;border-radius:20px;padding:3px 0 0;
     display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;color:var(--ink-soft);
     transition:background .2s, transform .15s;
   }
-  .wbtn svg{width:42px;height:42px}
-  .wbtn svg .f{fill:transparent;transition:fill .25s}
-  .wbtn.on{background:#fff6e3;color:var(--ink);transform:scale(1.06)}
-  .wbtn.on svg .f{fill:var(--fc)}
+  .wbtn svg{width:46px;height:46px;opacity:.55;filter:saturate(.55);transition:opacity .2s, filter .2s, transform .2s}
+  .wbtn:hover svg{opacity:.85}
+  .wbtn.on{background:#fff;border-color:var(--wc);color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb, var(--wc) 35%, transparent)}
+  .wbtn.on svg{opacity:1;filter:none;transform:scale(1.08)}
 
   /* ---------- 감정 칩 ---------- */
   .chips{display:flex;flex-wrap:wrap;gap:12px 10px}
@@ -304,6 +304,7 @@
   }
 
   /* ---------- 아이 프로필 ---------- */
+  .lang-btn{border:0;background:#e9f0fb;color:#4f6aa6;border-radius:999px;padding:8px 14px;font-size:16px;min-height:44px;box-shadow:0 3px 0 #c9d5ec}
   .who-btn{
     border:0;background:#fff;border-radius:999px;padding:8px 16px 8px 8px;font-size:19px;min-height:50px;
     display:flex;align-items:center;gap:8px;box-shadow:0 3px 0 #e6d6c3;max-width:46vw;
@@ -401,8 +402,9 @@
     .pp-date u{text-decoration:none;border-bottom:0.5mm solid #b9a993;padding:0 1.5mm}
     .pp-weather{display:flex;align-items:center;gap:1.5mm;font-size:11pt}
     .pw svg{width:10mm;height:10mm;display:block}
+    .pw svg{opacity:.45;filter:saturate(.4)}
     .pw.on{border-radius:50%;outline:0.6mm solid #e2474b;outline-offset:-0.3mm}
-    .pw.on svg .f{fill:var(--fc)}
+    .pw.on svg{opacity:1;filter:none}
     .pp h4{margin:2.5mm 0 0;font-weight:normal;font-size:11pt;color:#5a5f86}
     .pp-chips{display:flex;flex-wrap:wrap;gap:2mm 1.8mm;padding:1mm 1mm 0}
     .pchip{position:relative;font-size:10.5pt;padding:1.3mm 2.6mm;border-radius:2.5mm}
@@ -439,48 +441,49 @@
 <header class="topbar">
   <div class="brand">
     <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="28" height="33" rx="5" fill="#f8d9df"/><rect x="6" y="4" width="7" height="33" rx="3" fill="#ee8b6f"/><path d="M23 25c-5-3-7-6-5-8.5 1.5-1.8 4-1.2 5 .7 1-1.9 3.5-2.5 5-.7 2 2.5 0 5.5-5 8.5z" fill="#e2474b"/></svg>
-    마음 그림일기
+    <span data-i18n="title">마음 그림일기</span>
   </div>
-  <button class="who-btn" id="whoBtn" aria-label="아이 바꾸기"><i id="whoDot"></i><span id="whoName"></span></button>
+  <button class="lang-btn" id="langBtn">English</button>
+  <button class="who-btn" id="whoBtn" data-i18n-aria="whoAria" aria-label="아이 바꾸기"><i id="whoDot"></i><span id="whoName"></span></button>
 </header>
 <nav class="tabs" id="tabs">
-  <button class="tab-btn on" id="tabWrite">일기 쓰기</button>
-  <button class="tab-btn" id="tabAlbum">지난 일기</button>
+  <button class="tab-btn on" id="tabWrite" data-i18n="tabWrite">일기 쓰기</button>
+  <button class="tab-btn" id="tabAlbum" data-i18n="tabAlbum">지난 일기</button>
   <span class="streak" id="streak"></span>
 </nav>
 
 <!-- ================= 시작: 프로필 고르기 ================= -->
 <main id="profileView" class="profiles hidden">
   <div class="notebook" style="text-align:center">
-    <h2 class="p-title">누가 일기를 쓸까요?</h2>
-    <p class="p-sub">내 이름을 눌러서 시작해요</p>
+    <h2 class="p-title" data-i18n="pTitle">누가 일기를 쓸까요?</h2>
+    <p class="p-sub" data-i18n="pSub">내 이름을 눌러서 시작해요</p>
     <div class="p-list" id="pList"></div>
-    <button class="p-add" id="pAdd">+ 새 친구 추가하기</button>
+    <button class="p-add" id="pAdd" data-i18n="pAdd">+ 새 친구 추가하기</button>
   </div>
 </main>
 
 <!-- ================= 일기 쓰기 ================= -->
 <main id="writeView">
   <article class="notebook">
-    <div id="miniStamp" class="mini-stamp hidden"><div class="stamp">참<br>잘했어요<small>★ ★ ★</small></div></div>
+    <div id="miniStamp" class="mini-stamp hidden"></div>
 
     <!-- 1. 날짜 & 날씨 -->
     <section class="sec">
       <div class="date-row">
         <div class="date-nav">
-          <button class="round-btn" id="prevDay" aria-label="어제 일기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <button class="date-text" id="dateText" aria-label="달력 열기"></button>
-          <button class="round-btn" id="nextDay" aria-label="다음 날 일기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          <button class="round-btn" id="prevDay" data-i18n-aria="prevAria" aria-label="어제 일기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="date-text" id="dateText" data-i18n-aria="calAria" aria-label="달력 열기"></button>
+          <button class="round-btn" id="nextDay" data-i18n-aria="nextAria" aria-label="다음 날 일기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
-        <div class="weather" id="weather"><span class="weather-label">날씨</span></div>
+        <div class="weather" id="weather"><span class="weather-label" data-i18n="weather">날씨</span></div>
       </div>
-      <div style="text-align:center;margin-top:6px"><button class="today-pill hidden" id="goToday">오늘로 돌아가기</button></div>
+      <div style="text-align:center;margin-top:6px"><button class="today-pill hidden" id="goToday" data-i18n="goToday">오늘로 돌아가기</button></div>
     </section>
 
     <!-- 2. 감정 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span>오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small style="color:var(--ink-soft);font-size:15px">(여러 개 골라도 돼요)</small></span></p>
+        <span data-i18n="q1">오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small style="color:var(--ink-soft);font-size:15px">(여러 개 골라도 돼요)</small></span></p>
       <div class="chips" id="chips"></div>
       <div class="picked" id="picked"></div>
     </section>
@@ -488,47 +491,47 @@
     <!-- 3. 그림 & 글 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span>왜 그런 마음이 들었는지 <b>오늘 하루를 돌아보고</b> <em>그림이나 글로</em> 표현해 보세요.</span></p>
+        <span data-i18n="q2">왜 그런 마음이 들었는지 <b>오늘 하루를 돌아보고</b> <em>그림이나 글로</em> 표현해 보세요.</span></p>
       <div class="box">
         <div class="draw-wrap">
           <canvas id="pad" width="800" height="500"></canvas>
-          <div class="pad-hint" id="padHint">여기에 손가락으로 그려 보세요 ✏</div>
+          <div class="pad-hint" id="padHint" data-i18n="padHint">여기에 손가락으로 그려 보세요 ✏</div>
         </div>
         <div class="tools">
           <div class="colors" id="colors"></div>
         </div>
         <div class="tools">
           <div class="sizes" id="sizes"></div>
-          <button class="tool" id="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l6 6" /><path d="M8 20h12" stroke-linecap="round"/></svg>지우개</button>
+          <button class="tool" id="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l6 6" /><path d="M8 20h12" stroke-linecap="round"/></svg><span data-i18n="eraser">지우개</span></button>
           <span class="spacer"></span>
-          <button class="tool" id="undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg>되돌리기</button>
-          <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>다 지우기</button>
+          <button class="tool" id="undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span data-i18n="undo">되돌리기</span></button>
+          <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">다 지우기</span></button>
         </div>
 
-        <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg>글로 써 보기</div>
-        <div class="hints starters" id="starters"><span>이렇게 시작해 봐요 →</span></div>
-        <textarea class="lined" id="story" rows="3" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
+        <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span></div>
+        <div class="hints starters" id="starters"><span data-i18n="startersLabel">이렇게 시작해 봐요 →</span></div>
+        <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
       </div>
     </section>
 
     <!-- 4. 감사 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span>오늘 있었던 일 중에서 <em>감사한 일 한 가지</em>를 떠올리고 써 보세요.</span></p>
-      <div class="sub-box"><textarea class="lined short" id="thanks" rows="2" placeholder="예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다."></textarea></div>
+        <span data-i18n="q3">오늘 있었던 일 중에서 <em>감사한 일 한 가지</em>를 떠올리고 써 보세요.</span></p>
+      <div class="sub-box"><textarea class="lined short" id="thanks" rows="2" data-i18n-ph="thanksPh" placeholder="예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다."></textarea></div>
     </section>
 
     <!-- 5. 좋은 말 따라 쓰기 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span>오늘의 <em>좋은 말</em>을 소리 내어 읽고, 한 줄 따라 써 보세요.</span></p>
+        <span data-i18n="q4">오늘의 <em>좋은 말</em>을 소리 내어 읽고, 한 줄 따라 써 보세요.</span></p>
       <div class="quote-card">
-        <div class="q-label">✦ 오늘의 좋은 말 ✦</div>
+        <div class="q-label" data-i18n="qLabel">✦ 오늘의 좋은 말 ✦</div>
         <div class="quote-text" id="quoteText"></div>
       </div>
       <div class="trace">
         <div class="ghost" id="ghost" aria-hidden="true"></div>
-        <input id="trace" autocomplete="off" aria-label="좋은 말 따라 쓰기">
+        <input id="trace" autocomplete="off" data-i18n-aria="traceAria" aria-label="좋은 말 따라 쓰기">
       </div>
       <div class="trace-ok" id="traceOk"></div>
     </section>
@@ -536,14 +539,14 @@
     <!-- 6. 따뜻한 말 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span>오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.</span></p>
-      <div class="hints kind-hints" id="hints"><span>나에게 해 주는 말 →</span></div>
-      <div class="sub-box blue"><textarea class="lined short" id="kind" rows="2" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
+        <span data-i18n="q5">오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.</span></p>
+      <div class="hints kind-hints" id="hints"><span data-i18n="hintsLabel">나에게 해 주는 말 →</span></div>
+      <div class="sub-box blue"><textarea class="lined short" id="kind" rows="2" data-i18n-ph="kindPh" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
     </section>
 
     <div class="done-wrap">
       <button class="done-btn" id="doneBtn">오늘 일기 완료!</button>
-      <div><button class="print-btn" id="printOne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>종이로 뽑기 (A4)</button></div>
+      <div><button class="print-btn" id="printOne"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span data-i18n="printOne">종이로 뽑기 (A4)</span></button></div>
       <div class="save-state" id="saveState"></div>
     </div>
   </article>
@@ -555,14 +558,14 @@
   <p class="summary" id="albumSummary"></p>
   <div class="feel-stats" id="feelStats"></div>
   <div class="album-tools" id="albumTools">
-    <button class="print-btn" id="selMode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg>여러 날 골라서 종이로 뽑기</button>
+    <button class="print-btn" id="selMode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v7H7z"/></svg><span data-i18n="selMode">여러 날 골라서 종이로 뽑기</span></button>
   </div>
   <div class="sel-bar hidden" id="selBar">
-    <div class="sel-row"><span>기간</span><input type="date" id="fromDate"> ~ <input type="date" id="toDate"><button class="tool" id="rangePick">이 기간 고르기</button></div>
-    <div class="sel-row"><button class="tool" id="selAll">모두 고르기</button><button class="tool" id="selNone">모두 빼기</button>
+    <div class="sel-row"><span data-i18n="period">기간</span><input type="date" id="fromDate"> ~ <input type="date" id="toDate"><button class="tool" id="rangePick" data-i18n="rangePick">이 기간 고르기</button></div>
+    <div class="sel-row"><button class="tool" id="selAll" data-i18n="selAll">모두 고르기</button><button class="tool" id="selNone" data-i18n="selNone">모두 빼기</button>
       <span class="sel-count" id="selCount"></span></div>
-    <div class="sel-row"><button class="btn-sub" id="selCancel">그만하기</button><button class="btn-main" id="printSel">인쇄하기</button></div>
-    <p class="sel-tip">일기 카드를 눌러서 하나씩 고르거나 뺄 수도 있어요.</p>
+    <div class="sel-row"><button class="btn-sub" id="selCancel" data-i18n="selCancel">그만하기</button><button class="btn-main" id="printSel" data-i18n="printSel">인쇄하기</button></div>
+    <p class="sel-tip" data-i18n="selTip">일기 카드를 눌러서 하나씩 고르거나 뺄 수도 있어요.</p>
   </div>
   <div class="cards" id="cards"></div>
 </main>
@@ -581,14 +584,41 @@
     '불편했다','만족했다','괘씸했다','웃겼다','무서웠다','속상했다'];
   const RING_COLORS = ['#e2474b','#ee8b2f','#3f8fd6','#4caf6d','#9b5fd0'];
 
+  // 귀여운 날씨 그림 (둥근 외곽선 + 파스텔 채우기 + 얼굴)
+  const INK = '#5d5348';
+  const face = (x, y, sleepy) => `
+    <ellipse cx="${x-7}" cy="${y+2.6}" rx="2.3" ry="1.4" fill="#ffb3c1" stroke="none" opacity=".85"/>
+    <ellipse cx="${x+7}" cy="${y+2.6}" rx="2.3" ry="1.4" fill="#ffb3c1" stroke="none" opacity=".85"/>
+    ${sleepy
+      ? `<path d="M${x-5.6} ${y}q1.6 1.6 3.2 0M${x+2.4} ${y}q1.6 1.6 3.2 0" stroke-width="1.6"/>`
+      : `<circle cx="${x-4}" cy="${y}" r="1.7" fill="${INK}" stroke="none"/><circle cx="${x+4}" cy="${y}" r="1.7" fill="${INK}" stroke="none"/>
+         <circle cx="${x-3.5}" cy="${y-.6}" r=".55" fill="#fff" stroke="none"/><circle cx="${x+4.5}" cy="${y-.6}" r=".55" fill="#fff" stroke="none"/>`}
+    <path d="M${x-2.6} ${y+3.2}q2.6 2.6 5.2 0" stroke-width="1.6"/>`;
+  const CLOUD = 'M14 36C8.5 36 6 30.5 9.5 27C8 21 13.5 17 18.5 19C20.5 12.5 30.5 11.5 33 18.5C39 18 42.5 23.5 40 28.5C42.5 32 40 36 36 36Z';
+  const rays = (cx, cy, r1, r2, n) => Array.from({length:n}, (_, i) => {
+    const a = i / n * Math.PI * 2 - Math.PI / 2;
+    return `M${(cx + Math.cos(a)*r1).toFixed(1)} ${(cy + Math.sin(a)*r1).toFixed(1)}L${(cx + Math.cos(a)*r2).toFixed(1)} ${(cy + Math.sin(a)*r2).toFixed(1)}`;
+  }).join('');
+  const drop = (x, y) => `<path d="M${x} ${y-4.5}c2.3 2.7 3.2 4.2 3.2 5.4a3.2 3.2 0 0 1-6.4 0c0-1.2.9-2.7 3.2-5.4z" fill="#8ec2f0" stroke-width="1.6"/>`;
+  const flake = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff" stroke="#8fb0d8" stroke-width="1.5"/>`;
   const WEATHERS = [
-    {id:'sun', name:'맑음', fc:'#ffd54a', svg:`<circle class="f" cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="8"/><path d="M24 6v5M24 37v5M6 24h5M37 24h5M11 11l3.5 3.5M33.5 33.5L37 37M11 37l3.5-3.5M33.5 14.5L37 11"/>`},
-    {id:'partly', name:'구름 조금', fc:'#ffd54a', svg:`<circle class="f" cx="18" cy="18" r="7"/><circle cx="18" cy="18" r="7"/><path d="M18 5v3M5 18h3M8.8 8.8l2 2M27.2 8.8l-2 2"/><path class="f" style="fill:var(--fc2)" d="M17 38h17a7 7 0 000-14 9 9 0 00-17 2 6 6 0 000 12z"/><path d="M17 38h17a7 7 0 000-14 9 9 0 00-17 2 6 6 0 000 12z"/>`},
-    {id:'cloud', name:'흐림', fc:'#b9c4d6', svg:`<path class="f" d="M14 36h20a8 8 0 000-16 11 11 0 00-21 3 6.5 6.5 0 001 13z"/><path d="M14 36h20a8 8 0 000-16 11 11 0 00-21 3 6.5 6.5 0 001 13z"/>`},
-    {id:'rain', name:'비', fc:'#9cc3ec', svg:`<path class="f" d="M14 28h20a7 7 0 000-14 10 10 0 00-19 3 5.5 5.5 0 00-1 11z"/><path d="M14 28h20a7 7 0 000-14 10 10 0 00-19 3 5.5 5.5 0 00-1 11z"/><path d="M17 33l-2 5M25 33l-2 5M33 33l-2 5"/>`},
-    {id:'snow', name:'눈', fc:'#d3e6f7', svg:`<path class="f" d="M14 26h20a7 7 0 000-14 10 10 0 00-19 3 5.5 5.5 0 00-1 11z"/><path d="M14 26h20a7 7 0 000-14 10 10 0 00-19 3 5.5 5.5 0 00-1 11z"/><path d="M16 32v6M13.4 33.5l5.2 3M13.4 36.5l5.2-3M32 32v6M29.4 33.5l5.2 3M29.4 36.5l5.2-3M24 34v4"/>`},
+    {id:'sun', name:'맑음', wc:'#f2a33a', svg:
+      `<path d="${rays(24,24,15.5,20,8)}" stroke="#f2a33a" stroke-width="2.8"/>
+       <circle cx="24" cy="24" r="12" fill="#ffe27a"/>${face(24, 23.5)}`},
+    {id:'partly', name:'구름 조금', wc:'#f2a33a', svg:
+      `<path d="${rays(16,15,11,14.5,6)}" stroke="#f2a33a" stroke-width="2.4"/>
+       <circle cx="16" cy="15" r="8.5" fill="#ffe27a"/>
+       <g transform="translate(3 3)"><path d="${CLOUD}" fill="#f4f7fd"/>${face(25, 29)}</g>`},
+    {id:'cloud', name:'흐림', wc:'#8f9bb3', svg:
+      `<g transform="translate(0 1)"><path d="${CLOUD}" fill="#dbe3f0"/>${face(24.5, 28, true)}</g>`},
+    {id:'rain', name:'비', wc:'#5c9be0', svg:
+      `<g transform="translate(0 -6)"><path d="${CLOUD}" fill="#cfe1f7"/>${face(24.5, 28)}</g>
+       ${drop(15, 40)}${drop(24.5, 43)}${drop(34, 40)}`},
+    {id:'snow', name:'눈', wc:'#7fb0de', svg:
+      `<g transform="translate(0 -6)"><path d="${CLOUD}" fill="#eef4fc"/>${face(24.5, 28)}</g>
+       ${flake(14, 41)}${flake(24.5, 44)}${flake(35, 41)}`},
   ];
-  const wSvg = (w, size) => `<svg viewBox="0 0 48 48" ${size?`width="${size}" height="${size}"`:''} style="--fc:${w.fc};--fc2:#e3eaf5" fill="none" stroke="#5d5348" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">${w.svg}</svg>`;
+  const wSvg = (w, size) => `<svg viewBox="0 0 48 48" ${size?`width="${size}" height="${size}"`:''} fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${w.svg}</svg>`;
 
   const HINTS = [
     '오늘도 잘했어!', '나는 소중한 사람이야.', '조금 힘들었지만 포기하지 않았어.', '내일도 힘내자!',
@@ -677,8 +707,160 @@
   const DOW = ['일','월','화','수','목','금','토'];
   const todayKey = () => keyOf(new Date());
   const addDays = (k, n) => { const d = fromKey(k); d.setDate(d.getDate()+n); return keyOf(d); };
-  const quoteFor = k => { const d = fromKey(k); const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000); return QUOTES[((n % QUOTES.length)+QUOTES.length) % QUOTES.length]; };
+  const quoteFor = k => { const d = fromKey(k); const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000); const Q = L === 'en' ? QUOTES_EN : QUOTES; return Q[((n % Q.length)+Q.length) % Q.length]; };
   const longDate = k => { const d = fromKey(k); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`; };
+
+
+  /* ================= 한국어 / English ================= */
+  const LANG_KEY = 'maeumDiary.lang';
+  let L = localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ko';
+
+  const EMO_EN = {
+    '기뻤다':'glad','슬펐다':'sad','재미있다':'fun','지루했다':'bored','고마웠다':'thankful','미안했다':'sorry','행복했다':'happy',
+    '미웠다':'annoyed','설렜다':'eager','분했다':'frustrated','뿌듯했다':'proud','서운했다':'let down','신났다':'excited','후회했다':'regretful',
+    '홀가분했다':'free','지쳤다':'tired','좋다':'good','싫다':'not good','편안했다':'calm','불행했다':'unhappy','후련했다':'relieved',
+    '불편했다':'uncomfortable','만족했다':'satisfied','괘씸했다':'treated unfairly','웃겼다':'funny','무서웠다':'scared','속상했다':'upset',
+  };
+  const emoLabel = n => L === 'en' ? (EMO_EN[n] || n) : n;
+  const WEATHER_EN = {sun:'Sunny', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rainy', snow:'Snowy'};
+  const weatherName = w => L === 'en' ? WEATHER_EN[w.id] : w.name;
+
+  const QUOTES_EN = [
+    'I am happy to be me.', 'It is okay to go slow.', 'Mistakes help me learn.', 'Say thank you first.',
+    'Smile and have a good day.', 'Think about how friends feel.', 'Finish what you start.', 'I can do it!',
+    'It is okay to cry. I can smile again.', 'I love you is a magic word.', 'Asking questions is brave.',
+    'Use words to share your feelings.', 'Saying sorry makes me strong.', 'I am a little bigger than yesterday.',
+    'Kindness comes back to you.', 'Keep trying and you will find a way.', 'I am a treasure to my family.',
+    'Together is more fun.', 'Kind words make kind hearts.', 'Take care of your body and heart.',
+    'Flowers bloom when you wait.', 'I did a great job today.', 'Wrong answers help me learn.',
+    'Every friend is special, just like me.', 'A smile brings good luck.', 'Let bad feelings fly away.',
+    'Step by step, I can go far.', 'Practice makes progress.', 'I can say hello first.',
+    'Ask for help when it is hard.', 'Books open big worlds.', 'I shine every day.',
+    'Gentle words make a gentle heart.', 'I tidy up my own things.', 'Give yourself a high five.',
+    'A warm heart makes a warm world.', 'Starting is half the job!', 'Dreams grow when you dream.',
+    'Sharing makes my heart bigger.', 'Tomorrow is a brand new day.',
+  ];
+  const HINTS_EN = [
+    'I did a great job today!', 'I am special.', "It was hard, but I didn't give up.", "Tomorrow, I'll do my best!",
+    "It's okay to feel upset. My feelings matter.", 'Mistakes are okay. I can try again.',
+    'I can do it!', 'I am loved.', "It's okay to go slowly.", 'I was brave!',
+    'I grow a little every day.', 'I can say how I feel. That is great!', 'I like being me.',
+    'I worked hard today.', "It's okay to cry. I can smile again.", 'I am kind to my friends.',
+  ];
+  const STARTERS_EN = [
+    ['I was happy because ', '.'], ['The most fun thing today was ', '.'], ['I was upset because ', '.'],
+    ['I had fun ', ' with my friend.'], ['Today I tried ', ' for the first time.'], ['Tomorrow I want to ', '.'],
+    ['I will always remember ', '.'], ['I was proud that I ', '.'], ['I was thankful to ', '.'],
+    ['I felt scared when ', '.'], ['I felt sorry because ', '.'], ['The yummiest food today was ', '.'],
+    ['Today I learned ', '.'], ['Next time I want to try ', '.'],
+  ];
+  const DOW_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+
+  const I18N = {
+    ko: {
+      title:'마음 그림일기', whoAria:'아이 바꾸기', tabWrite:'일기 쓰기', tabAlbum:'지난 일기', langBtn:'English',
+      pTitle:'누가 일기를 쓸까요?', pSub:'내 이름을 눌러서 시작해요', pAdd:'+ 새 친구 추가하기',
+      prevAria:'어제 일기', calAria:'달력 열기', nextAria:'다음 날 일기', weather:'날씨', goToday:'오늘로 돌아가기',
+      q1:'오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small style="color:var(--ink-soft);font-size:15px">(여러 개 골라도 돼요)</small>',
+      q2:'왜 그런 마음이 들었는지 <b>오늘 하루를 돌아보고</b> <em>그림이나 글로</em> 표현해 보세요.',
+      padHint:'여기에 손가락으로 그려 보세요 ✏', eraser:'지우개', undo:'되돌리기', clear:'다 지우기',
+      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', startersLabel:'이렇게 시작해 봐요 →',
+      storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
+      q3:'오늘 있었던 일 중에서 <em>감사한 일 한 가지</em>를 떠올리고 써 보세요.',
+      thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
+      q4:'오늘의 <em>좋은 말</em>을 소리 내어 읽고, 한 줄 따라 써 보세요.', qLabel:'✦ 오늘의 좋은 말 ✦', traceAria:'좋은 말 따라 쓰기',
+      q5:'오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.',
+      hintsLabel:'나에게 해 주는 말 →', kindPh:'예) 속상했지만 끝까지 참은 내가 멋져!',
+      done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', printOne:'종이로 뽑기 (A4)',
+      albumDefault:'지난 일기 모아보기', selMode:'여러 날 골라서 종이로 뽑기', period:'기간', rangePick:'이 기간 고르기',
+      selAll:'모두 고르기', selNone:'모두 빼기', selCancel:'그만하기', printSel:'인쇄하기',
+      selTip:'일기 카드를 눌러서 하나씩 고르거나 뺄 수도 있어요.',
+      saving:'저장하는 중…', saved:'저장됐어요 ✓', full:'저장 공간이 꽉 찼어요. 오래된 그림을 지워 주세요.', fullToast:'저장 공간이 부족해요!',
+      no:'아니요', streak:n => `★ 연속 ${n}일째 도장!`,
+      todayNote:'오늘의 일기 · 눌러서 달력 보기', pastNote:'지난 일기 · 눌러서 달력 보기', last:'지난번',
+      picked:l => `고른 마음: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'모두 취소',
+      pickHint:'마음 단어를 누르면 동그라미가 그려져요. 한 번 더 누르면 지워져요.',
+      clearQ:'그림을 다 지울까요?', clearText:'지워도 되돌리기를 누르면 다시 살릴 수 있어요.', clearOk:'다 지우기',
+      more:'더 보기 ▾', less:'접기 ▴',
+      traceOk:'와! 똑같이 잘 따라 썼어요 ★', traceHint:'흐린 글씨 위에 똑같이 써 보세요.',
+      stamp:'참<br>잘했어요', praises:['오늘 마음을 잘 들여다봤어요!','내 마음을 솔직하게 써서 멋져요!','매일매일 쑥쑥 자라고 있어요!','오늘 일기도 반짝반짝 빛나요!'],
+      needSomething:'마음을 하나 고르거나, 그림이나 글을 조금 남겨 볼까요?', streakPop:n => `${n}일 연속으로 썼어요!`, tapClose:'화면을 누르면 닫혀요',
+      calendar:'달력', prevMonth:'이전 달', nextMonth:'다음 달', legendWriting:'쓰는 중', legendDone:'완료 도장', close:'닫기',
+      monthTitle:(y, m) => `${y}년 ${m+1}월`, calStreak:(s, n) => `이번 달 도장 ${s}개` + (n ? ` · 지금 ${n}일 연속!` : ''),
+      edit:'바꾸기', editAria:name => `${name} 이름 바꾸기`, diaryDays:n => `일기 ${n}일`, noDiary:'아직 일기 없음',
+      makeNameFirst:'아래 버튼을 눌러 이름을 만들어 주세요.', nameDialog:'이름 정하기', newFriendQ:'새 친구의 이름은?', editQ:'이름이나 색 바꾸기',
+      namePh:'이름을 써 주세요', pickColor:'좋아하는 색을 골라요', cancel:'취소', make:'만들기', change:'바꾸기', nameNeeded:'이름을 써 주세요!',
+      albumTitle:name => `${name}의 지난 일기`,
+      albumSummary:(k, d, n) => `지금까지 ${k}일 일기를 썼어요. 칭찬 도장 ${d}개!` + (n ? ` 지금 ${n}일 연속이에요.` : ''),
+      oftenFelt:'자주 고른 마음', times:(f, c) => `${f} ${c}번`,
+      empty:'아직 쓴 일기가 없어요.<br>오늘의 마음부터 골라 볼까요?',
+      cardStory:'오늘 하루', cardThanks:'감사한 일', cardKind:'나에게 하는 말', drawingAlt:'그림',
+      toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
+      pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
+      ppWho:name => `${name}의 마음 그림일기`,
+      pp1:'♥ 오늘 나의 마음은 어땠는지 골라 보세요.', pp2:'♥ 왜 그런 마음이 들었는지 오늘 하루를 돌아보고 그림이나 글로 표현해 보세요.',
+      pp3:'♥ 오늘 있었던 일 중에서 감사한 일 한 가지를 떠올리고 써 보세요.', pp4:'♥ 오늘의 좋은 말 따라 쓰기',
+      pp5:'♥ 오늘 나의 마음을 알아주세요. 그리고 자신에게 따뜻한 말 한 마디',
+    },
+    en: {
+      title:'My Feelings Diary', whoAria:'Change child', tabWrite:'Write', tabAlbum:'My Diaries', langBtn:'한국어',
+      pTitle:'Who is writing today?', pSub:'Tap your name to start', pAdd:'+ Add a new friend',
+      prevAria:'Previous day', calAria:'Open calendar', nextAria:'Next day', weather:'Weather', goToday:'Back to today',
+      q1:'How did <em>my heart</em> feel today? Pick the words. <small style="color:var(--ink-soft);font-size:15px">(You can pick many)</small>',
+      q2:'Why did I feel that way? <b>Look back on today</b> and show it <em>with a drawing or words</em>.',
+      padHint:'Draw here with your finger ✏', eraser:'Eraser', undo:'Undo', clear:'Clear all',
+      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', startersLabel:'Try starting like this →',
+      storyPh:'e.g. I played tag at the park with my friend. It was fun!',
+      q3:'Think of <em>one thing you are thankful for</em> today and write it.',
+      thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
+      q4:'Read <em>today\'s good words</em> out loud, then copy them on the line.', qLabel:'✦ Today\'s Good Words ✦', traceAria:'Copy the good words',
+      q5:'Notice how my heart feels. Then <b>say something kind to myself</b>.',
+      hintsLabel:'Kind words for me →', kindPh:'e.g. I was upset, but I stayed calm. Good job, me!',
+      done:'I finished my diary!', doneAgain:'Finish again', printOne:'Print on paper (A4)',
+      albumDefault:'My Diaries', selMode:'Pick days to print', period:'Dates', rangePick:'Pick these days',
+      selAll:'Select all', selNone:'Clear', selCancel:'Cancel', printSel:'Print',
+      selTip:'You can also tap a diary card to pick it or take it out.',
+      saving:'Saving…', saved:'Saved ✓', full:'Storage is full. Please delete some old drawings.', fullToast:'Not enough storage!',
+      no:'No', streak:n => `★ ${n}-day stamp streak!`,
+      todayNote:"Today's diary · tap for calendar", pastNote:'Past diary · tap for calendar', last:'last time',
+      picked:l => `My feelings: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'Clear all',
+      pickHint:'Tap a feeling to circle it. Tap again to erase the circle.',
+      clearQ:'Erase the whole drawing?', clearText:'You can bring it back with Undo.', clearOk:'Erase',
+      more:'More ▾', less:'Less ▴',
+      traceOk:'Wow! You copied it perfectly ★', traceHint:'Write the same words on top of the light letters.',
+      stamp:'Great<br>Job!', praises:['You looked closely at your feelings!','You wrote your feelings honestly. Awesome!','You are growing every day!','Your diary shines today!'],
+      needSomething:'Pick a feeling, or draw or write a little first!', streakPop:n => `You wrote ${n} days in a row!`, tapClose:'Tap anywhere to close',
+      calendar:'Calendar', prevMonth:'Previous month', nextMonth:'Next month', legendWriting:'Started', legendDone:'Stamped', close:'Close',
+      monthTitle:(y, m) => `${MON_EN[m]} ${y}`, calStreak:(s, n) => `${s} stamp${s === 1 ? '' : 's'} this month` + (n ? ` · ${n} days in a row!` : ''),
+      edit:'Edit', editAria:name => `Edit ${name}`, diaryDays:n => `${n} diar${n === 1 ? 'y' : 'ies'}`, noDiary:'No diary yet',
+      makeNameFirst:'Tap the button below to add your name.', nameDialog:'Your name', newFriendQ:"What's your name?", editQ:'Change name or color',
+      namePh:'Write your name', pickColor:'Pick your favorite color', cancel:'Cancel', make:'Make', change:'Save', nameNeeded:'Please write a name!',
+      albumTitle:name => `${name}'s Diaries`,
+      albumSummary:(k, d, n) => `You wrote ${k} diar${k === 1 ? 'y' : 'ies'} and got ${d} stamp${d === 1 ? '' : 's'}!` + (n ? ` ${n} days in a row now.` : ''),
+      oftenFelt:'Feelings I picked most', times:(f, c) => `${f} ×${c}`,
+      empty:"No diaries yet.<br>Let's start by picking today's feelings!",
+      cardStory:'My day', cardThanks:'Thankful for', cardKind:'Kind words to me', drawingAlt:'drawing',
+      toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
+      pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
+      ppWho:name => `${name}'s Feelings Diary`,
+      pp1:'♥ How did my heart feel today?', pp2:'♥ Why did I feel that way? Show my day with a drawing or words.',
+      pp3:'♥ One thing I am thankful for today', pp4:"♥ Copy today's good words",
+      pp5:'♥ Notice how my heart feels, and say something kind to myself.',
+    },
+  };
+  const t = (k, ...a) => { const v = I18N[L][k] !== undefined ? I18N[L][k] : I18N.ko[k]; return typeof v === 'function' ? v(...a) : v; };
+  const stampHtml = () => `<div class="stamp">${t('stamp')}<small>★ ★ ★</small></div>`;
+  // 날짜 표시 (밑줄 있는 일기장 모양)
+  function dateHtml(k){
+    const d = fromKey(k);
+    return L === 'en'
+      ? `<u>${DOW_EN[d.getDay()]}</u>, <u>${MON_EN[d.getMonth()]}</u> <u>${d.getDate()}</u>, <u>${d.getFullYear()}</u>`
+      : `<u>${d.getFullYear()}</u>년 <u>${d.getMonth()+1}</u>월 <u>${d.getDate()}</u>일 <u>${DOW[d.getDay()]}</u>요일`;
+  }
+  const shortDate = k => { const d = fromKey(k); return L === 'en'
+    ? `${DOW_EN[d.getDay()].slice(0,3)}, ${MON_EN[d.getMonth()].slice(0,3)} ${d.getDate()}`
+    : `${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`; };
 
   let cur = todayKey();
   const blank = () => ({weather:'', emotions:[], drawing:'', story:'', thanks:'', kind:'', trace:'', done:false});
@@ -696,7 +878,7 @@
     e.updatedAt = Date.now();
     if (isEmpty(e)) delete db[cur]; else db[cur] = e;
     clearTimeout(saveTimer);
-    setSaveState('저장하는 중…', false);
+    setSaveState(t('saving'), false);
     if (immediate) persist(); else saveTimer = setTimeout(persist, 400);
   }
   function persist(){
@@ -704,10 +886,10 @@
     if (!me) return;
     try {
       localStorage.setItem(dataKey(me.id), JSON.stringify(db));
-      setSaveState('저장됐어요 ✓', true);
+      setSaveState(t('saved'), true);
     } catch(err) {
-      setSaveState('저장 공간이 꽉 찼어요. 오래된 그림을 지워 주세요.', false);
-      toast('저장 공간이 부족해요!');
+      setSaveState(t('full'), false);
+      toast(t('fullToast'));
     }
     renderStreak();
   }
@@ -726,7 +908,7 @@
     const o = document.createElement('div'); o.className = 'overlay';
     o.innerHTML = `<div class="sheet" role="dialog" aria-label="${escapeHtml(title)}">
       <h3 class="s-title">${escapeHtml(title)}</h3><p class="s-text">${escapeHtml(text)}</p>
-      <div class="row-btns"><button class="btn-sub">아니요</button><button class="btn-main">${escapeHtml(okLabel)}</button></div></div>`;
+      <div class="row-btns"><button class="btn-sub">${t('no')}</button><button class="btn-main">${escapeHtml(okLabel)}</button></div></div>`;
     o.querySelector('.btn-sub').onclick = () => o.remove();
     o.querySelector('.btn-main').onclick = () => { o.remove(); onOk(); };
     o.onclick = ev => { if (ev.target === o) o.remove(); };
@@ -743,14 +925,13 @@
   }
   function renderStreak(){
     const n = me ? streakCount() : 0;
-    $('streak').textContent = n ? `★ 연속 ${n}일째 도장!` : '';
+    $('streak').textContent = n ? t('streak', n) : '';
   }
 
   /* ================= 날짜 & 날씨 ================= */
   function renderDate(){
     const d = fromKey(cur);
-    $('dateText').innerHTML = `<u>${d.getFullYear()}</u>년 <u>${d.getMonth()+1}</u>월 <u>${d.getDate()}</u>일 <u>${DOW[d.getDay()]}</u>요일
-      <small>${cur === todayKey() ? '오늘의 일기 · 눌러서 달력 보기' : '지난 일기 · 눌러서 달력 보기'}</small>`;
+    $('dateText').innerHTML = `${dateHtml(cur)}<small>${t(cur === todayKey() ? 'todayNote' : 'pastNote')}</small>`;
     $('nextDay').disabled = cur >= todayKey();
     $('goToday').classList.toggle('hidden', cur === todayKey());
   }
@@ -758,8 +939,8 @@
   const weatherBox = $('weather');
   WEATHERS.forEach(w => {
     const b = document.createElement('button');
-    b.className = 'wbtn'; b.dataset.id = w.id; b.setAttribute('aria-pressed','false');
-    b.innerHTML = wSvg(w) + `<span>${w.name}</span>`;
+    b.className = 'wbtn'; b.dataset.id = w.id; b.style.setProperty('--wc', w.wc); b.setAttribute('aria-pressed','false');
+    b.innerHTML = wSvg(w) + `<span class="wname">${w.name}</span>`;
     b.onclick = () => { const now = entry().weather === w.id ? '' : w.id; update({weather: now}); renderWeather(); };
     weatherBox.appendChild(b);
   });
@@ -786,7 +967,7 @@
     b.style.setProperty('--rc', RING_COLORS[i % RING_COLORS.length]);
     b.dataset.name = name;
     b.setAttribute('aria-pressed','false');
-    b.innerHTML = `${name}${ringSvg(i)}`;
+    b.innerHTML = `<span class="lbl">${name}</span>${ringSvg(i)}`;
     b.onclick = () => {
       const list = entry().emotions.slice();
       const at = list.indexOf(name);
@@ -809,7 +990,7 @@
     chipBox.innerHTML = '';
     EMOTIONS.forEach(n => { const s = chipEls[n].querySelector('.last'); if (s) s.remove(); });
     recent.forEach(n => {
-      const s = document.createElement('span'); s.className = 'last'; s.textContent = '지난번';
+      const s = document.createElement('span'); s.className = 'last'; s.textContent = t('last');
       chipEls[n].appendChild(s); chipBox.appendChild(chipEls[n]);
     });
     if (recent.length) chipBox.appendChild(divider);
@@ -822,8 +1003,8 @@
       chipEls[n].classList.toggle('on', on); chipEls[n].setAttribute('aria-pressed', on);
     });
     $('picked').innerHTML = list.length
-      ? `고른 마음: <strong style="color:var(--ink)">${list.join(', ')}</strong> <button id="clearChips">모두 취소</button>`
-      : '마음 단어를 누르면 동그라미가 그려져요. 한 번 더 누르면 지워져요.';
+      ? `${t('picked', list.map(emoLabel).join(', '))} <button id="clearChips">${t('clearChips')}</button>`
+      : t('pickHint');
     const c = $('clearChips'); if (c) c.onclick = () => { update({emotions:[]}); renderChips(); };
   }
 
@@ -859,7 +1040,7 @@
   SIZES.forEach((s, i) => {
     const b = document.createElement('button');
     b.className = 'size' + (i===1?' on':'');
-    b.innerHTML = `<i style="width:${s.dot}px;height:${s.dot}px"></i><b>${['얇게','보통','굵게'][i]}</b>`;
+    b.innerHTML = `<i style="width:${s.dot}px;height:${s.dot}px"></i><b>${t('sizes')[i]}</b>`;
     b.onclick = () => { size = i; syncTools(); };
     sizeBox.appendChild(b);
   });
@@ -942,7 +1123,7 @@
   };
   $('clearPad').onclick = () => {
     if (canvasIsBlank()) return;
-    askConfirm('그림을 다 지울까요?', '지워도 되돌리기를 누르면 다시 살릴 수 있어요.', '다 지우기', () => {
+    askConfirm(t('clearQ'), t('clearText'), t('clearOk'), () => {
       history.push(ctx.getImageData(0,0,W,H)); refreshUndo();
       fillWhite(); dirty = true; saveDrawing();
       $('padHint').classList.remove('hidden');
@@ -957,27 +1138,32 @@
   });
   function addMoreToggle(box){
     const moreBtn = document.createElement('button');
-    moreBtn.className = 'hint more-btn'; moreBtn.textContent = '더 보기 ▾';
+    moreBtn.className = 'hint more-btn'; moreBtn.textContent = t('more');
     moreBtn.onclick = () => {
-      const open = moreBtn.textContent.startsWith('더');
+      const open = !moreBtn.classList.contains('open');
+      moreBtn.classList.toggle('open', open);
       box.querySelectorAll('.more').forEach(x => x.classList.toggle('hidden', !open));
-      moreBtn.textContent = open ? '접기 ▴' : '더 보기 ▾';
+      moreBtn.textContent = t(open ? 'less' : 'more');
     };
     box.appendChild(moreBtn);
   }
-  const hintBox = $('hints');
-  HINTS.forEach(h => {
-    const b = document.createElement('button');
-    b.className = 'hint'; b.textContent = h;
-    b.onclick = () => {
-      const t = $('kind');
-      t.value = t.value.trim() ? t.value.replace(/\s*$/, ' ') + h : h;
-      autoGrow(t); update({kind: t.value}); t.focus();
-    };
-    if (HINTS.indexOf(h) >= 6) b.classList.add('more', 'hidden');
-    hintBox.appendChild(b);
-  });
-  addMoreToggle(hintBox);
+  const clearChipsIn = box => box.querySelectorAll('button').forEach(b => b.remove());
+  // 따뜻한 말(자기확언) 도우미
+  function buildHints(){
+    const box = $('hints'); clearChipsIn(box);
+    (L === 'en' ? HINTS_EN : HINTS).forEach((h, i) => {
+      const b = document.createElement('button');
+      b.className = 'hint'; b.textContent = h;
+      b.onclick = () => {
+        const ta = $('kind');
+        ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, ' ') + h : h;
+        autoGrow(ta); update({kind: ta.value}); ta.focus();
+      };
+      if (i >= 6) b.classList.add('more', 'hidden');
+      box.appendChild(b);
+    });
+    addMoreToggle(box);
+  }
   // 문장 시작 도우미: 누르면 빈칸 자리에 커서가 놓여서 바로 이어 쓸 수 있음
   const STARTERS = [
     ['오늘은 ', '해서 기뻤어.'],
@@ -995,25 +1181,28 @@
     ['오늘 배운 것은 ', '이야.'],
     ['다음에는 ', '해 보고 싶어.'],
   ];
-  STARTERS.forEach(([pre, post], i) => {
-    const b = document.createElement('button');
-    b.className = 'hint'; b.textContent = `${pre.trim()} ___${post.startsWith(' ') ? ' ' : ''}${post.trim()}`.trim();
-    b.onclick = () => {
-      const t = $('story');
-      const head = t.value.replace(/\s+$/, '');
-      const joined = head ? head + (/\n$/.test(t.value) ? '\n' : ' ') : '';
-      t.value = joined + pre + post;
-      const caret = joined.length + pre.length;
-      autoGrow(t); update({story: t.value});
-      t.focus(); t.setSelectionRange(caret, caret);
-    };
-    if (i >= 6) b.classList.add('more', 'hidden');
-    $('starters').appendChild(b);
-  });
-  addMoreToggle($('starters'));
+  function buildStarters(){
+    const box = $('starters'); clearChipsIn(box);
+    (L === 'en' ? STARTERS_EN : STARTERS).forEach(([pre, post], i) => {
+      const b = document.createElement('button');
+      b.className = 'hint'; b.textContent = `${pre.trim()} ___${post.startsWith(' ') ? ' ' : ''}${post.trim()}`.trim();
+      b.onclick = () => {
+        const ta = $('story');
+        const head = ta.value.replace(/\s+$/, '');
+        const joined = head ? head + (/\n$/.test(ta.value) ? '\n' : ' ') : '';
+        ta.value = joined + pre + post;
+        const caret = joined.length + pre.length;
+        autoGrow(ta); update({story: ta.value});
+        ta.focus(); ta.setSelectionRange(caret, caret);
+      };
+      if (i >= 6) b.classList.add('more', 'hidden');
+      box.appendChild(b);
+    });
+    addMoreToggle(box);
+  }
 
   /* ================= 좋은 말 따라 쓰기 ================= */
-  const norm = s => s.replace(/[\s.,!?~'"‘’“”]/g, '');
+  const norm = s => s.toLowerCase().replace(/[\s.,!?~'"‘’“”]/g, '');
   function renderQuote(){
     const q = quoteFor(cur);
     $('quoteText').textContent = q;
@@ -1023,7 +1212,7 @@
   function checkTrace(){
     const q = quoteFor(cur), v = $('trace').value;
     const ok = v && norm(v) === norm(q);
-    $('traceOk').textContent = ok ? '와! 똑같이 잘 따라 썼어요 ★' : (v ? '' : '흐린 글씨 위에 똑같이 써 보세요.');
+    $('traceOk').textContent = ok ? t('traceOk') : (v ? '' : t('traceHint'));
     if (v && !ok) { // 쓰는 중에는 남은 글자만 흐리게
       $('ghost').innerHTML = `<span style="visibility:hidden">${escapeHtml(v)}</span>${escapeHtml(q.slice(v.length))}`;
       $('ghost').style.visibility = 'visible';
@@ -1035,13 +1224,11 @@
   $('trace').addEventListener('input', () => { update({trace: $('trace').value}); checkTrace(); });
 
   /* ================= 완료 & 도장 ================= */
-  const STAMP_HTML = `<div class="stamp">참<br>잘했어요<small>★ ★ ★</small></div>`;
-  const PRAISES = ['오늘 마음을 잘 들여다봤어요!','내 마음을 솔직하게 써서 멋져요!','매일매일 쑥쑥 자라고 있어요!','오늘 일기도 반짝반짝 빛나요!'];
   $('doneBtn').onclick = () => {
     saveDrawing();
     const e = entry();
     if (!e.emotions.length && !e.story.trim() && !e.drawing && !e.thanks.trim() && !e.kind.trim()) {
-      toast('마음을 하나 고르거나, 그림이나 글을 조금 남겨 볼까요?');
+      toast(t('needSomething'));
       return;
     }
     update({done:true}, true);
@@ -1052,10 +1239,10 @@
     const n = streakCount();
     const o = document.createElement('div');
     o.className = 'overlay';
-    o.innerHTML = `<div class="stamp-pop">${STAMP_HTML}
-      <div class="stamp-msg">${PRAISES[Math.floor(Math.random()*PRAISES.length)]}
-      ${n > 1 ? `<br><strong style="color:#c0782a">${n}일 연속으로 썼어요!</strong>` : ''}
-      <br><small style="font-size:15px;color:var(--ink-soft)">화면을 누르면 닫혀요</small></div></div>`;
+    o.innerHTML = `<div class="stamp-pop">${stampHtml()}
+      <div class="stamp-msg">${(p => p[Math.floor(Math.random()*p.length)])(t('praises'))}
+      ${n > 1 ? `<br><strong style="color:#c0782a">${t('streakPop', n)}</strong>` : ''}
+      <br><small style="font-size:15px;color:var(--ink-soft)">${t('tapClose')}</small></div></div>`;
     o.onclick = () => o.remove();
     document.body.appendChild(o);
     const cf = document.createElement('div'); cf.className = 'confetti';
@@ -1074,7 +1261,8 @@
   function renderDone(){
     const done = entry().done;
     $('miniStamp').classList.toggle('hidden', !done);
-    $('doneBtn').textContent = done ? '고친 내용 다시 완료하기' : '오늘 일기 완료!';
+    $('doneBtn').textContent = t(done ? 'doneAgain' : 'done');
+    $('miniStamp').innerHTML = stampHtml();
     $('doneBtn').classList.toggle('again', done);
   }
 
@@ -1084,7 +1272,7 @@
     renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
     ['story','thanks','kind'].forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
     loadDrawing(e.drawing);
-    setSaveState(db[cur] ? '저장됐어요 ✓' : '', true);
+    setSaveState(db[cur] ? t('saved') : '', true);
   }
   function go(k){
     saveDrawing();
@@ -1100,24 +1288,24 @@
   function openCalendar(viewDate){
     let y = viewDate.getFullYear(), m = viewDate.getMonth();
     const o = document.createElement('div'); o.className = 'overlay';
-    o.innerHTML = `<div class="sheet" role="dialog" aria-label="달력">
+    o.innerHTML = `<div class="sheet" role="dialog" aria-label="${t('calendar')}">
       <div class="cal-head">
-        <button class="round-btn" data-m="-1" aria-label="이전 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="round-btn" data-m="-1" aria-label="${t('prevMonth')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
         <h3></h3>
-        <button class="round-btn" data-m="1" aria-label="다음 달"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button class="round-btn" data-m="1" aria-label="${t('nextMonth')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
       </div>
       <p class="cal-streak"></p>
       <div class="cal-grid"></div>
-      <div class="cal-legend"><span><i style="background:var(--blue)"></i>쓰는 중</span><span><i style="background:#ffe1dc;border:2px solid var(--stamp)"></i>완료 도장</span></div>
-      <button class="close-btn">닫기</button></div>`;
+      <div class="cal-legend"><span><i style="background:var(--blue)"></i>${t('legendWriting')}</span><span><i style="background:#ffe1dc;border:2px solid var(--stamp)"></i>${t('legendDone')}</span></div>
+      <button class="close-btn">${t('close')}</button></div>`;
     const grid = o.querySelector('.cal-grid');
     const now = new Date();
     const draw = () => {
-      o.querySelector('h3').textContent = `${y}년 ${m+1}월`;
+      o.querySelector('h3').textContent = t('monthTitle', y, m);
       const first = new Date(y, m, 1).getDay();
       const days = new Date(y, m+1, 0).getDate();
       const tk = todayKey();
-      let html = DOW.map(d => `<div class="dow">${d}</div>`).join('');
+      let html = (L === 'en' ? DOW_EN.map(x => x.slice(0,2)) : DOW).map(d => `<div class="dow">${d}</div>`).join('');
       for (let i = 0; i < first; i++) html += `<div class="day blank"></div>`;
       let stamps = 0;
       for (let d = 1; d <= days; d++){
@@ -1129,7 +1317,7 @@
       }
       grid.innerHTML = html;
       const n = streakCount();
-      o.querySelector('.cal-streak').textContent = `이번 달 도장 ${stamps}개` + (n ? ` · 지금 ${n}일 연속!` : '');
+      o.querySelector('.cal-streak').textContent = t('calStreak', stamps, n);
       o.querySelector('[data-m="1"]').disabled = y > now.getFullYear() || (y === now.getFullYear() && m >= now.getMonth());
     };
     o.querySelectorAll('[data-m]').forEach(b => b.onclick = () => {
@@ -1164,10 +1352,10 @@
       const d = loadJSON(dataKey(p.id), {});
       const n = Object.keys(d).length;
       return `<div class="p-card">
-        <button class="p-edit" data-edit="${p.id}" aria-label="${escapeHtml(p.name)} 이름 바꾸기">바꾸기</button>
+        <button class="p-edit" data-edit="${p.id}" aria-label="${t('editAria', escapeHtml(p.name))}">${t('edit')}</button>
         <button class="p-pick" data-id="${p.id}"><span class="p-dot" style="--pc:${p.color}">${initial(p.name)}</span>
-          ${escapeHtml(p.name)}<span class="p-meta">${n ? `일기 ${n}일` : '아직 일기 없음'}</span></button></div>`;
-    }).join('') || `<p class="p-sub" style="grid-column:1/-1">아래 버튼을 눌러 이름을 만들어 주세요.</p>`;
+          ${escapeHtml(p.name)}<span class="p-meta">${n ? t('diaryDays', n) : t('noDiary')}</span></button></div>`;
+    }).join('') || `<p class="p-sub" style="grid-column:1/-1">${t('makeNameFirst')}</p>`;
   }
   $('pList').onclick = ev => {
     const ed = ev.target.closest('[data-edit]');
@@ -1180,12 +1368,12 @@
     const isNew = !p;
     let col = p ? p.color : KID_COLORS[profiles.length % KID_COLORS.length];
     const o = document.createElement('div'); o.className = 'overlay';
-    o.innerHTML = `<div class="sheet" role="dialog" aria-label="이름 정하기">
-      <h3 class="s-title">${isNew ? '새 친구의 이름은?' : '이름이나 색 바꾸기'}</h3>
-      <input class="form-input" maxlength="10" placeholder="이름을 써 주세요" value="${p ? escapeHtml(p.name) : ''}">
-      <p class="s-text" style="margin-bottom:10px">좋아하는 색을 골라요</p>
+    o.innerHTML = `<div class="sheet" role="dialog" aria-label="${t('nameDialog')}">
+      <h3 class="s-title">${t(isNew ? 'newFriendQ' : 'editQ')}</h3>
+      <input class="form-input" maxlength="10" placeholder="${t('namePh')}" value="${p ? escapeHtml(p.name) : ''}">
+      <p class="s-text" style="margin-bottom:10px">${t('pickColor')}</p>
       <div class="swatches">${KID_COLORS.map(c => `<button class="swatch${c === col ? ' on' : ''}" data-c="${c}" style="--pc:${c}" aria-label="색"></button>`).join('')}</div>
-      <div class="row-btns"><button class="btn-sub">취소</button><button class="btn-main">${isNew ? '만들기' : '바꾸기'}</button></div></div>`;
+      <div class="row-btns"><button class="btn-sub">${t('cancel')}</button><button class="btn-main">${t(isNew ? 'make' : 'change')}</button></div></div>`;
     const input = o.querySelector('input');
     o.querySelector('.swatches').onclick = ev => {
       const s = ev.target.closest('.swatch'); if (!s) return;
@@ -1194,7 +1382,7 @@
     };
     const ok = () => {
       const name = input.value.trim();
-      if (!name){ input.focus(); toast('이름을 써 주세요!'); return; }
+      if (!name){ input.focus(); toast(t('nameNeeded')); return; }
       if (isNew) profiles.push({id:newId(), name, color:col});
       else { p.name = name; p.color = col; }
       saveProfiles(); o.remove(); renderProfiles(); renderWho();
@@ -1221,6 +1409,7 @@
     me = profiles.find(p => p.id === id);
     if (!me) return;
     db = loadJSON(dataKey(me.id), {});
+    if (me.lang && me.lang !== L) { L = me.lang; localStorage.setItem(LANG_KEY, L); applyLangStatic(); }
     localStorage.setItem(LAST_KEY, me.id);
     cur = todayKey();
     renderWho(); showView('write'); renderAll();
@@ -1234,37 +1423,37 @@
     const keys = Object.keys(db).sort().reverse();
     const doneCount = keys.filter(k => db[k].done).length;
     const n = streakCount();
-    $('albumTitle').textContent = `${me.name}의 지난 일기`;
+    $('albumTitle').textContent = t('albumTitle', me.name);
     $('albumSummary').textContent = keys.length
-      ? `지금까지 ${keys.length}일 일기를 썼어요. 칭찬 도장 ${doneCount}개!` + (n ? ` 지금 ${n}일 연속이에요.` : '')
+      ? t('albumSummary', keys.length, doneCount, n)
       : '';
     const count = {};
     keys.forEach(k => db[k].emotions.forEach(f => count[f] = (count[f]||0) + 1));
     const top = Object.entries(count).sort((a,b) => b[1]-a[1]).slice(0, 6);
-    $('feelStats').innerHTML = top.length ? `<span style="background:none;padding-left:0">자주 고른 마음</span>` +
-      top.map(([f,c]) => `<span>${f} ${c}번</span>`).join('') : '';
+    $('feelStats').innerHTML = top.length ? `<span style="background:none;padding-left:0">${t('oftenFelt')}</span>` +
+      top.map(([f,c]) => `<span>${t('times', emoLabel(f), c)}</span>`).join('') : '';
     $('albumTools').classList.toggle('hidden', !keys.length || selecting);
     $('selBar').classList.toggle('hidden', !selecting);
     $('cards').classList.toggle('selecting', selecting);
     const cards = $('cards');
     if (!keys.length){
-      cards.innerHTML = `<div class="empty" style="grid-column:1/-1">아직 쓴 일기가 없어요.<br>오늘의 마음부터 골라 볼까요?</div>`;
+      cards.innerHTML = `<div class="empty" style="grid-column:1/-1">${t('empty')}</div>`;
       return;
     }
     cards.innerHTML = keys.map(k => {
       const e = db[k], d = fromKey(k);
       const w = WEATHERS.find(x => x.id === e.weather);
-      const tags = e.emotions.map(f => `<i class="${EMOTIONS.indexOf(f) % 2 ? 'b' : 'p'}">${f}</i>`).join('');
+      const tags = e.emotions.map(f => `<i class="${EMOTIONS.indexOf(f) % 2 ? 'b' : 'p'}">${emoLabel(f)}</i>`).join('');
       const line = (label, v) => v && v.trim() ? `<p class="txt"><span>${label}</span>${escapeHtml(v.trim()).replace(/\n/g,'<br>')}</p>` : '';
       return `<button class="card${picked.has(k) ? ' picked' : ''}" data-k="${k}">
         ${selecting ? `<span class="check" aria-hidden="true"></span>` : ''}
-        ${e.done ? `<div class="mini">${STAMP_HTML}</div>` : ''}
+        ${e.done ? `<div class="mini">${stampHtml()}</div>` : ''}
         <div class="card-top">${w ? wSvg(w, 34) : ''}
-          <span class="card-date">${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일</span></div>
+          <span class="card-date">${shortDate(k)}</span></div>
         ${tags ? `<div class="tags">${tags}</div>` : ''}
-        ${e.drawing ? `<img class="thumb" src="${e.drawing}" alt="${k} 그림">` : ''}
-        ${line('오늘 하루', e.story)}${line('감사한 일', e.thanks)}${line('나에게 하는 말', e.kind)}
-        <span class="open">${selecting ? (picked.has(k) ? '인쇄할 일기 ✓' : '눌러서 고르기') : '열어서 고치기 →'}</span>
+        ${e.drawing ? `<img class="thumb" src="${e.drawing}" alt="${k} ${t('drawingAlt')}">` : ''}
+        ${line(t('cardStory'), e.story)}${line(t('cardThanks'), e.thanks)}${line(t('cardKind'), e.kind)}
+        <span class="open">${selecting ? t(picked.has(k) ? 'toPrint' : 'tapPick') : t('openEdit')}</span>
       </button>`;
     }).join('');
     renderSelCount();
@@ -1275,14 +1464,14 @@
     if (selecting){
       if (picked.has(k)) picked.delete(k); else picked.add(k);
       c.classList.toggle('picked', picked.has(k));
-      c.querySelector('.open').textContent = picked.has(k) ? '인쇄할 일기 ✓' : '눌러서 고르기';
+      c.querySelector('.open').textContent = t(picked.has(k) ? 'toPrint' : 'tapPick');
       renderSelCount();
       return;
     }
     cur = k; showView('write'); renderAll();
   };
   function renderSelCount(){
-    $('selCount').textContent = `${picked.size}장 골랐어요`;
+    $('selCount').textContent = t('selCount', picked.size);
     $('printSel').disabled = !picked.size;
   }
   $('selMode').onclick = () => {
@@ -1296,12 +1485,12 @@
   $('selCancel').onclick = () => { selecting = false; picked.clear(); renderAlbum(); };
   $('rangePick').onclick = () => {
     let a = $('fromDate').value, b = $('toDate').value;
-    if (!a || !b){ toast('날짜를 골라 주세요'); return; }
+    if (!a || !b){ toast(t('pickDates')); return; }
     if (a > b) [a, b] = [b, a];
     picked.clear();
     Object.keys(db).forEach(k => { if (k >= a && k <= b) picked.add(k); });
     renderAlbum();
-    if (!picked.size) toast('그 기간에는 일기가 없어요');
+    if (!picked.size) toast(t('noneInRange'));
   };
   $('selAll').onclick = () => { Object.keys(db).forEach(k => picked.add(k)); renderAlbum(); };
   $('selNone').onclick = () => { picked.clear(); renderAlbum(); };
@@ -1310,34 +1499,34 @@
   /* ================= 종이로 뽑기 (A4 인쇄) ================= */
   $('printOne').onclick = () => {
     saveDrawing(); persist();
-    if (!db[cur]) { toast('아직 쓴 내용이 없어요'); return; }
+    if (!db[cur]) { toast(t('nothingYet')); return; }
     printDays([cur]);
   };
   function printPage(k){
     const e = db[k] || blank();
     const chips = EMOTIONS.map((f, i) =>
-      `<span class="pchip ${i % 2 ? 'b' : 'p'}${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${RING_COLORS[i % RING_COLORS.length]}">${f}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
+      `<span class="pchip ${i % 2 ? 'b' : 'p'}${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${RING_COLORS[i % RING_COLORS.length]}">${emoLabel(f)}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
     const weather = WEATHERS.map(w => `<span class="pw${e.weather === w.id ? ' on' : ''}">${wSvg(w)}</span>`).join('');
     const text = v => escapeHtml((v || '').trim()).replace(/\n/g, '<br>');
     return `<section class="pp">
-      ${e.done ? `<div class="p-stamp">${STAMP_HTML}</div>` : ''}
+      ${e.done ? `<div class="p-stamp">${stampHtml()}</div>` : ''}
       <header class="pp-head">
-        <div class="pp-who">${escapeHtml(me.name)}의 마음 그림일기</div>
-        <div class="pp-date">${(() => { const d = fromKey(k); return `<u>${d.getFullYear()}</u>년 <u>${d.getMonth()+1}</u>월 <u>${d.getDate()}</u>일 <u>${DOW[d.getDay()]}</u>요일`; })()}</div>
-        <div class="pp-weather"><span>날씨</span>${weather}</div>
+        <div class="pp-who">${t('ppWho', escapeHtml(me.name))}</div>
+        <div class="pp-date">${dateHtml(k)}</div>
+        <div class="pp-weather"><span>${t('weather')}</span>${weather}</div>
       </header>
-      <h4>♥ 오늘 나의 마음은 어땠는지 골라 보세요.</h4>
+      <h4>${t('pp1')}</h4>
       <div class="pp-chips">${chips}</div>
-      <h4>♥ 왜 그런 마음이 들었는지 오늘 하루를 돌아보고 그림이나 글로 표현해 보세요.</h4>
+      <h4>${t('pp2')}</h4>
       <div class="pp-box pp-main">
         <div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>
         <div class="pp-lines">${text(e.story)}</div>
       </div>
-      <h4>♥ 오늘 있었던 일 중에서 감사한 일 한 가지를 떠올리고 써 보세요.</h4>
+      <h4>${t('pp3')}</h4>
       <div class="pp-box pp-short pink"><div class="pp-lines">${text(e.thanks)}</div></div>
-      <h4>♥ 오늘의 좋은 말 따라 쓰기</h4>
+      <h4>${t('pp4')}</h4>
       <div class="pp-box pp-quote"><div class="pp-q">${escapeHtml(quoteFor(k))}</div><div class="pp-lines one">${text(e.trace)}</div></div>
-      <h4>♥ 오늘 나의 마음을 알아주세요. 그리고 자신에게 따뜻한 말 한 마디</h4>
+      <h4>${t('pp5')}</h4>
       <div class="pp-box pp-short blue"><div class="pp-lines">${text(e.kind)}</div></div>
     </section>`;
   }
@@ -1352,6 +1541,33 @@
   }
   window.addEventListener('afterprint', () => { $('printArea').innerHTML = ''; });
 
+  /* ================= 언어 바꾸기 ================= */
+  function applyLang(){
+    document.documentElement.lang = L;
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(el => { el.innerHTML = t(el.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
+    $('langBtn').textContent = t('langBtn');
+    EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').textContent = emoLabel(n); });
+    weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
+    sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
+    buildStarters(); buildHints();
+    $('miniStamp').innerHTML = stampHtml();
+    if (!me) { renderProfiles(); return; }
+    saveDrawing();
+    renderAll();
+    if (!$('albumView').classList.contains('hidden')) renderAlbum();
+  }
+  function applyLangStatic(){ const keep = me; me = null; applyLang(); me = keep; }
+  function setLang(lang){
+    L = lang === 'en' ? 'en' : 'ko';
+    localStorage.setItem(LANG_KEY, L);
+    if (me) { me.lang = L; saveProfiles(); }
+    applyLang();
+  }
+  $('langBtn').onclick = () => setLang(L === 'en' ? 'ko' : 'en');
+
   /* ================= 시작 ================= */
   window.addEventListener('pagehide', () => { saveDrawing(); persist(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && me) { saveDrawing(); persist(); } });
@@ -1360,7 +1576,7 @@
   setInterval(() => { const t = todayKey(); if (t !== lastToday){ if (me && cur === lastToday) go(t); lastToday = t; } }, 60000);
 
   syncTools();
-  renderProfiles();
+  applyLang();
   showView('profile');
   if (!profiles.length) editProfile(null);
 })();
