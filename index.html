@@ -344,8 +344,18 @@
     position:absolute;top:-11px;right:-6px;font-size:12px;background:#fff;color:var(--accent);border-radius:999px;
     padding:1px 6px;border:1.5px solid #f6c9b8;font-weight:normal;
   }
+  .chip-group{display:flex;flex-wrap:wrap;gap:12px 10px;flex-basis:100%}
   .chip-divider{flex-basis:100%;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
   .starters{margin:0 0 8px}
+  .w6-label{font-size:15px;color:var(--ink-soft);margin:2px 0 6px}
+  .w6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+  .w6-btn{position:relative;border:2px solid var(--wc);background:#fff;border-radius:14px;padding:8px 6px;text-align:center;min-height:64px;line-height:1.2}
+  .w6-btn b{display:block;font-size:19px;font-weight:normal;color:var(--wc)}
+  .w6-btn small{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px;word-break:keep-all}
+  .w6-btn.used{background:var(--wc);}
+  .w6-btn.used b,.w6-btn.used small{color:#fff}
+  .w6-btn.used::after{content:'✓';position:absolute;top:2px;right:7px;color:#fff;font-size:15px}
+  @media (min-width:640px){.w6-grid{grid-template-columns:repeat(6,1fr)}}
   .starters .hint{border-color:#b8c7e8;background:#f5f8ff;color:#4f6aa6}
   .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
@@ -509,6 +519,7 @@
         </div>
 
         <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span></div>
+        <div class="w6" id="w6"></div>
         <div class="hints starters" id="starters"><span data-i18n="startersLabel">이렇게 시작해 봐요 →</span></div>
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
       </div>
@@ -578,10 +589,18 @@
 
   /* ================= 데이터 ================= */
   const STORE_KEY = 'maeumDiary.v1';
-  const EMOTIONS = ['기뻤다','슬펐다','재미있다','지루했다','고마웠다','미안했다','행복했다',
-    '미웠다','설렜다','분했다','뿌듯했다','서운했다','신났다','후회했다',
-    '홀가분했다','지쳤다','좋다','싫다','편안했다','불행했다','후련했다',
-    '불편했다','만족했다','괘씸했다','웃겼다','무서웠다','속상했다'];
+  // 비슷한 마음끼리 묶음 (묶음마다 색이 다름). 이름은 저장된 일기와 맞아야 하니 기존 이름은 그대로 둔다.
+  const EMOTION_GROUPS = [
+    {bg:'#ffe0e6', fg:'#8d4152', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
+    {bg:'#fff0c9', fg:'#86631c', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
+    {bg:'#dcf1df', fg:'#3d6e47', list:['편안했다','홀가분했다','후련했다','궁금했다']},
+    {bg:'#dce6fb', fg:'#3f5688', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','불행했다']},
+    {bg:'#fde0cf', fg:'#9a4a26', list:['화났다','짜증났다','분했다','미웠다','괘씸했다','싫다']},
+    {bg:'#ece2f8', fg:'#5e4386', list:['무서웠다','걱정됐다','긴장됐다','당황했다','부끄러웠다','불편했다']},
+    {bg:'#e8e4de', fg:'#5d5348', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
+  ];
+  const EMOTIONS = EMOTION_GROUPS.flatMap(g => g.list);
+  const emoGroup = n => EMOTION_GROUPS.find(g => g.list.includes(n)) || EMOTION_GROUPS[0];
   const RING_COLORS = ['#e2474b','#ee8b2f','#3f8fd6','#4caf6d','#9b5fd0'];
 
   // 귀여운 날씨 그림 (둥근 외곽선 + 파스텔 채우기 + 얼굴)
@@ -720,6 +739,9 @@
     '미웠다':'annoyed','설렜다':'eager','분했다':'frustrated','뿌듯했다':'proud','서운했다':'let down','신났다':'excited','후회했다':'regretful',
     '홀가분했다':'free','지쳤다':'tired','좋다':'good','싫다':'not good','편안했다':'calm','불행했다':'unhappy','후련했다':'relieved',
     '불편했다':'uncomfortable','만족했다':'satisfied','괘씸했다':'treated unfairly','웃겼다':'funny','무서웠다':'scared','속상했다':'upset',
+    '즐거웠다':'joyful','자랑스러웠다':'proud of myself','감동했다':'touched','든든했다':'safe and strong','궁금했다':'curious',
+    '외로웠다':'lonely','그리웠다':'missed someone','화났다':'angry','짜증났다':'grumpy','걱정됐다':'worried','긴장됐다':'nervous',
+    '당황했다':'flustered','부끄러웠다':'shy','심심했다':'had nothing to do','졸렸다':'sleepy',
   };
   const emoLabel = n => L === 'en' ? (EMO_EN[n] || n) : n;
   const WEATHER_EN = {sun:'Sunny', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rainy', snow:'Snowy'};
@@ -962,7 +984,9 @@
   const chipEls = {};
   EMOTIONS.forEach((name, i) => {
     const b = document.createElement('button');
-    b.className = 'chip ' + (i % 2 ? 'b' : 'p');
+    b.className = 'chip';
+    const g = emoGroup(name);
+    b.style.background = g.bg; b.style.color = g.fg;
     b.style.setProperty('--r', ((i * 53) % 5 - 2) * 0.8 + 'deg');
     b.style.setProperty('--rc', RING_COLORS[i % RING_COLORS.length]);
     b.dataset.name = name;
@@ -994,7 +1018,13 @@
       chipEls[n].appendChild(s); chipBox.appendChild(chipEls[n]);
     });
     if (recent.length) chipBox.appendChild(divider);
-    EMOTIONS.forEach(n => { if (!recent.includes(n)) chipBox.appendChild(chipEls[n]); });
+    EMOTION_GROUPS.forEach(g => {
+      const rest = g.list.filter(n => !recent.includes(n));
+      if (!rest.length) return;
+      const row = document.createElement('div'); row.className = 'chip-group';
+      rest.forEach(n => row.appendChild(chipEls[n]));
+      chipBox.appendChild(row);
+    });
   }
   function renderChips(){
     const list = entry().emotions;
@@ -1181,7 +1211,46 @@
     ['오늘 배운 것은 ', '이야.'],
     ['다음에는 ', '해 보고 싶어.'],
   ];
+  // 육하원칙: 누르면 빈칸 문장 조각을 넣고 커서를 빈칸에 둔다
+  const W6 = [
+    {k:'언제', en:'When', c:'#e2747f', q:'아침, 쉬는 시간, 저녁', qen:'morning, recess, night', pre:'오늘 ', post:'에 ', pen:['Today ', ', ']},
+    {k:'어디서', en:'Where', c:'#e5933f', q:'학교, 집, 놀이터', qen:'school, home, park', pre:'', post:'에서 ', pen:['at ', ', ']},
+    {k:'누구와', en:'Who', c:'#c9a227', q:'친구, 엄마, 혼자', qen:'friend, mom, alone', pre:'', post:'와/과 함께 ', pen:['with ', ' ']},
+    {k:'무엇을', en:'What', c:'#5ea56b', q:'놀이, 공부, 요리', qen:'play, study, cook', pre:'', post:'을/를 했다. ', pen:['I ', '. ']},
+    {k:'어떻게', en:'How', c:'#4f86c6', q:'열심히, 신나게', qen:'happily, carefully', pre:'', post:'게 했다. ', pen:['I did it ', '. ']},
+    {k:'왜', en:'Why', c:'#8a63c4', q:'그래서 이런 마음', qen:'why I felt so', pre:'왜냐하면 ', post:' 때문이다.', pen:['Because ', '.']},
+  ];
+  const w6Used = new Set();
+  function insertPiece(pre, post){
+    const ta = $('story');
+    const head = ta.value.replace(/\s+$/, '');
+    const joined = head ? head + (/\n$/.test(ta.value) ? '\n' : ' ') : '';
+    ta.value = joined + pre + post;
+    const caret = joined.length + pre.length;
+    autoGrow(ta); update({story: ta.value});
+    ta.focus(); ta.setSelectionRange(caret, caret);
+  }
+  function buildW6(){
+    const box = $('w6'); box.innerHTML = '';
+    const lab = document.createElement('div'); lab.className = 'w6-label';
+    lab.textContent = L === 'en' ? 'Tell your story in 6 steps (tap one to start) →' : '육하원칙으로 써 봐요 (누르면 빈칸이 생겨요) →';
+    const grid = document.createElement('div'); grid.className = 'w6-grid';
+    W6.forEach(w => {
+      const b = document.createElement('button');
+      b.className = 'w6-btn' + (w6Used.has(w.k) ? ' used' : '');
+      b.style.setProperty('--wc', w.c);
+      b.innerHTML = `<b>${L === 'en' ? w.en : w.k}</b><small>${L === 'en' ? w.qen : w.q}</small>`;
+      b.onclick = () => {
+        const [pre, post] = L === 'en' ? w.pen : [w.pre, w.post];
+        insertPiece(pre, post);
+        w6Used.add(w.k); b.classList.add('used');
+      };
+      grid.appendChild(b);
+    });
+    box.append(lab, grid);
+  }
   function buildStarters(){
+    buildW6();
     const box = $('starters'); clearChipsIn(box);
     (L === 'en' ? STARTERS_EN : STARTERS).forEach(([pre, post], i) => {
       const b = document.createElement('button');
@@ -1271,6 +1340,7 @@
     const e = entry();
     renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
     ['story','thanks','kind'].forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
+    w6Used.clear(); if ($('w6')) $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used'));
     loadDrawing(e.drawing);
     setSaveState(db[cur] ? t('saved') : '', true);
   }
@@ -1443,7 +1513,7 @@
     cards.innerHTML = keys.map(k => {
       const e = db[k], d = fromKey(k);
       const w = WEATHERS.find(x => x.id === e.weather);
-      const tags = e.emotions.map(f => `<i class="${EMOTIONS.indexOf(f) % 2 ? 'b' : 'p'}">${emoLabel(f)}</i>`).join('');
+      const tags = e.emotions.map(f => `<i style="background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}</i>`).join('');
       const line = (label, v) => v && v.trim() ? `<p class="txt"><span>${label}</span>${escapeHtml(v.trim()).replace(/\n/g,'<br>')}</p>` : '';
       return `<button class="card${picked.has(k) ? ' picked' : ''}" data-k="${k}">
         ${selecting ? `<span class="check" aria-hidden="true"></span>` : ''}
