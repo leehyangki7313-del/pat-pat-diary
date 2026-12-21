@@ -113,6 +113,18 @@
   }
   .weather{display:flex;align-items:center;gap:2px;margin-top:14px;flex-wrap:nowrap;justify-content:center;width:100%;max-width:440px;margin-left:auto;margin-right:auto}
   .weather .wbtn{flex:1 1 0;min-width:0;width:auto}
+  @media (min-width:820px){
+    .date-row{flex-direction:row;align-items:center;gap:6px;padding-right:64px}
+    .date-nav{flex:1 1 auto;max-width:none;margin:0;gap:2px}
+    .date-nav .round-btn{width:40px;height:40px}
+    .date-nav .round-btn svg{width:20px;height:20px}
+    .date-text{font-size:21px;padding:4px 0}
+    .date-text small{font-size:12px;margin-top:4px}
+    .weather{flex:0 0 auto;width:auto;max-width:none;margin:0;gap:0}
+    .weather-label{display:none}
+    .weather .wbtn{flex:none;width:52px;height:66px;font-size:12px;border-radius:16px}
+    .weather .wbtn svg{width:38px;height:38px}
+  }
   .weather-label{font-size:17px;margin-right:4px;flex:none;font-weight:600}
   .wbtn{
     border:3px solid transparent;background:transparent;width:66px;height:78px;border-radius:20px;padding:3px 0 0;
@@ -221,20 +233,6 @@
   }
   .quote-card .q-label{font-size:16px;color:#8f6a22;font-weight:600}
   .quote-text{font-family:var(--body);font-size:25px;font-weight:700;line-height:1.45;margin:6px 0 2px;color:#4a3c22;word-break:keep-all}
-  .trace{position:relative;margin-top:14px;background:#fff;border-radius:16px;border:2.5px solid #f3dca6;padding:8px 12px}
-  .trace .ghost,.trace textarea{
-    font-family:var(--body);font-size:24px;font-weight:600;letter-spacing:0;
-    width:100%;line-height:48px;min-height:96px;padding:0 4px;margin:0;
-    white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;
-  }
-  .trace .ghost{
-    position:absolute;left:12px;right:12px;top:8px;color:#d6c7a6;pointer-events:none;overflow:hidden;
-  }
-  .trace textarea{
-    position:relative;display:block;border:0;outline:0;background:transparent;color:#3f5296;resize:none;overflow:hidden;
-    background-image:repeating-linear-gradient(to bottom, transparent 0 46px, #ead9b4 46px 48px);
-  }
-  .trace-ok{margin-top:8px;font-size:17px;font-weight:500;color:#5e9a4c;min-height:24px}
 
   /* ---------- 완료 버튼/도장 ---------- */
   .done-wrap{text-align:center;margin-top:30px}
@@ -447,61 +445,60 @@
   /* ---------- 인쇄용 A4 ---------- */
   #printArea{display:none}
   @media print{
-    @page{size:A4 portrait;margin:10mm}
+    @page{size:A4 portrait;margin:12mm}
     html,body{background:#fff !important;padding:0 !important;margin:0}
     body > *:not(#printArea){display:none !important}
     #printArea{display:block}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important;transition:none !important}
   }
-  /* ---------- A4 페이지 모양 (인쇄·미리보기 공용) ---------- */
+  /* ---------- A4 페이지 모양 (인쇄·미리보기 공용, 186×273mm 안에) ---------- */
     .pp{
-      position:relative;height:276mm;overflow:hidden;display:flex;flex-direction:column;gap:2mm;
+      position:relative;height:272mm;overflow:hidden;display:flex;flex-direction:column;gap:3mm;
       page-break-after:always;break-after:page;font-family:var(--body);color:#4a4038;
-      border:0.6mm solid #e6dccd;border-radius:6mm;padding:7mm 8mm;background:#fffdf8;
+      border:0.4mm solid #e6dccd;border-radius:5mm;padding:6mm 7mm;background:#fffdf8;
     }
     .pp:last-child{page-break-after:auto;break-after:auto}
-    .pp-head{display:flex;align-items:center;flex-wrap:wrap;gap:2mm 6mm;padding-right:34mm;min-height:24mm}
-    .pp-who{width:100%;font-size:11pt;color:#8a7d70}
-    .pp-date{font-family:var(--title);font-weight:normal;font-size:18pt;white-space:nowrap}
-    .pp-date u{text-decoration:none;border-bottom:0.5mm solid #b9a993;padding:0 1.5mm}
-    .pp-weather{display:flex;align-items:center;gap:1.5mm;font-size:11pt}
-    .pw svg{width:10mm;height:10mm;display:block}
-    .pw svg{opacity:.45;filter:saturate(.4)}
-    .pw.on{border-radius:50%;outline:0.6mm solid #e2474b;outline-offset:-0.3mm}
+    .pp-head{display:flex;align-items:center;gap:4mm;white-space:nowrap;border-bottom:0.4mm dashed #e2d6c4;padding-bottom:2.5mm}
+    .pp-who{font-family:var(--title);font-size:13pt;color:#e07a8b}
+    .pp-date{font-family:var(--title);font-weight:normal;font-size:14pt;flex:1}
+    .pp-date u{text-decoration:none;border-bottom:0.4mm solid #b9a993;padding:0 1mm}
+    .pp-weather{display:flex;align-items:center;gap:1mm}
+    .pw{display:block;border-radius:50%}
+    .pw svg{width:8.5mm;height:8.5mm;display:block;opacity:.35;filter:saturate(.3)}
+    .pw.on{outline:0.5mm solid #e2474b;outline-offset:-0.2mm}
     .pw.on svg{opacity:1;filter:none}
-    .pp h4{margin:2.5mm 0 0;font-weight:normal;font-size:11pt;color:#5a5f86}
-    .pp-chips{display:flex;flex-wrap:wrap;gap:2mm 1.8mm;padding:1mm 1mm 0}
-    .pchip{position:relative;font-size:10.5pt;padding:1.3mm 2.6mm;border-radius:2.5mm}
-    .pchip.p{background:#f8d9df;color:#8d4152}
-    .pchip.b{background:#d7e2f4;color:#3f5688}
-    .pchip.on{font-weight:bold}
-    .pchip .ring{position:absolute;left:-1.8mm;top:-1.6mm;width:calc(100% + 3.6mm);height:calc(100% + 3.2mm);overflow:visible}
-    .pchip .ring path{fill:none;stroke:var(--rc);stroke-width:2.2;stroke-linecap:round}
-    .pp-box{border:0.7mm solid #8b9ac7;border-radius:4mm;padding:2.5mm 4mm;background:#fff}
+    .pp-mood{display:flex;align-items:center;gap:3mm}
+    .pp-mood b,.pp-small b{flex:none;font-size:10pt;font-weight:600;color:#5a5f86}
+    .pp-chips{display:flex;flex-wrap:wrap;gap:1.5mm}
+    .pchip{font-size:10.5pt;font-weight:600;padding:1mm 2.6mm;border-radius:2.5mm}
+    .pp-none{font-size:10pt;color:#a99c8d}
+    .pp-draw{flex:none;height:108mm;border:0.3mm solid #d9cfc0;border-radius:3mm;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .pp-draw img{max-width:100%;max-height:100%;display:block}
+    .pp-box{border:0.4mm solid #c8d0e6;border-radius:3mm;padding:2mm 4mm;background:#fff}
     .pp-box.pink{border-color:#e9c9cf}.pp-box.blue{border-color:#c8d4ee}
-    .pp-main{flex:1 1 0;display:flex;flex-direction:column;gap:2mm;min-height:0;overflow:hidden}
-    .pp-draw{flex:none;height:56mm;display:flex;justify-content:center}
-    .pp-draw img{height:100%;border-radius:2mm;border:0.3mm solid #eee}
-    .pp-draw:empty{height:0}
+    .pp-main{flex:1 1 0;min-height:20mm;overflow:hidden;display:flex}
     .pp-lines{
-      font-family:var(--body);font-weight:600;font-size:14pt;line-height:9mm;color:#3d3a5c;flex:1;min-height:9mm;overflow:hidden;
-      background:repeating-linear-gradient(to bottom, transparent 0 8.6mm, #dfe6f3 8.6mm 9mm);word-break:keep-all;overflow-wrap:anywhere;
+      font-family:var(--body);font-weight:600;font-size:13pt;line-height:8.5mm;color:#3d3a5c;flex:1;overflow:hidden;
+      background:repeating-linear-gradient(to bottom, transparent 0 8.1mm, #dfe6f3 8.1mm 8.5mm);word-break:keep-all;overflow-wrap:anywhere;
     }
-    .pp-short .pp-lines{height:18mm;flex:none}
-    .pp-lines.one{height:9mm;flex:none}
-    .pp-quote{background:#fffaf0;border-color:#f3dca6}
-    .pp-q{font-family:var(--body);font-weight:700;font-size:13pt;color:#6e5524}
-    .p-stamp{position:absolute;right:7mm;top:5mm;transform:rotate(-14deg);z-index:2}
-    .p-stamp .stamp{width:30mm;height:30mm;font-size:13pt;border-width:1mm;background:rgba(255,255,255,.6)}
-    .p-stamp .stamp small{font-size:7pt}
+    .pp-two{display:flex;gap:3mm}
+    .pp-small{flex:1 1 0;min-width:0;max-height:26mm;overflow:hidden}
+    .pp-txt{font-size:11.5pt;font-weight:600;color:#3d3a5c;line-height:1.45;margin-top:1mm;word-break:keep-all;overflow-wrap:anywhere}
+    .pp-foot{display:flex;align-items:center;gap:4mm;min-height:22mm}
+    .pp-quote{flex:1;display:flex;flex-direction:column;align-items:center;gap:0.8mm;background:#fff8e6;border:0.4mm solid #f3dca6;border-radius:6mm;padding:2.5mm 5mm;text-align:center}
+    .pp-quote span{font-size:8.5pt;color:#8f6a22}
+    .pp-quote b{font-size:12.5pt;color:#6e5524;word-break:keep-all}
+    .p-stamp{flex:none;transform:rotate(-12deg)}
+    .p-stamp .stamp{width:24mm;height:24mm;font-size:11pt;border-width:0.9mm;background:rgba(255,255,255,.6)}
+    .p-stamp .stamp small{font-size:6pt}
   .pv-overlay{display:block;overflow:auto;padding:0 0 30px;background:rgba(74,64,56,.55)}
   .pv-bar{position:sticky;top:0;z-index:2;display:flex;gap:8px;align-items:center;padding:10px 14px;background:#fffdf8;box-shadow:0 2px 8px rgba(0,0,0,.12)}
   .pv-title{flex:1;font-size:16px;font-weight:600}
   .pv-bar button{border:0;border-radius:14px;font-size:17px;min-height:46px;padding:0 18px}
   .pv-pages{display:flex;flex-direction:column;align-items:center;gap:16px;padding:16px}
-  .pv-frame{--s:1;width:calc(190mm * var(--s));height:calc(277mm * var(--s));flex:none}
-  .pv-sheet{width:190mm;transform:scale(var(--s));transform-origin:top left;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25)}
-  .pv-sheet .pp{height:277mm;margin:0}
+  .pv-frame{--s:1;width:calc(186mm * var(--s));height:calc(272mm * var(--s));flex:none}
+  .pv-sheet{width:186mm;transform:scale(var(--s));transform-origin:top left;background:#fff;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+  .pv-sheet .pp{height:272mm;margin:0}
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.01ms !important;transition:none !important}
   }
@@ -596,19 +593,14 @@
       <div class="sub-box"><textarea class="lined short" id="thanks" rows="2" data-i18n-ph="thanksPh" placeholder="예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다."></textarea></div>
     </section>
 
-    <!-- 5. 좋은 말 따라 쓰기 -->
+    <!-- 5. 오늘의 긍정확언 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span data-i18n="q4">오늘의 <em>좋은 말</em>을 소리 내어 읽고, 한 줄 따라 써 보세요.</span></p>
+        <span data-i18n="q4">오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.</span></p>
       <div class="quote-card">
-        <div class="q-label" data-i18n="qLabel">✦ 오늘의 좋은 말 ✦</div>
+        <div class="q-label" data-i18n="qLabel">✦ 오늘의 긍정확언 ✦</div>
         <div class="quote-text" id="quoteText"></div>
       </div>
-      <div class="trace">
-        <div class="ghost" id="ghost" aria-hidden="true"></div>
-        <textarea id="trace" rows="2" autocomplete="off" spellcheck="false" data-i18n-aria="traceAria" aria-label="좋은 말 따라 쓰기"></textarea>
-      </div>
-      <div class="trace-ok" id="traceOk"></div>
     </section>
 
     <!-- 6. 따뜻한 말 -->
@@ -685,15 +677,24 @@
     return `M${(cx + Math.cos(a)*r1).toFixed(1)} ${(cy + Math.sin(a)*r1).toFixed(1)}L${(cx + Math.cos(a)*r2).toFixed(1)} ${(cy + Math.sin(a)*r2).toFixed(1)}`;
   }).join('');
   const drop = (x, y) => `<path d="M${x} ${y-4.5}c2.3 2.7 3.2 4.2 3.2 5.4a3.2 3.2 0 0 1-6.4 0c0-1.2.9-2.7 3.2-5.4z" fill="#8ec2f0" stroke-width="1.6"/>`;
-  const flake = (x, y) => `<circle cx="${x}" cy="${y}" r="2.6" fill="#fff" stroke="#8fb0d8" stroke-width="1.5"/>`;
+  const flake = (x, y, r = 5) => {
+    let d = '';
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 - Math.PI / 2, c = Math.cos(a), sn = Math.sin(a), f = v => v.toFixed(1);
+      const bx = x + c * r * .55, by = y + sn * r * .55, bl = r * .38;
+      d += `M${x} ${y}L${f(x + c*r)} ${f(y + sn*r)}`;
+      for (const s2 of [-1, 1]) { const b = a + s2 * Math.PI / 4; d += `M${f(bx)} ${f(by)}L${f(bx + Math.cos(b)*bl)} ${f(by + Math.sin(b)*bl)}`; }
+    }
+    return `<path d="${d}" stroke="#6fa3d6" stroke-width="1.4"/><circle cx="${x}" cy="${y}" r="1.1" fill="#6fa3d6" stroke="none"/>`;
+  };
   const WEATHERS = [
     {id:'sun', name:'맑음', wc:'#f2a33a', svg:
       `<path d="${rays(24,24,15.5,20,8)}" stroke="#f2a33a" stroke-width="2.8"/>
        <circle cx="24" cy="24" r="12" fill="#ffe27a"/>${face(24, 23.5)}`},
     {id:'partly', name:'구름 조금', wc:'#f2a33a', svg:
-      `<path d="${rays(16,15,11,14.5,6)}" stroke="#f2a33a" stroke-width="2.4"/>
-       <circle cx="16" cy="15" r="8.5" fill="#ffe27a"/>
-       <g transform="translate(3 3)"><path d="${CLOUD}" fill="#f4f7fd"/>${face(25, 29)}</g>`},
+      `<path d="${rays(20,21,14,18,8)}" stroke="#f2a33a" stroke-width="2.6"/>
+       <g transform="translate(19.5 17) scale(.62)"><path d="${CLOUD}" fill="#f4f7fd" stroke-width="3.4"/></g>
+       <circle cx="20" cy="21" r="11" fill="#ffe27a"/>${face(20, 20.5)}`},
     {id:'cloud', name:'흐림', wc:'#8f9bb3', svg:
       `<g transform="translate(0 1)"><path d="${CLOUD}" fill="#dbe3f0"/>${face(24.5, 28, true)}</g>`},
     {id:'rain', name:'비', wc:'#5c9be0', svg:
@@ -701,7 +702,7 @@
        ${drop(15, 40)}${drop(24.5, 43)}${drop(34, 40)}`},
     {id:'snow', name:'눈', wc:'#7fb0de', svg:
       `<g transform="translate(0 -6)"><path d="${CLOUD}" fill="#eef4fc"/>${face(24.5, 28)}</g>
-       ${flake(14, 41)}${flake(24.5, 44)}${flake(35, 41)}`},
+       ${flake(13, 40.5)}${flake(24.5, 42.5)}${flake(36, 40.5)}`},
   ];
   const wSvg = (w, size) => `<svg viewBox="0 0 48 48" ${size?`width="${size}" height="${size}"`:''} fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${w.svg}</svg>`;
 
@@ -713,48 +714,8 @@
     '오늘 하루도 수고 많았어.', '울어도 괜찮아, 다시 웃을 수 있어.', '나는 친구에게 친절한 사람이야.',
   ];
 
-  const QUOTES = [
-    '나는 나라서 참 좋아요.',
-    '천천히 가도 괜찮아요.',
-    '실수해도 다시 하면 돼요.',
-    '고마워, 라고 먼저 말해요.',
-    '오늘도 웃는 하루 보내요.',
-    '친구의 마음을 생각해요.',
-    '작은 일도 끝까지 해 봐요.',
-    '나는 할 수 있어요!',
-    '울어도 괜찮아, 다시 웃으면 돼.',
-    '사랑해, 라는 말은 힘이 세요.',
-    '모르면 물어보는 게 용기예요.',
-    '내 마음을 말로 말해 봐요.',
-    '미안해, 라고 말할 줄 알아요.',
-    '어제보다 조금 더 자랐어요.',
-    '친절은 나에게 돌아와요.',
-    '포기하지 않으면 길이 보여요.',
-    '나는 우리 집의 보물이에요.',
-    '함께하면 더 즐거워요.',
-    '좋은 말은 좋은 마음을 만들어요.',
-    '내 몸과 마음을 아껴요.',
-    '기다리면 꽃이 피어요.',
-    '오늘 하루도 정말 잘했어요.',
-    '틀려도 괜찮아요, 배우는 중이에요.',
-    '다른 친구도 나처럼 소중해요.',
-    '웃으면 복이 와요.',
-    '나쁜 마음은 바람에 날려 보내요.',
-    '한 걸음씩 가면 멀리 가요.',
-    '꾸준히 하는 사람이 이겨요.',
-    '내가 먼저 인사해요.',
-    '힘들 땐 도와 달라고 말해요.',
-    '책 속에는 넓은 세상이 있어요.',
-    '나는 날마다 반짝반짝 빛나요.',
-    '고운 말을 쓰면 마음도 고와져요.',
-    '내 물건은 내가 정리해요.',
-    '오늘의 나를 칭찬해 줘요.',
-    '마음이 따뜻하면 세상도 따뜻해요.',
-    '시작이 반이에요!',
-    '꿈을 꾸면 꿈이 자라요.',
-    '양보하면 마음이 넓어져요.',
-    '내일은 또 새로운 날이에요.',
-  ];
+  // 오늘의 긍정확언 30개 (날짜마다 바뀜)
+  const QUOTES = ["나는 있는 그대로 소중해.", "나는 오늘도 잘 해낼 수 있어.", "실수해도 괜찮아, 나는 자라는 중이야.", "나는 사랑받을 자격이 있어.", "나는 용감하고 씩씩한 아이야.", "천천히 해도 괜찮아, 내 속도대로 가면 돼.", "나는 좋은 친구가 될 수 있어.", "나의 마음과 생각은 소중해.", "나는 매일 조금씩 더 멋져지고 있어.", "모르는 건 물어보면 돼, 부끄럽지 않아.", "나는 끝까지 해내는 힘이 있어.", "내 웃음은 주변을 밝게 해.", "나는 나만의 멋진 장점이 있어.", "어려운 일도 한 걸음씩 하면 돼.", "나는 고마운 마음을 잘 표현해.", "오늘 속상해도 내일은 괜찮아질 거야.", "나는 나를 믿고 응원해.", "다른 사람과 비교하지 않고 나를 좋아해.", "나는 배우는 걸 즐기는 아이야.", "나는 따뜻하고 친절한 마음을 가졌어.", "화가 날 때는 숨을 크게 쉬면 돼.", "나는 오늘 최선을 다했어.", "나는 행복한 일을 잘 찾아내.", "나는 내 몸과 마음을 아껴 줘.", "실패해도 다시 도전할 수 있어.", "나는 멋진 생각을 많이 해.", "나는 가족에게 소중한 선물이야.", "내가 먼저 웃으면 좋은 일이 생겨.", "나는 오늘의 나도 참 좋아.", "내일은 더 신나는 하루가 될 거야!"];
 
   const PALETTE = [
     {c:'#2f2b3a',n:'검정',en:'Black'},{c:'#e2474b',n:'빨강',en:'Red'},{c:'#f39237',n:'주황',en:'Orange'},{c:'#f7cf3c',n:'노랑',en:'Yellow'},
@@ -801,7 +762,9 @@
   const DOW = ['일','월','화','수','목','금','토'];
   const todayKey = () => keyOf(new Date());
   const addDays = (k, n) => { const d = fromKey(k); d.setDate(d.getDate()+n); return keyOf(d); };
-  const quoteFor = k => { const d = fromKey(k); const n = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())/86400000); const Q = L === 'en' ? QUOTES_EN : QUOTES; return Q[((n % Q.length)+Q.length) % Q.length]; };
+  // 날짜마다 무작위로 섞인 순서로 하나씩 (같은 날은 늘 같은 말)
+  const seedQi = k => { let h = 2166136261; for (const c of k) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const quoteFor = k => { const Q = L === 'en' ? QUOTES_EN : QUOTES; return Q[seedQi(k) % Q.length]; };
   const longDate = k => { const d = fromKey(k); return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`; };
 
 
@@ -822,21 +785,8 @@
   const WEATHER_EN = {sun:'Sunny', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rainy', snow:'Snowy'};
   const weatherName = w => L === 'en' ? WEATHER_EN[w.id] : w.name;
 
-  const QUOTES_EN = [
-    'I am happy to be me.', 'It is okay to go slow.', 'Mistakes help me learn.', 'Say thank you first.',
-    'Smile and have a good day.', 'Think about how friends feel.', 'Finish what you start.', 'I can do it!',
-    'It is okay to cry. I can smile again.', 'I love you is a magic word.', 'Asking questions is brave.',
-    'Use words to share your feelings.', 'Saying sorry makes me strong.', 'I am a little bigger than yesterday.',
-    'Kindness comes back to you.', 'Keep trying and you will find a way.', 'I am a treasure to my family.',
-    'Together is more fun.', 'Kind words make kind hearts.', 'Take care of your body and heart.',
-    'Flowers bloom when you wait.', 'I did a great job today.', 'Wrong answers help me learn.',
-    'Every friend is special, just like me.', 'A smile brings good luck.', 'Let bad feelings fly away.',
-    'Step by step, I can go far.', 'Practice makes progress.', 'I can say hello first.',
-    'Ask for help when it is hard.', 'Books open big worlds.', 'I shine every day.',
-    'Gentle words make a gentle heart.', 'I tidy up my own things.', 'Give yourself a high five.',
-    'A warm heart makes a warm world.', 'Starting is half the job!', 'Dreams grow when you dream.',
-    'Sharing makes my heart bigger.', 'Tomorrow is a brand new day.',
-  ];
+  // 오늘의 긍정확언 30개 (날짜마다 바뀜)
+  const QUOTES_EN = ["I am special just as I am.", "I can do great today.", "Mistakes are okay. I am growing.", "I deserve to be loved.", "I am brave and strong.", "It's okay to go slow at my own pace.", "I can be a good friend.", "My feelings and thoughts matter.", "I am getting better every day.", "It's okay to ask for help.", "I have the power to keep going.", "My smile lights up the room.", "I have my own special gifts.", "I can do hard things one step at a time.", "I say thank you with a warm heart.", "Even if today is hard, tomorrow will be better.", "I believe in myself and cheer for me.", "I like myself without comparing.", "I enjoy learning new things.", "I have a kind and warm heart.", "When I feel mad, I can take a deep breath.", "I did my best today.", "I am good at finding happy moments.", "I take good care of my body and heart.", "If I fail, I can try again.", "I have wonderful ideas.", "I am a precious gift to my family.", "Good things happen when I smile first.", "I really like who I am today.", "Tomorrow will be an even brighter day!"];
   const HINTS_EN = [
     'I did a great job today!', 'I am special.', "It was hard, but I didn't give up.", "Tomorrow, I'll do my best!",
     "It's okay to feel upset. My feelings matter.", 'Mistakes are okay. I can try again.',
@@ -866,7 +816,7 @@
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 있었던 일 중에서 <em>감사한 일 한 가지</em>를 떠올리고 써 보세요.',
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
-      q4:'오늘의 <em>좋은 말</em>을 소리 내어 읽고, 한 줄 따라 써 보세요.', qLabel:'✦ 오늘의 좋은 말 ✦', traceAria:'좋은 말 따라 쓰기',
+      q4:'오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.', qLabel:'✦ 오늘의 긍정확언 ✦', ppMood:'오늘 나의 마음', ppStory:'오늘 하루', ppNoMood:'(고른 마음이 없어요)',
       q5:'오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.',
       hintsLabel:'나에게 해 주는 말 →', kindPh:'예) 속상했지만 끝까지 참은 내가 멋져!',
       done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', doneOk:'완료! 도장 받았어요 ✓', printOne:'종이로 뽑기 (A4)',
@@ -895,9 +845,9 @@
       cardStory:'오늘 하루', cardThanks:'감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나에게 하는 말', drawingAlt:'그림',
       toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
       pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
-      ppWho:name => `${name}의 마음 그림일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
+      ppWho:name => `${name}의 일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
       pp1:'♥ 오늘 나의 마음은 어땠는지 골라 보세요.', pp2:'♥ 왜 그런 마음이 들었는지 오늘 하루를 돌아보고 그림이나 글로 표현해 보세요.',
-      pp3:'♥ 오늘 있었던 일 중에서 감사한 일 한 가지를 떠올리고 써 보세요.', pp4:'♥ 오늘의 좋은 말 따라 쓰기',
+      pp3:'♥ 오늘 있었던 일 중에서 감사한 일 한 가지를 떠올리고 써 보세요.', pp4:'오늘의 긍정확언',
       pp5:'♥ 오늘 나의 마음을 알아주세요. 그리고 자신에게 따뜻한 말 한 마디',
     },
     en: {
@@ -911,7 +861,7 @@
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'Think of <em>one thing you are thankful for</em> today and write it.',
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
-      q4:'Read <em>today\'s good words</em> out loud, then copy them on the line.', qLabel:'✦ Today\'s Good Words ✦', traceAria:'Copy the good words',
+      q4:'Read <em>today\'s affirmation</em> out loud.', qLabel:'✦ Today\'s Affirmation ✦', ppMood:'My feelings today', ppStory:'My day', ppNoMood:'(no feelings picked)',
       q5:'Notice how my heart feels. Then <b>say something kind to myself</b>.',
       hintsLabel:'Kind words for me →', kindPh:'e.g. I was upset, but I stayed calm. Good job, me!',
       done:'I finished my diary!', doneAgain:'Finish again', doneOk:'Done! Stamp received ✓', printOne:'Print on paper (A4)',
@@ -940,9 +890,9 @@
       cardStory:'My day', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'Kind words to me', drawingAlt:'drawing',
       toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
       pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
-      ppWho:name => `${name}'s Feelings Diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
+      ppWho:name => `${name}'s diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
       pp1:'♥ How did my heart feel today?', pp2:'♥ Why did I feel that way? Show my day with a drawing or words.',
-      pp3:'♥ One thing I am thankful for today', pp4:"♥ Copy today's good words",
+      pp3:'♥ One thing I am thankful for today', pp4:"Today's affirmation",
       pp5:'♥ Notice how my heart feels, and say something kind to myself.',
     },
   };
@@ -1399,32 +1349,8 @@
     addMoreToggle(box);
   }
 
-  /* ================= 좋은 말 따라 쓰기 ================= */
-  const norm = s => s.toLowerCase().replace(/[\s.,!?~'"‘’“”]/g, '');
-  function renderQuote(){
-    const q = dayize(quoteFor(cur));
-    $('quoteText').textContent = q;
-    $('trace').value = entry().trace || '';
-    checkTrace(); requestAnimationFrame(fitTrace);
-  }
-  function checkTrace(){
-    const q = dayize(quoteFor(cur)), v = $('trace').value;
-    const ok = v && norm(v) === norm(q);
-    $('traceOk').textContent = ok ? t('traceOk') : (v ? '' : t('traceHint'));
-    if (v && !ok) { // 쓰는 중에는 남은 글자만 흐리게
-      $('ghost').innerHTML = `<span style="visibility:hidden">${escapeHtml(v)}</span>${escapeHtml(q.slice(v.length))}`;
-      $('ghost').style.visibility = 'visible';
-    } else {
-      $('ghost').textContent = q;
-      $('ghost').style.visibility = v ? 'hidden' : 'visible';
-    }
-  }
-  $('trace').addEventListener('keydown', ev => { if (ev.key === 'Enter') ev.preventDefault(); });
-  $('trace').addEventListener('input', () => {
-    const ta = $('trace'); if (/\n/.test(ta.value)) ta.value = ta.value.replace(/\n/g, ' ');
-    update({trace: ta.value}); checkTrace(); fitTrace();
-  });
-  function fitTrace(){ const ta = $('trace'); ta.style.height = 'auto'; ta.style.height = Math.max(96, ta.scrollHeight, $('ghost').scrollHeight) + 'px'; }
+  /* ================= 오늘의 좋은 말 (무작위) ================= */
+  function renderQuote(){ $('quoteText').textContent = dayize(quoteFor(cur)); }
 
   /* ================= 완료 & 도장 ================= */
   $('doneBtn').onclick = () => {
@@ -1714,30 +1640,27 @@
   };
   function printPage(k){
     const e = db[k] || blank();
-    const chips = EMOTIONS.map((f, i) =>
-      `<span class="pchip${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${emoGroup(f).fg};background:${e.emotions.includes(f) ? emoGroup(f).bg : '#f6f0e6'};color:${e.emotions.includes(f) ? emoGroup(f).fg : '#7a6d60'}">${emoLabel(f)}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
+    const picked = EMOTIONS.filter(f => e.emotions.includes(f));
+    const chips = picked.length
+      ? picked.map(f => `<span class="pchip" style="background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}</span>`).join('')
+      : `<span class="pp-none">${t('ppNoMood')}</span>`;
     const weather = WEATHERS.map(w => `<span class="pw${e.weather === w.id ? ' on' : ''}">${wSvg(w)}</span>`).join('');
     const text = v => escapeHtml((v || '').trim()).replace(/\n/g, '<br>');
+    const small = [[t('cardThanks'), e.thanks, 'pink'], [t('cardKind'), e.kind, 'blue']].filter(x => (x[1] || '').trim());
     return `<section class="pp">
-      ${e.done ? `<div class="p-stamp">${stampHtml()}</div>` : ''}
       <header class="pp-head">
-        <div class="pp-who">${t('ppWho', escapeHtml(me.name))}</div>
-        <div class="pp-date">${dateHtml(k)}</div>
-        <div class="pp-weather"><span>${t('weather')}</span>${weather}</div>
+        <span class="pp-who">${t('ppWho', escapeHtml(me.name))}</span>
+        <span class="pp-date">${dateHtml(k)}</span>
+        <span class="pp-weather">${weather}</span>
       </header>
-      <h4>${dayize(t('pp1'), k)}</h4>
-      <div class="pp-chips">${chips}</div>
-      <h4>${dayize(t('pp2'), k)}</h4>
-      <div class="pp-box pp-main">
-        <div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>
-        <div class="pp-lines">${text(e.story)}</div>
+      <div class="pp-mood"><b>${t('ppMood')}</b><div class="pp-chips">${chips}</div></div>
+      <div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>
+      <div class="pp-box pp-main"><div class="pp-lines">${text(e.story)}</div></div>
+      ${small.length ? `<div class="pp-two">${small.map(x => `<div class="pp-box pp-small ${x[2]}"><b>${x[0]}</b><div class="pp-txt">${text(x[1])}</div></div>`).join('')}</div>` : ''}
+      <div class="pp-foot">
+        <div class="pp-quote"><span>✦ ${t('pp4')} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
+        ${e.done ? `<div class="p-stamp">${stampHtml()}</div>` : ''}
       </div>
-      <h4>${dayize(t('pp3'), k)}</h4>
-      <div class="pp-box pp-short pink"><div class="pp-lines">${text(e.thanks)}</div></div>
-      <h4>${dayize(t('pp4'), k)}</h4>
-      <div class="pp-box pp-quote"><div class="pp-q">${escapeHtml(dayize(quoteFor(k), k))}</div><div class="pp-lines one">${text(e.trace)}</div></div>
-      <h4>${dayize(t('pp5'), k)}</h4>
-      <div class="pp-box pp-short blue"><div class="pp-lines">${text(e.kind)}</div></div>
     </section>`;
   }
   // 인쇄 전에 앱 안에서 A4 미리보기를 먼저 보여 줌
@@ -1766,6 +1689,8 @@
       .then(() => setTimeout(() => window.print(), 50));
   }
   window.addEventListener('afterprint', () => { $('printArea').innerHTML = ''; });
+  // 브라우저 메뉴(Ctrl+P)로 바로 인쇄해도 오늘 쓰는 일기 한 장이 나오게
+  window.addEventListener('beforeprint', () => { const area = $('printArea'); if (!area.innerHTML.trim() && me) { try { saveDrawing(); } catch (_) {} area.innerHTML = printPage(cur); } });
 
   /* ================= 언어 바꾸기 ================= */
   function applyLang(){
