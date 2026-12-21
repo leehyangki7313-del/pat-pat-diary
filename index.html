@@ -179,6 +179,10 @@
   .lined.short{min-height:calc(var(--lh) * 2)}
   .lined::placeholder{color:#c9c1b6;font-weight:400}
   .write-label{display:flex;align-items:center;gap:6px;font-size:16px;color:var(--ink-soft);margin:16px 0 4px}
+  .write-label .spacer{flex:1}
+  .story-clear{min-height:40px;padding:4px 12px;font-size:15px}
+  .story-clear svg{width:18px;height:18px}
+  .story-clear.restore{background:#e3efe0;color:#4c7a45}
   .write-label svg{width:20px;height:20px}
   .sub-box{border:2.5px solid #e9c9cf;border-radius:var(--round);padding:10px 12px;background:#fff}
   .sub-box.blue{border-color:#c8d4ee}
@@ -520,7 +524,7 @@
           <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">다 지우기</span></button>
         </div>
 
-        <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span></div>
+        <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span><span class="spacer"></span><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">다 지우기</span></button></div>
         <div class="w6" id="w6"></div>
         <div class="hints starters" id="starters"><span data-i18n="startersLabel">이렇게 시작해 봐요 →</span></div>
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
@@ -805,7 +809,7 @@
       todayNote:'오늘의 일기 · 눌러서 달력 보기', pastNote:'지난 일기 · 눌러서 달력 보기', last:'지난번',
       picked:l => `고른 마음: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'모두 취소',
       pickHint:'마음 단어를 누르면 동그라미가 그려져요. 한 번 더 누르면 지워져요.',
-      clearQ:'그림을 다 지울까요?', clearText:'지워도 되돌리기를 누르면 다시 살릴 수 있어요.', clearOk:'다 지우기',
+      storyClearQ:'쓴 글을 다 지울까요?', storyClearText:'지운 뒤에 되살리기를 누르면 다시 살릴 수 있어요.', storyRestore:'되살리기', clearQ:'그림을 다 지울까요?', clearText:'지워도 되돌리기를 누르면 다시 살릴 수 있어요.', clearOk:'다 지우기',
       more:'더 보기 ▾', less:'접기 ▴',
       traceOk:'와! 똑같이 잘 따라 썼어요 ★', traceHint:'흐린 글씨 위에 똑같이 써 보세요.',
       stamp:'참<br>잘했어요', praises:['오늘 마음을 잘 들여다봤어요!','내 마음을 솔직하게 써서 멋져요!','매일매일 쑥쑥 자라고 있어요!','오늘 일기도 반짝반짝 빛나요!'],
@@ -850,7 +854,7 @@
       todayNote:"Today's diary · tap for calendar", pastNote:'Past diary · tap for calendar', last:'last time',
       picked:l => `My feelings: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'Clear all',
       pickHint:'Tap a feeling to circle it. Tap again to erase the circle.',
-      clearQ:'Erase the whole drawing?', clearText:'You can bring it back with Undo.', clearOk:'Erase',
+      storyClearQ:'Erase all your writing?', storyClearText:'You can bring it back with Restore.', storyRestore:'Restore', clearQ:'Erase the whole drawing?', clearText:'You can bring it back with Undo.', clearOk:'Erase',
       more:'More ▾', less:'Less ▴',
       traceOk:'Wow! You copied it perfectly ★', traceHint:'Write the same words on top of the light letters.',
       stamp:'Great<br>Job!', praises:['You looked closely at your feelings!','You wrote your feelings honestly. Awesome!','You are growing every day!','Your diary shines today!'],
@@ -1162,6 +1166,27 @@
     });
   };
 
+  // 글로 써 보기: 다 지우기 → 바로 뒤에 되살리기
+  let storyBackup = null;
+  function refreshStoryClear(){
+    const b = $('clearStory'); if (!b) return;
+    const restore = storyBackup !== null;
+    b.classList.toggle('restore', restore);
+    $('clearStoryLbl').textContent = restore ? t('storyRestore') : t('clear');
+  }
+  function setStory(v){ const ta = $('story'); ta.value = v; autoGrow(ta); update({story: v}); }
+  $('clearStory').onclick = () => {
+    if (storyBackup !== null){ setStory(storyBackup); storyBackup = null; refreshStoryClear(); return; }
+    const v = $('story').value;
+    if (!v.trim()) return;
+    askConfirm(t('storyClearQ'), t('storyClearText'), t('clearOk'), () => {
+      storyBackup = v; setStory('');
+      w6Used.clear(); $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used'));
+      refreshStoryClear(); $('story').focus();
+    });
+  };
+  $('story').addEventListener('input', () => { if (storyBackup !== null && $('story').value){ storyBackup = null; refreshStoryClear(); } });
+
   /* ================= 글 칸 ================= */
   function autoGrow(t){ t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px'; }
   ['story','thanks','kind'].forEach(id => {
@@ -1342,6 +1367,7 @@
     const e = entry();
     renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
     ['story','thanks','kind'].forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
+    storyBackup = null; refreshStoryClear();
     w6Used.clear(); if ($('w6')) $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used'));
     loadDrawing(e.drawing);
     setSaveState(db[cur] ? t('saved') : '', true);
@@ -1624,7 +1650,7 @@
     EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').textContent = emoLabel(n); });
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
-    buildStarters(); buildHints();
+    buildStarters(); buildHints(); refreshStoryClear();
     $('miniStamp').innerHTML = stampHtml();
     if (!me) { renderProfiles(); return; }
     saveDrawing();
