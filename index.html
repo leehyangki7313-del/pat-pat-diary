@@ -228,6 +228,15 @@
   }
 
   /* ---------- 좋은 말 따라 쓰기 ---------- */
+  .aff-banner{
+    display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 14px;max-width:620px;
+    background:linear-gradient(90deg,#fff2d6,#ffe6ec 50%,#e4eefc);border:2px solid #f3dca6;border-radius:999px;
+    padding:7px 16px;box-shadow:0 2px 0 rgba(0,0,0,.04);
+  }
+  .aff-lb{flex:none;font-size:12.5px;font-weight:700;color:#fff;background:#e9a24a;border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .aff-lb::before{content:'✦ '}
+  .aff-tx{font-family:var(--title);font-size:17px;color:#6e5524;line-height:1.35;word-break:keep-all;text-align:center}
+  @media (max-width:420px){.aff-banner{gap:7px;padding:6px 10px}.aff-lb{font-size:11px;padding:2px 7px}.aff-tx{font-size:15px}}
   .quote-card{
     background:#fff8e6;border-radius:var(--round);padding:18px 16px;text-align:center;
     border:2.5px solid #f3dca6;position:relative;
@@ -537,6 +546,9 @@
   <article class="notebook">
     <div id="miniStamp" class="mini-stamp hidden"></div>
 
+    <!-- 오늘의 긍정확언: 맨 위 한 줄 배너 -->
+    <div class="aff-banner" aria-live="polite"><span class="aff-lb" data-i18n="qLabel">오늘의 긍정확언</span><span class="aff-tx" id="quoteText"></span></div>
+
     <!-- 1. 날짜 & 날씨 -->
     <section class="sec">
       <div class="date-row">
@@ -595,16 +607,6 @@
       <div class="sub-box"><textarea class="lined short" id="thanks" rows="2" data-i18n-ph="thanksPh" placeholder="예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다."></textarea></div>
     </section>
 
-    <!-- 5. 오늘의 긍정확언 -->
-    <section class="sec">
-      <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span data-i18n="q4">오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.</span></p>
-      <div class="quote-card">
-        <div class="q-label" data-i18n="qLabel">✦ 오늘의 긍정확언 ✦</div>
-        <div class="quote-text" id="quoteText"></div>
-      </div>
-    </section>
-
     <!-- 6. 따뜻한 말 -->
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
@@ -647,7 +649,7 @@
 
   /* ================= 데이터 ================= */
   const STORE_KEY = 'maeumDiary.v1';
-  // 비슷한 마음끼리 묶음 (묶음마다 색이 다름). 이름은 저장된 일기와 맞아야 하니 기존 이름은 그대로 둔다.
+  // 비슷한 마음끼리 묶음 (순서용). 색은 화면에서 카드마다 분홍·파랑을 번갈아 칠한다. 이름은 저장된 일기와 맞아야 하니 기존 이름은 그대로 둔다.
   const EMOTION_GROUPS = [
     {bg:'#ffe1e6', fg:'#a23d55', on:'#cf4a67', ring:'#7e2a3f', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
     {bg:'#ffe1e6', fg:'#a23d55', on:'#cf4a67', ring:'#7e2a3f', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
@@ -661,6 +663,12 @@
   // 처음엔 대표 감정 12개만, '더 보기'로 전부
   const MAIN_EMOTIONS = ['기뻤다','행복했다','신났다','재미있다','뿌듯했다','고마웠다','편안했다','슬펐다','속상했다','화났다','무서웠다','미안했다'];
   const emoGroup = n => EMOTION_GROUPS.find(g => g.list.includes(n)) || EMOTION_GROUPS[0];
+  // 투톤: 카드마다 분홍·파랑을 번갈아 (줄마다 엇갈려 바둑판처럼)
+  const TONES = [
+    {bg:'#ffe1e6', fg:'#a23d55', on:'#cf4a67', ring:'#7e2a3f'},
+    {bg:'#dde8f8', fg:'#335a96', on:'#4673bd', ring:'#203c6b'},
+  ];
+  const toneAt = i => TONES[i % 2];
   const RING_COLORS = ['#e2474b','#ee8b2f','#3f8fd6','#4caf6d','#9b5fd0'];
 
   // 귀여운 날씨 그림 (둥근 외곽선 + 파스텔 채우기 + 얼굴)
@@ -818,7 +826,7 @@
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 있었던 일 중에서 <em>감사한 일 한 가지</em>를 떠올리고 써 보세요.',
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
-      q4:'오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.', qLabel:'✦ 오늘의 긍정확언 ✦', ppMood:'오늘 나의 마음', ppStory:'오늘 하루', ppNoMood:'(고른 마음이 없어요)',
+      q4:'오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.', qLabel:'오늘의 긍정확언', ppMood:'오늘 나의 마음', ppStory:'오늘 하루', ppNoMood:'(고른 마음이 없어요)',
       q5:'오늘 나의 마음을 알아주세요. 그리고 <b>자신에게 따뜻한 말 한 마디</b>를 해 주세요.',
       hintsLabel:'나에게 해 주는 말 →', kindPh:'예) 속상했지만 끝까지 참은 내가 멋져!',
       done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', doneOk:'완료! 도장 받았어요 ✓', printOne:'종이로 뽑기 (A4)',
@@ -863,7 +871,7 @@
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'Think of <em>one thing you are thankful for</em> today and write it.',
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
-      q4:'Read <em>today\'s affirmation</em> out loud.', qLabel:'✦ Today\'s Affirmation ✦', ppMood:'My feelings today', ppStory:'My day', ppNoMood:'(no feelings picked)',
+      q4:'Read <em>today\'s affirmation</em> out loud.', qLabel:'Today\'s affirmation', ppMood:'My feelings today', ppStory:'My day', ppNoMood:'(no feelings picked)',
       q5:'Notice how my heart feels. Then <b>say something kind to myself</b>.',
       hintsLabel:'Kind words for me →', kindPh:'e.g. I was upset, but I stayed calm. Good job, me!',
       done:'I finished my diary!', doneAgain:'Finish again', doneOk:'Done! Stamp received ✓', printOne:'Print on paper (A4)',
@@ -1074,7 +1082,22 @@
     more.onclick = () => { chipsOpen = !chipsOpen; orderChips(); renderChips(); };
     chipBox.appendChild(more);
   }
+  function toneChips(){
+    const vis = [...chipBox.querySelectorAll('.chip')].filter(b => b.offsetParent);
+    const tops = [...new Set(vis.map(b => Math.round(b.offsetTop / 8)))].sort((a, b) => a - b);
+    let row = -1, col = 0, lastTop = null;
+    vis.forEach(b => {
+      const tp = Math.round(b.offsetTop / 8);
+      if (tp !== lastTop) { row = tops.indexOf(tp); col = 0; lastTop = tp; } else col++;
+      const tn = toneAt(row + col);
+      b.style.setProperty('--gbg', tn.bg); b.style.setProperty('--gfg', tn.fg);
+      b.style.setProperty('--gon', tn.on); b.style.setProperty('--rc', tn.ring);
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(toneChips)).observe(chipBox);
+  window.addEventListener('resize', () => requestAnimationFrame(toneChips));
   function renderChips(){
+    requestAnimationFrame(toneChips);
     const list = entry().emotions;
     EMOTIONS.forEach(n => {
       const on = list.includes(n);
@@ -1581,7 +1604,7 @@
     cards.innerHTML = keys.map(k => {
       const e = db[k], d = fromKey(k);
       const w = WEATHERS.find(x => x.id === e.weather);
-      const tags = e.emotions.map(f => `<i style="background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}</i>`).join('');
+      const tags = e.emotions.map((f, i) => `<i style="background:${toneAt(i).bg};color:${toneAt(i).fg}">${emoLabel(f)}</i>`).join('');
       const line = (label, v) => v && v.trim() ? `<p class="txt"><span>${label}</span>${escapeHtml(v.trim()).replace(/\n/g,'<br>')}</p>` : '';
       return `<button class="card${picked.has(k) ? ' picked' : ''}" data-k="${k}">
         ${selecting ? `<span class="check" aria-hidden="true"></span>` : ''}
@@ -1644,7 +1667,7 @@
     const e = db[k] || blank();
     const picked = EMOTIONS.filter(f => e.emotions.includes(f));
     const chips = picked.length
-      ? picked.map(f => `<span class="pchip" style="background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}</span>`).join('')
+      ? picked.map((f, i) => `<span class="pchip" style="background:${toneAt(i).on};color:#fff">${emoLabel(f)}</span>`).join('')
       : `<span class="pp-none">${t('ppNoMood')}</span>`;
     const weather = WEATHERS.map(w => `<span class="pw${e.weather === w.id ? ' on' : ''}">${wSvg(w)}</span>`).join('');
     const text = v => escapeHtml((v || '').trim()).replace(/\n/g, '<br>');
