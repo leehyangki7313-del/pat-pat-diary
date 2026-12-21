@@ -103,7 +103,7 @@
   .round-btn svg{width:26px;height:26px}
   .date-text{
     flex:1;border:0;background:transparent;text-align:center;font-family:var(--title);
-    font-size:clamp(14px,3.9vw,26px);font-weight:normal;letter-spacing:0;line-height:1.15;padding:6px 2px;border-radius:14px;white-space:nowrap;min-width:0;
+    font-size:clamp(14px,3.9vw,26px);font-weight:normal;letter-spacing:0;line-height:1.15;padding:6px 2px;border-radius:14px;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;
   }
   .date-text:hover{background:#fbf3e6}
   .date-text u{text-decoration:underline;text-decoration-color:#c9b8a4;text-decoration-thickness:2px;text-underline-offset:4px;padding:0 2px}
@@ -119,6 +119,7 @@
     .date-nav .round-btn{width:40px;height:40px}
     .date-nav .round-btn svg{width:20px;height:20px}
     .date-text{font-size:21px;padding:4px 0}
+    .date-text .d-long{display:none}.date-text .d-short{display:inline}
     .date-text small{font-size:12px;margin-top:4px}
     .weather{flex:0 0 auto;width:auto;max-width:none;margin:0;gap:0}
     .weather-label{display:none}
@@ -396,6 +397,7 @@
   .save-top.ok{color:#4f8a3e;background:#eaf4e6}
 
   .d-short{display:none}
+  .pp .d-long{display:inline !important}.pp .d-short{display:none !important}
   @media (max-width:520px){
     .d-long{display:none}.d-short{display:inline}
     .round-btn{width:42px;height:42px}
@@ -917,7 +919,7 @@
     const d = fromKey(k);
     return L === 'en'
       ? `<u><span class="d-long">${DOW_EN[d.getDay()]}</span><span class="d-short">${DOW_EN[d.getDay()].slice(0,3)}</span></u>, <u><span class="d-long">${MON_EN[d.getMonth()]}</span><span class="d-short">${MON_EN[d.getMonth()].slice(0,3)}</span></u> <u>${d.getDate()}</u>, <u>${d.getFullYear()}</u>`
-      : `<u>${d.getFullYear()}</u>년 <u>${d.getMonth()+1}</u>월 <u>${d.getDate()}</u>일 <u>${DOW[d.getDay()]}</u>요일`;
+      : `<span class="d-long"><u>${d.getFullYear()}</u>년 </span><u>${d.getMonth()+1}</u>월 <u>${d.getDate()}</u>일 <u>${DOW[d.getDay()]}</u>요일`;
   }
   const shortDate = k => { const d = fromKey(k); return L === 'en'
     ? `${DOW_EN[d.getDay()].slice(0,3)}, ${MON_EN[d.getMonth()].slice(0,3)} ${d.getDate()}`
