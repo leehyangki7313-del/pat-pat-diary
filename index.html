@@ -7,7 +7,9 @@
 <title>마음 그림일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
   /* 교보 손글씨 2025 이유빈 (교보문고 무료 글꼴, 파일은 받은 그대로 사용) */
   @font-face{font-family:'KyoboHandwriting2025lyb';src:url('fonts/KyoboHandwriting2025lyb.ttf') format('truetype');font-display:swap}
@@ -15,7 +17,7 @@
     --paper:#fffdf8;
     --desk:#f6ecdf;
     --ink:#4a4038;
-    --ink-soft:#8a7d70;
+    --ink-soft:#75695d;
     --line:#dfe6f3;
     --frame:#8b9ac7;
     --pink:#f8d9df;
@@ -26,13 +28,15 @@
     --accent:#ee8b6f;
     --stamp:#e2474b;
     --round:22px;
-    --hand:'KyoboHandwriting2025lyb', 'Jua', system-ui, sans-serif;
-    --title:'Jua', system-ui, sans-serif;
+    /* 아이가 쓰는 글: 교보 손글씨 / 제목·날짜·좋은 말: 고운돋움 / 나머지: 프리텐다드 */
+    --hand:'KyoboHandwriting2025lyb', 'Gowun Dodum', system-ui, sans-serif;
+    --title:'Gowun Dodum', 'Pretendard Variable', system-ui, sans-serif;
+    --body:'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
   body{
-    font-family:var(--title);
+    font-family:var(--body);letter-spacing:-.01em;line-height:1.5;word-break:keep-all;
     color:var(--ink);
     background:
       radial-gradient(circle at 12% 8%, #fde3e3 0 120px, transparent 121px),
@@ -43,7 +47,9 @@
     min-height:100vh;
     padding:14px 12px 120px;
   }
-  button{font-family:inherit;color:inherit;cursor:pointer}
+  button{font-family:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+  textarea::placeholder,input::placeholder{font-family:var(--body);font-weight:400;letter-spacing:-.01em}
+  .brand,.p-title,.sheet h3.s-title,.album h2{font-family:var(--title);letter-spacing:0}
   .hidden{display:none !important}
 
   /* ---------- 상단 바 ---------- */
@@ -92,12 +98,12 @@
   .round-btn:disabled{opacity:.35;cursor:default}
   .round-btn svg{width:26px;height:26px}
   .date-text{
-    flex:1;border:0;background:transparent;text-align:center;font-family:var(--hand);
-    font-size:27px;font-weight:700;line-height:1.15;padding:6px 4px;border-radius:14px;
+    flex:1;border:0;background:transparent;text-align:center;font-family:var(--title);
+    font-size:26px;font-weight:normal;letter-spacing:0;line-height:1.15;padding:6px 4px;border-radius:14px;
   }
   .date-text:hover{background:#fbf3e6}
-  .date-text u{text-decoration:none;border-bottom:2.5px solid #c9b8a4;padding:0 3px}
-  .date-text small{display:block;font-family:var(--title);font-size:14px;font-weight:normal;color:var(--ink-soft)}
+  .date-text u{text-decoration:underline;text-decoration-color:#c9b8a4;text-decoration-thickness:2px;text-underline-offset:4px;padding:0 2px}
+  .date-text small{display:block;margin-top:6px;font-family:var(--body);font-size:14px;font-weight:normal;color:var(--ink-soft)}
   .today-pill{
     border:0;background:#fde2cf;color:#b8603e;border-radius:999px;padding:6px 12px;font-size:15px;
   }
@@ -108,15 +114,20 @@
     display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;color:var(--ink-soft);
     transition:background .2s, transform .15s;
   }
-  .wbtn svg{width:46px;height:46px;opacity:.55;filter:saturate(.55);transition:opacity .2s, filter .2s, transform .2s}
-  .wbtn:hover svg{opacity:.85}
+  .wbtn svg{width:46px;height:46px;opacity:.95;filter:none;transition:opacity .2s, filter .2s, transform .2s}
+  .wbtn:hover svg{opacity:1}
   .wbtn.on{background:#fff;border-color:var(--wc);color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb, var(--wc) 35%, transparent)}
   .wbtn.on svg{opacity:1;filter:none;transform:scale(1.08)}
 
   /* ---------- 감정 칩 ---------- */
-  .chips{display:flex;flex-wrap:wrap;gap:12px 10px}
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
+  @media (min-width:600px){.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  @media (max-width:420px){.chips .chip{font-size:15px;letter-spacing:-.03em}}
+  .chips .chip{width:100%;min-width:0;transform:none;white-space:nowrap;padding-left:4px;padding-right:4px}
+  .chips .chip:active{transform:scale(.94)}
+  .chip-more{grid-column:1/-1;justify-self:center;border:1.5px solid #e3d6c6;background:#fff;border-radius:999px;padding:8px 20px;font-size:15px;color:var(--ink-soft);min-height:42px}
   .chip{
-    position:relative;border:0;font-family:var(--title);font-size:19px;padding:12px 16px;min-height:52px;
+    position:relative;border:0;font-family:var(--body);font-size:17px;font-weight:500;padding:10px 6px;min-height:50px;line-height:1.2;
     border-radius:14px;transform:rotate(var(--r,0deg));transition:transform .15s;
     box-shadow:0 2px 0 rgba(0,0,0,.06);
   }
@@ -131,7 +142,8 @@
     fill:none;stroke:var(--rc,#e2474b);stroke-width:4.5;stroke-linecap:round;
     stroke-dasharray:400;stroke-dashoffset:400;opacity:0;
   }
-  .chip.on{font-weight:bold;box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.12)}
+  .chip{background:#f6f0e6;color:#5d5348}
+  .chip.on{background:var(--gbg);color:var(--gfg);font-weight:700;box-shadow:0 0 0 2px #fff, 0 3px 6px rgba(0,0,0,.12)}
   .chip.on .ring path{opacity:1;animation:draw .45s ease-out forwards}
   @keyframes draw{to{stroke-dashoffset:0}}
   .picked{margin-top:12px;font-size:16px;color:var(--ink-soft);min-height:22px}
@@ -143,8 +155,10 @@
   #pad{display:block;width:100%;height:auto;aspect-ratio:8/5;touch-action:none;cursor:crosshair}
   .pad-hint{
     position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;
-    color:#cbbfae;font-size:20px;font-family:var(--hand);font-weight:700;
+    color:#b9ab98;font-size:18px;font-family:var(--body);font-weight:500;
   }
+  .pad-hint > span{display:inline-flex;align-items:center;gap:6px}
+  .pad-pencil{width:24px;height:24px;color:#c9a57a}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
   .colors{display:flex;flex-wrap:wrap;gap:8px}
   .color{
@@ -199,10 +213,10 @@
     border:2.5px solid #f3dca6;position:relative;
   }
   .quote-card .q-label{font-size:15px;color:#b28a3a}
-  .quote-text{font-family:var(--hand);font-size:31px;font-weight:700;margin:6px 0 2px;color:#5a4a2e;word-break:keep-all}
+  .quote-text{font-family:var(--title);font-size:28px;font-weight:normal;line-height:1.4;margin:6px 0 2px;color:#5a4a2e;word-break:keep-all}
   .trace{position:relative;margin-top:14px;background:#fff;border-radius:16px;border:2.5px solid #f3dca6;padding:8px 12px}
   .trace .ghost,.trace input{
-    font-family:var(--hand);font-size:30px;font-weight:700;letter-spacing:1px;
+    font-family:var(--title);font-size:27px;font-weight:normal;letter-spacing:.5px;
     width:100%;line-height:56px;height:56px;padding:0 4px;
   }
   .trace .ghost{
@@ -291,7 +305,7 @@
   }
   .card:hover{transform:translateY(-3px)}
   .card-top{display:flex;align-items:center;gap:8px}
-  .card-date{font-family:var(--hand);font-weight:700;font-size:22px;flex:1}
+  .card-date{font-family:var(--title);font-weight:normal;font-size:20px;flex:1}
   .card-top svg{width:34px;height:34px}
   .card .thumb{width:100%;aspect-ratio:8/5;object-fit:cover;border-radius:14px;border:2px solid #efe6da;background:#fff}
   .card .tags{display:flex;flex-wrap:wrap;gap:5px}
@@ -299,7 +313,7 @@
   .card .tags i.p{background:var(--pink);color:#8d4152}
   .card .tags i.b{background:var(--blue);color:#3f5688}
   .card .txt{font-family:var(--hand);font-size:19px;font-weight:700;line-height:1.35;color:#4a4560;margin:0;word-break:break-all}
-  .card .txt span{font-family:var(--title);font-weight:normal;font-size:13px;color:var(--ink-soft);display:block}
+  .card .txt span{font-family:var(--body);font-weight:normal;font-size:13px;color:var(--ink-soft);display:block}
   .card .mini{position:absolute;right:10px;top:8px;transform:rotate(-12deg) scale(.38);transform-origin:top right}
   .card .open{align-self:flex-end;font-size:15px;color:var(--accent)}
   .empty{text-align:center;padding:50px 20px;background:var(--paper);border-radius:24px;font-size:19px;color:var(--ink-soft)}
@@ -323,7 +337,8 @@
   .streak:empty{display:none}
   .p-title{font-weight:normal;font-size:30px;margin:6px 0 2px}
   .p-sub{color:var(--ink-soft);font-size:17px;margin:0 0 22px}
-  .p-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .p-list{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+  .p-list .p-card{flex:0 1 170px}
   .p-card{position:relative;background:#fff;border-radius:24px;box-shadow:0 3px 0 #eadbc8;padding:18px 10px 14px}
   .p-pick{border:0;background:none;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;font-size:22px;padding:0}
   .p-dot{width:76px;height:76px;font-size:34px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
@@ -331,11 +346,11 @@
   .p-edit{position:absolute;right:6px;top:6px;border:0;background:#f7f1e8;border-radius:999px;font-size:14px;padding:6px 10px;min-height:34px}
   .p-add{margin-top:20px;border:2.5px dashed #d9c7b2;background:transparent;border-radius:20px;font-size:20px;padding:14px 22px;min-height:56px;color:var(--ink-soft)}
   .form-input{
-    width:100%;font-family:var(--hand);font-weight:700;font-size:28px;border:2.5px solid #e3d6c6;border-radius:16px;
+    width:100%;font-family:var(--body);font-weight:600;font-size:22px;border:2.5px solid #e3d6c6;border-radius:16px;
     padding:8px 14px;outline:0;margin:8px 0 14px;background:#fff;color:var(--ink);
   }
   .form-input:focus{border-color:var(--accent)}
-  .swatches{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:6px}
+  .swatches{display:grid;grid-template-columns:repeat(4,48px);gap:12px 14px;justify-content:center;margin:4px 0 10px}
   .swatch{width:48px;height:48px;border-radius:50%;border:3px solid #fff;background:var(--pc);box-shadow:0 0 0 2px #e8ddd0}
   .swatch.on{box-shadow:0 0 0 3px var(--ink)}
   .row-btns{display:flex;gap:10px;margin-top:14px}
@@ -350,17 +365,16 @@
     position:absolute;top:-11px;right:-6px;font-size:12px;background:#fff;color:var(--accent);border-radius:999px;
     padding:1px 6px;border:1.5px solid #f6c9b8;font-weight:normal;
   }
-  .chip-group{display:flex;flex-wrap:wrap;gap:12px 10px;flex-basis:100%}
-  .chip-divider{flex-basis:100%;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
+  .chip-divider{grid-column:1/-1;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
   .starters{margin:0 0 8px}
   .w6-label{font-size:15px;color:var(--ink-soft);margin:2px 0 6px}
   .w6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-  .w6-btn{position:relative;border:2px solid var(--wc);background:#fff;border-radius:14px;padding:8px 6px;text-align:center;min-height:64px;line-height:1.2}
-  .w6-btn b{display:block;font-size:19px;font-weight:normal;color:var(--wc)}
-  .w6-btn small{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px;word-break:keep-all}
-  .w6-btn.used{background:var(--wc);}
-  .w6-btn.used b,.w6-btn.used small{color:#fff}
-  .w6-btn.used::after{content:'✓';position:absolute;top:2px;right:7px;color:#fff;font-size:15px}
+  .w6-btn{position:relative;border:2px solid #e8dccb;background:#fffdf8;border-radius:14px;padding:6px 4px;text-align:center;height:64px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .w6-btn b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;color:var(--wc)}
+  .w6-btn b::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--wc)}
+  .w6-btn small{display:block;font-size:13px;color:var(--ink-soft);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .w6-btn.used{background:#f7efe2;border-color:#dccbb3}
+  .w6-btn.used::after{content:'✓';position:absolute;top:2px;right:7px;color:var(--wc);font-size:15px;font-weight:700}
   @media (min-width:640px){.w6-grid{grid-template-columns:repeat(6,1fr)}}
   .starters .hint{border-color:#b8c7e8;background:#f5f8ff;color:#4f6aa6}
   .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
@@ -408,13 +422,13 @@
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important;transition:none !important}
     .pp{
       position:relative;height:276mm;overflow:hidden;display:flex;flex-direction:column;gap:2mm;
-      page-break-after:always;break-after:page;font-family:var(--title);color:#4a4038;
+      page-break-after:always;break-after:page;font-family:var(--body);color:#4a4038;
       border:0.6mm solid #e6dccd;border-radius:6mm;padding:7mm 8mm;background:#fffdf8;
     }
     .pp:last-child{page-break-after:auto;break-after:auto}
     .pp-head{display:flex;align-items:center;flex-wrap:wrap;gap:2mm 6mm;padding-right:34mm;min-height:24mm}
     .pp-who{width:100%;font-size:11pt;color:#8a7d70}
-    .pp-date{font-family:var(--hand);font-weight:700;font-size:18pt;white-space:nowrap}
+    .pp-date{font-family:var(--title);font-weight:normal;font-size:18pt;white-space:nowrap}
     .pp-date u{text-decoration:none;border-bottom:0.5mm solid #b9a993;padding:0 1.5mm}
     .pp-weather{display:flex;align-items:center;gap:1.5mm;font-size:11pt}
     .pw svg{width:10mm;height:10mm;display:block}
@@ -442,7 +456,7 @@
     .pp-short .pp-lines{height:18mm;flex:none}
     .pp-lines.one{height:9mm;flex:none}
     .pp-quote{background:#fffaf0;border-color:#f3dca6}
-    .pp-q{font-family:var(--hand);font-weight:700;font-size:14pt;color:#9a7a3a}
+    .pp-q{font-family:var(--title);font-weight:normal;font-size:14pt;color:#9a7a3a}
     .p-stamp{position:absolute;right:7mm;top:5mm;transform:rotate(-14deg);z-index:2}
     .p-stamp .stamp{width:30mm;height:30mm;font-size:13pt;border-width:1mm;background:rgba(255,255,255,.6)}
     .p-stamp .stamp small{font-size:7pt}
@@ -511,7 +525,7 @@
       <div class="box">
         <div class="draw-wrap">
           <canvas id="pad" width="800" height="500"></canvas>
-          <div class="pad-hint" id="padHint" data-i18n="padHint">여기에 손가락으로 그려 보세요 ✏</div>
+          <div class="pad-hint" id="padHint"><span><span data-i18n="padHint">여기에 손가락으로 그려 보세요</span><svg class="pad-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#fde7c4"/><path d="M14 7l3 3"/></svg></span></div>
         </div>
         <div class="tools">
           <div class="colors" id="colors"></div>
@@ -597,15 +611,17 @@
   const STORE_KEY = 'maeumDiary.v1';
   // 비슷한 마음끼리 묶음 (묶음마다 색이 다름). 이름은 저장된 일기와 맞아야 하니 기존 이름은 그대로 둔다.
   const EMOTION_GROUPS = [
-    {bg:'#ffe0e6', fg:'#8d4152', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
-    {bg:'#fff0c9', fg:'#86631c', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
-    {bg:'#dcf1df', fg:'#3d6e47', list:['편안했다','홀가분했다','후련했다','궁금했다']},
-    {bg:'#dce6fb', fg:'#3f5688', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','불행했다']},
-    {bg:'#fde0cf', fg:'#9a4a26', list:['화났다','짜증났다','분했다','미웠다','괘씸했다','싫다']},
-    {bg:'#ece2f8', fg:'#5e4386', list:['무서웠다','걱정됐다','긴장됐다','당황했다','부끄러웠다','불편했다']},
-    {bg:'#e8e4de', fg:'#5d5348', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
+    {bg:'#fbe3dc', fg:'#94503f', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
+    {bg:'#fbe3dc', fg:'#94503f', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
+    {bg:'#e1eedf', fg:'#4a6b4c', list:['편안했다','홀가분했다','후련했다','궁금했다']},
+    {bg:'#dfe7f3', fg:'#4a5f86', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','불행했다']},
+    {bg:'#ebe4f2', fg:'#62507e', list:['화났다','짜증났다','분했다','미웠다','괘씸했다','싫다']},
+    {bg:'#ebe4f2', fg:'#62507e', list:['무서웠다','걱정됐다','긴장됐다','당황했다','부끄러웠다','불편했다']},
+    {bg:'#dfe7f3', fg:'#4a5f86', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
   ];
   const EMOTIONS = EMOTION_GROUPS.flatMap(g => g.list);
+  // 처음엔 대표 감정 12개만, '더 보기'로 전부
+  const MAIN_EMOTIONS = ['기뻤다','행복했다','신났다','재미있다','뿌듯했다','고마웠다','편안했다','슬펐다','속상했다','화났다','무서웠다','미안했다'];
   const emoGroup = n => EMOTION_GROUPS.find(g => g.list.includes(n)) || EMOTION_GROUPS[0];
   const RING_COLORS = ['#e2474b','#ee8b2f','#3f8fd6','#4caf6d','#9b5fd0'];
 
@@ -697,8 +713,8 @@
   ];
 
   const PALETTE = [
-    {c:'#2f2b3a',n:'검정'},{c:'#e2474b',n:'빨강'},{c:'#f39237',n:'주황'},{c:'#f7cf3c',n:'노랑'},
-    {c:'#5bb85d',n:'초록'},{c:'#3f8fd6',n:'파랑'},{c:'#9b5fd0',n:'보라'},{c:'#f48fb1',n:'분홍'},{c:'#8d5a3b',n:'갈색'},
+    {c:'#2f2b3a',n:'검정',en:'Black'},{c:'#e2474b',n:'빨강',en:'Red'},{c:'#f39237',n:'주황',en:'Orange'},{c:'#f7cf3c',n:'노랑',en:'Yellow'},
+    {c:'#5bb85d',n:'초록',en:'Green'},{c:'#3f8fd6',n:'파랑',en:'Blue'},{c:'#9b5fd0',n:'보라',en:'Purple'},{c:'#f48fb1',n:'분홍',en:'Pink'},{c:'#8d5a3b',n:'갈색',en:'Brown'},
   ];
   const SIZES = [{w:5,dot:8},{w:12,dot:14},{w:24,dot:22}];
 
@@ -792,7 +808,7 @@
       prevAria:'어제 일기', calAria:'달력 열기', nextAria:'다음 날 일기', weather:'날씨', goToday:'오늘로 돌아가기',
       q1:'오늘 <em>나의 마음</em>은 어땠는지 골라 보세요. <small style="color:var(--ink-soft);font-size:15px">(여러 개 골라도 돼요)</small>',
       q2:'왜 그런 마음이 들었는지 <b>오늘 하루를 돌아보고</b> <em>그림이나 글로</em> 표현해 보세요.',
-      padHint:'여기에 손가락으로 그려 보세요 ✏', eraser:'지우개', undo:'되돌리기', clear:'다 지우기',
+      padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'다 지우기',
       sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', startersLabel:'이렇게 시작해 봐요 →',
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 있었던 일 중에서 <em>감사한 일 한 가지</em>를 떠올리고 써 보세요.',
@@ -810,7 +826,7 @@
       picked:l => `고른 마음: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'모두 취소',
       pickHint:'마음 단어를 누르면 동그라미가 그려져요. 한 번 더 누르면 지워져요.',
       storyClearQ:'쓴 글을 다 지울까요?', storyClearText:'지운 뒤에 되살리기를 누르면 다시 살릴 수 있어요.', storyRestore:'되살리기', clearQ:'그림을 다 지울까요?', clearText:'지워도 되돌리기를 누르면 다시 살릴 수 있어요.', clearOk:'다 지우기',
-      more:'더 보기 ▾', less:'접기 ▴',
+      more:'더 보기 ▾', less:'접기 ▴', moreFeel:n => `마음 ${n}개 더 보기 ▾`, lessFeel:'대표 마음만 보기 ▴',
       traceOk:'와! 똑같이 잘 따라 썼어요 ★', traceHint:'흐린 글씨 위에 똑같이 써 보세요.',
       stamp:'참<br>잘했어요', praises:['오늘 마음을 잘 들여다봤어요!','내 마음을 솔직하게 써서 멋져요!','매일매일 쑥쑥 자라고 있어요!','오늘 일기도 반짝반짝 빛나요!'],
       needSomething:'마음을 하나 고르거나, 그림이나 글을 조금 남겨 볼까요?', streakPop:n => `${n}일 연속으로 썼어요!`, tapClose:'화면을 누르면 닫혀요',
@@ -837,7 +853,7 @@
       prevAria:'Previous day', calAria:'Open calendar', nextAria:'Next day', weather:'Weather', goToday:'Back to today',
       q1:'How did <em>my heart</em> feel today? Pick the words. <small style="color:var(--ink-soft);font-size:15px">(You can pick many)</small>',
       q2:'Why did I feel that way? <b>Look back on today</b> and show it <em>with a drawing or words</em>.',
-      padHint:'Draw here with your finger ✏', eraser:'Eraser', undo:'Undo', clear:'Clear all',
+      padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear all',
       sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', startersLabel:'Try starting like this →',
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'Think of <em>one thing you are thankful for</em> today and write it.',
@@ -855,7 +871,7 @@
       picked:l => `My feelings: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'Clear all',
       pickHint:'Tap a feeling to circle it. Tap again to erase the circle.',
       storyClearQ:'Erase all your writing?', storyClearText:'You can bring it back with Restore.', storyRestore:'Restore', clearQ:'Erase the whole drawing?', clearText:'You can bring it back with Undo.', clearOk:'Erase',
-      more:'More ▾', less:'Less ▴',
+      more:'More ▾', less:'Less ▴', moreFeel:n => `${n} more feelings ▾`, lessFeel:'Show fewer ▴',
       traceOk:'Wow! You copied it perfectly ★', traceHint:'Write the same words on top of the light letters.',
       stamp:'Great<br>Job!', praises:['You looked closely at your feelings!','You wrote your feelings honestly. Awesome!','You are growing every day!','Your diary shines today!'],
       needSomething:'Pick a feeling, or draw or write a little first!', streakPop:n => `You wrote ${n} days in a row!`, tapClose:'Tap anywhere to close',
@@ -992,9 +1008,9 @@
     const b = document.createElement('button');
     b.className = 'chip';
     const g = emoGroup(name);
-    b.style.background = g.bg; b.style.color = g.fg;
+    b.style.setProperty('--gbg', g.bg); b.style.setProperty('--gfg', g.fg);
     b.style.setProperty('--r', ((i * 53) % 5 - 2) * 0.8 + 'deg');
-    b.style.setProperty('--rc', RING_COLORS[i % RING_COLORS.length]);
+    b.style.setProperty('--rc', g.fg);
     b.dataset.name = name;
     b.setAttribute('aria-pressed','false');
     b.innerHTML = `<span class="lbl">${name}</span>${ringSvg(i)}`;
@@ -1015,6 +1031,7 @@
     return k ? db[k].emotions.filter(f => chipEls[f]) : [];
   }
   // 날짜를 열 때만 순서를 바꿈 (누르는 중에 칩이 움직이지 않게)
+  let chipsOpen = false;
   function orderChips(){
     const recent = lastEmotions();
     chipBox.innerHTML = '';
@@ -1024,13 +1041,15 @@
       chipEls[n].appendChild(s); chipBox.appendChild(chipEls[n]);
     });
     if (recent.length) chipBox.appendChild(divider);
-    EMOTION_GROUPS.forEach(g => {
-      const rest = g.list.filter(n => !recent.includes(n));
-      if (!rest.length) return;
-      const row = document.createElement('div'); row.className = 'chip-group';
-      rest.forEach(n => row.appendChild(chipEls[n]));
-      chipBox.appendChild(row);
-    });
+    const picked = entry().emotions;
+    if (picked.some(n => !MAIN_EMOTIONS.includes(n) && !recent.includes(n))) chipsOpen = true;
+    const show = chipsOpen ? EMOTIONS : MAIN_EMOTIONS;
+    show.filter(n => !recent.includes(n)).forEach(n => chipBox.appendChild(chipEls[n]));
+    const more = document.createElement('button');
+    more.className = 'chip-more';
+    more.textContent = chipsOpen ? t('lessFeel') : t('moreFeel', EMOTIONS.length - MAIN_EMOTIONS.length);
+    more.onclick = () => { chipsOpen = !chipsOpen; orderChips(); renderChips(); };
+    chipBox.appendChild(more);
   }
   function renderChips(){
     const list = entry().emotions;
@@ -1068,7 +1087,7 @@
   PALETTE.forEach((p, i) => {
     const b = document.createElement('button');
     b.className = 'color' + (i===0?' on':''); b.style.setProperty('--c', p.c);
-    b.setAttribute('aria-label', p.n + ' 색');
+    b.dataset.i = i;
     b.onclick = () => { color = p.c; erasing = false; syncTools(); };
     colorBox.appendChild(b);
   });
@@ -1240,12 +1259,12 @@
   ];
   // 육하원칙: 누르면 빈칸 문장 조각을 넣고 커서를 빈칸에 둔다
   const W6 = [
-    {k:'언제', en:'When', c:'#e2747f', q:'아침, 쉬는 시간, 저녁', qen:'morning, recess, night', pre:'오늘 ', post:'에 ', pen:['Today ', ', ']},
-    {k:'어디서', en:'Where', c:'#e5933f', q:'학교, 집, 놀이터', qen:'school, home, park', pre:'', post:'에서 ', pen:['at ', ', ']},
-    {k:'누구와', en:'Who', c:'#c9a227', q:'친구, 엄마, 혼자', qen:'friend, mom, alone', pre:'', post:'와/과 함께 ', pen:['with ', ' ']},
-    {k:'무엇을', en:'What', c:'#5ea56b', q:'놀이, 공부, 요리', qen:'play, study, cook', pre:'', post:'을/를 했다. ', pen:['I ', '. ']},
-    {k:'어떻게', en:'How', c:'#4f86c6', q:'열심히, 신나게', qen:'happily, carefully', pre:'', post:'게 했다. ', pen:['I did it ', '. ']},
-    {k:'왜', en:'Why', c:'#8a63c4', q:'그래서 이런 마음', qen:'why I felt so', pre:'왜냐하면 ', post:' 때문이다.', pen:['Because ', '.']},
+    {k:'언제', en:'When', c:'#d98a8a', q:'아침·저녁', qen:'morning', pre:'오늘 ', post:'에 ', pen:['Today ', ', ']},
+    {k:'어디서', en:'Where', c:'#d79a63', q:'학교·집', qen:'school', pre:'', post:'에서 ', pen:['at ', ', ']},
+    {k:'누구와', en:'Who', c:'#bfa14f', q:'친구·가족', qen:'friends', pre:'', post:'와/과 함께 ', pen:['with ', ' ']},
+    {k:'무엇을', en:'What', c:'#79a37f', q:'놀이·공부', qen:'play', pre:'', post:'을/를 했다. ', pen:['I ', '. ']},
+    {k:'어떻게', en:'How', c:'#7895c0', q:'신나게', qen:'happily', pre:'', post:'게 했다. ', pen:['I did it ', '. ']},
+    {k:'왜', en:'Why', c:'#9a86c0', q:'그런 까닭', qen:'reason', pre:'왜냐하면 ', post:' 때문이다.', pen:['Because ', '.']},
   ];
   const w6Used = new Set();
   function insertPiece(pre, post){
@@ -1470,7 +1489,7 @@
       <h3 class="s-title">${t(isNew ? 'newFriendQ' : 'editQ')}</h3>
       <input class="form-input" maxlength="10" placeholder="${t('namePh')}" value="${p ? escapeHtml(p.name) : ''}">
       <p class="s-text" style="margin-bottom:10px">${t('pickColor')}</p>
-      <div class="swatches">${KID_COLORS.map(c => `<button class="swatch${c === col ? ' on' : ''}" data-c="${c}" style="--pc:${c}" aria-label="색"></button>`).join('')}</div>
+      <div class="swatches">${KID_COLORS.map(c => `<button class="swatch${c === col ? ' on' : ''}" data-c="${c}" style="--pc:${c}" aria-label="${L === 'en' ? 'Color' : '색'} ${KID_COLORS.indexOf(c) + 1}"></button>`).join('')}</div>
       <div class="row-btns"><button class="btn-sub">${t('cancel')}</button><button class="btn-main">${t(isNew ? 'make' : 'change')}</button></div></div>`;
     const input = o.querySelector('input');
     o.querySelector('.swatches').onclick = ev => {
@@ -1603,7 +1622,7 @@
   function printPage(k){
     const e = db[k] || blank();
     const chips = EMOTIONS.map((f, i) =>
-      `<span class="pchip ${i % 2 ? 'b' : 'p'}${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${RING_COLORS[i % RING_COLORS.length]}">${emoLabel(f)}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
+      `<span class="pchip${e.emotions.includes(f) ? ' on' : ''}" style="--rc:${RING_COLORS[i % RING_COLORS.length]};background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}${e.emotions.includes(f) ? ringSvg(i) : ''}</span>`).join('');
     const weather = WEATHERS.map(w => `<span class="pw${e.weather === w.id ? ' on' : ''}">${wSvg(w)}</span>`).join('');
     const text = v => escapeHtml((v || '').trim()).replace(/\n/g, '<br>');
     return `<section class="pp">
@@ -1649,6 +1668,7 @@
     $('langBtn').textContent = t('langBtn');
     EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').textContent = emoLabel(n); });
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
+    colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
     buildStarters(); buildHints(); refreshStoryClear();
     $('miniStamp').innerHTML = stampHtml();
@@ -1676,7 +1696,6 @@
   syncTools();
   applyLang();
   showView('profile');
-  if (!profiles.length) editProfile(null);
 })();
 </script>
 </body>
