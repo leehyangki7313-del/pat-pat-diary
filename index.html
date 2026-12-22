@@ -3,7 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fdf6ec">
+<meta name="theme-color" content="#faf3e9">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="토닥토닥">
 <title>토닥토닥 마음일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +21,7 @@
   @font-face{font-family:'Cafe24Ssurround';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');font-weight:normal;font-display:swap}
   :root{
     --paper:#fffdf8;
-    --desk:#f6ecdf;
+    --desk:#faf3e9;
     --ink:#4a4038;
     --ink-soft:#655a4f;
     --line:#dfe6f3;
@@ -42,9 +46,14 @@
     font-family:var(--body);letter-spacing:-.01em;line-height:1.5;word-break:keep-all;
     color:var(--ink);
     background:
-      radial-gradient(circle at 12% 8%, #fde3e3 0 120px, transparent 121px),
-      radial-gradient(circle at 92% 30%, #e1ebfb 0 150px, transparent 151px),
-      radial-gradient(circle at 5% 85%, #e6f4e1 0 130px, transparent 131px),
+      /* 앱 아이콘처럼: 크림 바탕에 분홍·하늘·살구빛이 흐릿하게 번짐 */
+      radial-gradient(circle at 14% 12%, rgba(248,207,200,.75) 0, rgba(248,207,200,0) 220px),
+      radial-gradient(circle at 88% 22%, rgba(205,224,236,.85) 0, rgba(205,224,236,0) 240px),
+      radial-gradient(circle at 92% 78%, rgba(246,214,182,.7) 0, rgba(246,214,182,0) 230px),
+      radial-gradient(circle at 8% 82%, rgba(214,230,238,.8) 0, rgba(214,230,238,0) 200px),
+      radial-gradient(circle at 50% 100%, rgba(249,222,206,.55) 0, rgba(249,222,206,0) 260px),
+      radial-gradient(circle at 4% 48%, rgba(205,222,240,.9) 0 14px, rgba(205,222,240,0) 22px),
+      radial-gradient(circle at 96% 52%, rgba(244,214,184,.9) 0 10px, rgba(244,214,184,0) 17px),
       var(--desk);
     background-attachment:fixed;
     min-height:100vh;
@@ -74,6 +83,7 @@
   .brand{font-size:clamp(19px,5.4vw,26px);flex:1;min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .brand span{overflow:hidden;text-overflow:ellipsis}
   .brand svg{width:34px;height:34px;flex:none}
+  .brand-icon{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 1px 3px rgba(120,90,60,.18)}
   .tab-btn{
     border:0;background:#fff;border-radius:999px;padding:12px 18px;font-size:18px;
     box-shadow:0 3px 0 #e6d6c3;min-height:50px;
@@ -443,7 +453,7 @@
     .brand{font-size:clamp(15px,4.1vw,26px)}
     .who-btn{max-width:30vw;font-size:15px;padding:6px 10px 6px 6px;min-height:44px}
     .who-btn i{width:30px;height:30px;font-size:15px}
-    .brand{gap:5px}.brand svg{width:26px;height:26px}
+    .brand{gap:5px}.brand svg{width:26px;height:26px}.brand-icon{width:30px;height:30px;border-radius:8px}
     .topbar{gap:6px}
     .mini-stamp{transform:rotate(-14deg) scale(.32);top:-20px;right:4px}
     .tab-btn{padding:10px 14px;font-size:16px;min-height:46px}
@@ -545,7 +555,7 @@
 
 <header class="topbar">
   <div class="brand">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="28" height="33" rx="5" fill="#f8d9df"/><rect x="6" y="4" width="7" height="33" rx="3" fill="#ee8b6f"/><path d="M23 25c-5-3-7-6-5-8.5 1.5-1.8 4-1.2 5 .7 1-1.9 3.5-2.5 5-.7 2 2.5 0 5.5-5 8.5z" fill="#e2474b"/></svg>
+    <img class="brand-icon" src="/icons/icon-192.png" alt="" aria-hidden="true">
     <span data-i18n="title">토닥토닥 마음일기</span>
   </div>
   <button class="lang-btn" id="langBtn">English</button>
