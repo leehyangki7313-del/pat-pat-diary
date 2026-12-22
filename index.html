@@ -234,6 +234,10 @@
   .write-label svg{width:20px;height:20px}
   .sub-box{border:2.5px solid #e9c9cf;border-radius:var(--round);padding:10px 12px;background:#fff}
   .sub-box.blue{border-color:#c8d4ee}
+  .pen-tip{display:flex;gap:10px;align-items:flex-start;margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:#fff6e0;border:1.5px dashed #e8c98a;color:#6e5524;font-size:16px;line-height:1.5;word-break:keep-all}
+  .pen-tip svg{flex:none;width:22px;height:22px;margin-top:2px}
+  .pen-tip p{margin:0;flex:1}
+  .pen-tip button{flex:none;border:0;border-radius:999px;background:#f3d98f;color:#6e5524;font-family:var(--body);font-weight:700;font-size:15px;padding:6px 12px;min-height:36px}
 
   .hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .hints span{font-size:16px;color:#5d5246;align-self:center}
@@ -830,7 +834,7 @@
       q1:'오늘 내 마음에 동그라미! <small class="q-note">(여러 개 골라도 돼요)</small>',
       q2:'오늘 이야기를 그려 봐요',
       padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'다 지우기',
-      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', startersLabel:'이렇게 시작해 봐요 →',
+      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penTip:'<b>손으로 써도 돼요!</b> 키보드 위쪽 줄에서 <b>펜 모양 버튼</b>(손글씨)을 누르고 쓰면 글자로 바뀌어요. S펜이 있으면 칸에 바로 써도 돼요.', penTipOk:'알겠어요', startersLabel:'이렇게 시작해 봐요 →',
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 고마웠던 일 하나',
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
@@ -875,7 +879,7 @@
       q1:'Circle how I felt today! <small class="q-note">(You can pick many)</small>',
       q2:'Draw my day',
       padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear all',
-      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', startersLabel:'Try starting like this →',
+      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penTip:'<b>You can write by hand!</b> Tap the <b>pen button</b> (handwriting) on the top bar of the keyboard, then write. It turns into letters. With an S Pen, you can write right in the box.', penTipOk:'Got it', startersLabel:'Try starting like this →',
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'One thing I\'m thankful for',
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
@@ -1727,6 +1731,20 @@
   window.addEventListener('afterprint', () => { $('printArea').innerHTML = ''; });
   // 브라우저 메뉴(Ctrl+P)로 바로 인쇄해도 오늘 쓰는 일기 한 장이 나오게
   window.addEventListener('beforeprint', () => { const area = $('printArea'); if (!area.innerHTML.trim() && me) { try { saveDrawing(); } catch (_) {} area.innerHTML = printPage(cur); } });
+
+  /* ================= 손글씨 안내 (안드로이드 태블릿) ================= */
+  // 웹에서 키보드를 손글씨 모드로 바꿀 수는 없어서, 글 칸을 누르면 방법을 한 번 알려 줌 ('알겠어요'를 누르면 다시 안 뜸)
+  const PEN_TIP_KEY = 'maeumDiary.penTipSeen';
+  if (/Android/i.test(navigator.userAgent)) {
+    ['story','thanks','kind'].forEach(id => $(id).addEventListener('focus', () => {
+      if (localStorage.getItem(PEN_TIP_KEY)) return;
+      let tip = $('penTip');
+      if (!tip) { tip = document.createElement('div'); tip.id = 'penTip'; tip.className = 'pen-tip'; }
+      tip.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><p>${t('penTip')}</p><button type="button">${t('penTipOk')}</button>`;
+      tip.querySelector('button').onclick = () => { localStorage.setItem(PEN_TIP_KEY, '1'); tip.remove(); };
+      const ta = $(id); (ta.closest('.sub-box') || ta).after(tip);
+    }));
+  }
 
   /* ================= 언어 바꾸기 ================= */
   function applyLang(){
