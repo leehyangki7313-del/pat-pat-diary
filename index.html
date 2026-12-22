@@ -271,10 +271,11 @@
   .write-label svg{width:20px;height:20px}
   .sub-box{border:2.5px solid #e9c9cf;border-radius:var(--round);padding:10px 12px;background:#fff}
   .sub-box.blue{border-color:#c8d4ee}
-  .q-row{align-items:center;flex-wrap:wrap;row-gap:6px}
-  .q-row > [data-i18n="qMoment"]{flex:1 1 auto}   /* 좁으면 글씨체·지우기 버튼이 아랫줄 오른쪽으로 */
-  .q-btns{display:flex;align-items:center;margin-left:auto;flex:none}
-  @media (max-width:560px){.q-row > [data-i18n="qMoment"]{flex-basis:calc(100% - 40px)}}
+  .moment{display:flex;flex-wrap:wrap;align-items:center}
+  .moment > *{flex:0 0 100%;min-width:0}
+  .moment > .q-row{flex:1 1 auto;max-width:100%;align-items:center}
+  .moment > .q-btns{flex:none;display:flex;align-items:center;margin:14px 0 8px auto}   /* 그림+글: 글칸 바로 위 오른쪽 */
+  .text-only .moment > .q-btns{margin:0 0 12px auto}   /* 글만: 소제목과 같은 줄, 좁으면 아랫줄 */
   .q-row .clover{margin-top:0}
   .mode-tabs{display:flex;justify-content:center;width:max-content;margin:24px auto 0;border:1.5px solid #e3d6c6;border-radius:999px;background:#fff;padding:3px;gap:2px}
   .mode-tab{border:0;background:transparent;border-radius:999px;padding:6px 16px;min-height:36px;font-family:var(--body);font-size:15px;font-weight:600;color:#7a6d60}
@@ -282,7 +283,6 @@
   .mode-tabs + .sec{margin-top:14px}
   .text-only .draw-sec{display:none}
   .text-only #story{min-height:calc(var(--lh) * 9)}
-  .q-spacer{flex:1}
   /* 손글씨(Gaegu)는 글자가 작고 가늘게 보여서 조금 크고 굵게 */
   html.df-hand .card .txt,html.df-hand .hf-input{font-weight:700}
   html.df-hand .lined{font-size:21px}   /* 18px인 다른 글씨체와 눈으로 비슷한 크기 */
@@ -302,7 +302,7 @@
   .font-opt.hand b{font-size:27px;font-weight:700}
   .font-opt.on{border-color:var(--accent);background:#fff4ee;box-shadow:0 2px 0 #f3c9b8}
   .font-opt.on span{color:#a24f30;font-weight:700}
-  .q-row .tool{font-family:var(--body);-webkit-text-stroke:0}
+  .q-btns .tool{font-family:var(--body);-webkit-text-stroke:0}
   .pen-line{margin:8px 4px 0;font-size:15px;color:#7a6d60;line-height:1.4;word-break:keep-all}
 
   .hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -696,8 +696,11 @@
       <button class="mode-tab" data-mode="" aria-pressed="true" data-i18n="modeDraw">그림+글</button><button class="mode-tab" data-mode="text" aria-pressed="false" data-i18n="modeText">글만</button>
     </div>
 
-    <!-- 2. 그림 -->
-    <section class="sec draw-sec" id="drawSec">
+    <!-- 3. 기억하고 싶은 순간: 소제목 → 그림칸(그림+글일 때) → 글칸 -->
+    <section class="sec moment">
+      <div class="q q-row"><svg class="clover" viewBox="0 0 48 48" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem-o" d="M25 25q2.5 9 11 16"/><path class="stem" d="M25 25q2.5 9 11 16"/><g transform="rotate(-14 24 24)"><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(90 24 24)"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(180 24 24)"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(270 24 24)"/></g><ellipse class="shine" cx="19.3" cy="12" rx="2.2" ry="1.3" transform="rotate(-40 19.3 12)"/></svg>
+        <span data-i18n="qMoment">오늘 기억하고 싶은 순간 <small class="q-note sub-draw">그림이나 글로 남겨 봐요</small></span></div>
+      <div class="draw-sec" id="drawSec">
       <div class="box">
         <div class="draw-wrap">
           <canvas id="pad" width="800" height="600"></canvas>
@@ -715,12 +718,8 @@
           <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">그림 지우기</span></button>
         </div>
       </div>
-    </section>
-
-    <!-- 3. 글 -->
-    <section class="sec">
-      <div class="q q-row"><svg class="clover" viewBox="0 0 48 48" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem-o" d="M25 25q2.5 9 11 16"/><path class="stem" d="M25 25q2.5 9 11 16"/><g transform="rotate(-14 24 24)"><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(90 24 24)"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(180 24 24)"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(270 24 24)"/></g><ellipse class="shine" cx="19.3" cy="12" rx="2.2" ry="1.3" transform="rotate(-40 19.3 12)"/></svg>
-        <span data-i18n="qMoment">오늘 기억하고 싶은 순간 <small class="q-note sub-draw">그림이나 글로 남겨 봐요</small></span><span class="q-spacer"></span><div class="q-btns"><button class="font-btn" id="fontBtn" aria-expanded="false" aria-controls="fontPop"></button><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div></div>
+      </div>
+      <div class="q-btns"><button class="font-btn" id="fontBtn" aria-expanded="false" aria-controls="fontPop"></button><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div>
       <div class="font-pop hidden" id="fontPop" role="group"></div>
       <div class="box">
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
