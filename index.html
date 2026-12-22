@@ -157,7 +157,8 @@
     display:flex;flex-direction:column;align-items:center;gap:1px;font-size:13px;color:var(--ink-soft);
     transition:background .2s, transform .15s;
   }
-  .wbtn svg{width:46px;height:46px;opacity:.95;filter:none;transition:opacity .2s, filter .2s, transform .2s}
+  .wbtn svg{flex-shrink:0;width:46px;height:46px;opacity:.95;filter:none;transition:opacity .2s, filter .2s, transform .2s}
+  .wname{display:block;white-space:nowrap;line-height:1.1}   /* 날씨 이름은 늘 한 줄: 두 줄로 넘어가며 그림이 작아지지 않게 */
   .wbtn:hover svg{opacity:1}
   .wbtn.on{background:#fff;border-color:var(--wc);color:var(--ink);box-shadow:0 3px 0 color-mix(in srgb, var(--wc) 35%, transparent)}
   .wbtn.on svg{opacity:1;filter:none;transform:scale(1.08)}
@@ -449,7 +450,7 @@
     .round-btn{width:42px;height:42px}
     .round-btn svg{width:22px;height:22px}
     .wbtn svg{width:38px;height:38px}
-    .wname{font-size:11.5px;line-height:1.05;text-align:center;letter-spacing:-.03em}
+    .wname{font-size:11.5px;line-height:1.1;text-align:center;letter-spacing:-.04em}
     .wbtn{height:auto;min-height:72px;padding-bottom:4px}
     .brand{font-size:clamp(15px,4.1vw,26px)}
     .who-btn{max-width:30vw;font-size:15px;padding:6px 10px 6px 6px;min-height:44px}
@@ -759,7 +760,7 @@
     {id:'sun', name:'맑음', wc:'#f2a33a', svg:
       `<path d="${rays(24,24,15.5,20,8)}" stroke="#f2a33a" stroke-width="2.8"/>
        <circle cx="24" cy="24" r="12" fill="#ffe27a"/>${face(24, 23.5)}`},
-    {id:'partly', name:'구름 조금', wc:'#f2a33a', svg:
+    {id:'partly', name:'구름조금', wc:'#f2a33a', svg:
       `<path d="${rays(20,21,14,18,8)}" stroke="#f2a33a" stroke-width="2.6"/>
        <g transform="translate(19.5 17) scale(.62)"><path d="${CLOUD}" fill="#f4f7fd" stroke-width="3.4"/></g>
        <circle cx="20" cy="21" r="11" fill="#ffe27a"/>${face(20, 20.5)}`},
@@ -1044,7 +1045,7 @@
     '당황했다':'flustered','부끄러웠다':'shy','심심했다':'had nothing to do','졸렸다':'sleepy',
   };
   const emoLabel = n => L === 'en' ? (EMO_EN[n] || n) : n;
-  const WEATHER_EN = {sun:'Sunny', partly:'Partly cloudy', cloud:'Cloudy', rain:'Rainy', snow:'Snowy'};
+  const WEATHER_EN = {sun:'Sunny', partly:'Few clouds', cloud:'Cloudy', rain:'Rainy', snow:'Snowy'};
   const weatherName = w => L === 'en' ? WEATHER_EN[w.id] : w.name;
 
   // 오늘의 긍정확언 30개 (날짜마다 바뀜)
