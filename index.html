@@ -1197,30 +1197,40 @@
     const r = canvas.getBoundingClientRect();
     return { x:(ev.clientX - r.left) * W / r.width, y:(ev.clientY - r.top) * H / r.height };
   }
-  // 크레파스 느낌: 기본 선 + 결이 보이는 작은 점들
-  function stroke(a, b){
+  // 크레파스 느낌: 매끈한 곡선 + 선 안쪽에만 결이 보이는 작은 점들
+  // a→b 구간을 c(조절점)를 따라 둥글게 그림. 한 획 안에서 겹쳐 그려져도 진하기가 얼룩지지 않도록 불투명하게 그림
+  function stroke(a, b, c){
     const w = SIZES[size].w * (erasing ? 2.2 : 1);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.strokeStyle = erasing ? '#fff' : color;
-    ctx.globalAlpha = erasing ? 1 : 0.88;
+    ctx.globalAlpha = 1;
     ctx.lineWidth = w;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    if (erasing) { ctx.globalAlpha = 1; return; }
+    ctx.beginPath(); ctx.moveTo(a.x, a.y);
+    if (c) ctx.quadraticCurveTo(c.x, c.y, b.x, b.y); else ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+    if (erasing) return;
     const dist = Math.hypot(b.x-a.x, b.y-a.y);
-    const n = Math.ceil(dist / 2) * (size + 1);
-    ctx.fillStyle = color;
-    for (let i = 0; i < n; i++){
-      const t = Math.random();
-      ctx.globalAlpha = 0.25 + Math.random()*0.35;
-      ctx.fillRect(a.x + (b.x-a.x)*t + (Math.random()-.5)*w*1.1, a.y + (b.y-a.y)*t + (Math.random()-.5)*w*1.1, 1.6, 1.6);
-    }
-    ctx.fillStyle = '#fff'; // 종이 결처럼 군데군데 하얀 틈
-    for (let i = 0; i < n/3; i++){
-      const t = Math.random();
-      ctx.globalAlpha = 0.35;
-      ctx.fillRect(a.x + (b.x-a.x)*t + (Math.random()-.5)*w*.6, a.y + (b.y-a.y)*t + (Math.random()-.5)*w*.6, 1.3, 1.3);
+    const n = Math.ceil(dist / 3) * (size + 1);
+    const at = t => c
+      ? { x:(1-t)*(1-t)*a.x + 2*(1-t)*t*c.x + t*t*b.x, y:(1-t)*(1-t)*a.y + 2*(1-t)*t*c.y + t*t*b.y }
+      : { x:a.x + (b.x-a.x)*t, y:a.y + (b.y-a.y)*t };
+    ctx.fillStyle = '#fff'; // 종이 결처럼 선 안쪽에 군데군데 옅은 틈 (가장자리는 매끈하게 둠)
+    for (let i = 0; i < n/2; i++){
+      const q = at(Math.random());
+      ctx.globalAlpha = 0.18;
+      ctx.fillRect(q.x + (Math.random()-.5)*w*.55, q.y + (Math.random()-.5)*w*.55, 1.3, 1.3);
     }
     ctx.globalAlpha = 1;
+  }
+  // 손가락 떨림을 살짝 걸러 내고, 점과 점 사이를 곡선으로 이음
+  let sm = null, mid = null;
+  function addPoint(p){
+    const k = 0.55;
+    const ns = { x: sm.x + (p.x - sm.x)*k, y: sm.y + (p.y - sm.y)*k };
+    if (Math.hypot(ns.x - sm.x, ns.y - sm.y) < 0.8) return;
+    const nm = { x:(sm.x + ns.x)/2, y:(sm.y + ns.y)/2 };
+    stroke(mid, nm, sm);
+    sm = ns; mid = nm; last = p;
   }
   canvas.addEventListener('pointerdown', ev => {
     ev.preventDefault();
@@ -1229,7 +1239,7 @@
     history.push(ctx.getImageData(0,0,W,H));
     if (history.length > 20) history.shift();
     refreshUndo();
-    drawing = true; last = pos(ev);
+    drawing = true; last = pos(ev); sm = {...last}; mid = {...last};
     stroke(last, {x:last.x+0.1, y:last.y+0.1});
     $('padHint').classList.add('hidden');
   });
@@ -1238,10 +1248,10 @@
     ev.preventDefault();
     let evs = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [];
     if (!evs.length) evs = [ev];
-    for (const e of evs){ const p = pos(e); stroke(last, p); last = p; }
+    for (const e of evs) addPoint(pos(e));
     dirty = true;
   });
-  const endStroke = () => { if (!drawing) return; drawing = false; dirty = true; saveDrawing(); };
+  const endStroke = () => { if (!drawing) return; drawing = false; if (mid && last) stroke(mid, last, sm); dirty = true; saveDrawing(); };
   canvas.addEventListener('pointerup', endStroke);
   canvas.addEventListener('pointercancel', endStroke);
   canvas.addEventListener('lostpointercapture', endStroke);
