@@ -158,6 +158,8 @@
     .chips{gap:9px 5px}
     .chips .chip{font-size:15px;letter-spacing:-.04em;padding:7px 3px;min-height:52px;border-radius:11px;line-height:1.15}
     .chips .chip .m-br{display:inline}
+    .chips .chip .ring{left:-2px;top:-4px;width:calc(100% + 4px);height:calc(100% + 8px)}   /* 칸 사이가 좁아 동그라미를 칩 안쪽으로 */
+    .chips .chip .ring path{stroke-width:3.5}
   }
   .m-br{display:none}   /* 휴대폰에서만 긴 마음 단어를 두 줄로 (재미/있다) */
   .chips .chip:active{transform:scale(.94)}
