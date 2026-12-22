@@ -153,7 +153,7 @@
 
   /* ---------- 감정 칩 ---------- */
   .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
-  @media (min-width:600px){.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
+  @media (min-width:540px){.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
   @media (max-width:420px){.chips .chip{font-size:15px;letter-spacing:-.03em;padding-left:8px;padding-right:8px}}
   .chips .chip{width:100%;min-width:0;transform:none;white-space:nowrap;padding-left:10px;padding-right:10px}
   .chips .chip:active{transform:scale(.94)}
@@ -1076,21 +1076,25 @@
   // 날짜를 열 때만 순서를 바꿈 (누르는 중에 칩이 움직이지 않게)
   let chipsOpen = false;
   function orderChips(){
+    // 대표 마음 12개는 늘 같은 자리 (넓은 화면: 분홍 6개 한 줄, 파랑 6개 한 줄). 지난번에 고른 마음은 자리를 옮기지 않고 '지난번' 표시만
     const recent = lastEmotions();
     chipBox.innerHTML = '';
     EMOTIONS.forEach(n => { const s = chipEls[n].querySelector('.last'); if (s) s.remove(); });
     recent.forEach(n => {
       const s = document.createElement('span'); s.className = 'last'; s.textContent = t('last');
-      chipEls[n].appendChild(s); chipBox.appendChild(chipEls[n]);
+      chipEls[n].appendChild(s);
     });
-    if (recent.length) chipBox.appendChild(divider);
     const picked = entry().emotions;
     if (picked.some(n => !MAIN_EMOTIONS.includes(n) && !recent.includes(n))) chipsOpen = true;
-    const show = chipsOpen ? EMOTIONS : MAIN_EMOTIONS;
-    show.filter(n => !recent.includes(n)).forEach(n => chipBox.appendChild(chipEls[n]));
+    if (chipsOpen) EMOTIONS.forEach(n => chipBox.appendChild(chipEls[n]));
+    else {
+      MAIN_EMOTIONS.forEach(n => chipBox.appendChild(chipEls[n]));
+      const extra = recent.filter(n => !MAIN_EMOTIONS.includes(n));   // 지난번 마음 중 대표에 없는 것은 아래 따로
+      if (extra.length) { chipBox.appendChild(divider); extra.forEach(n => chipBox.appendChild(chipEls[n])); }
+    }
     const more = document.createElement('button');
     more.className = 'chip-more';
-    more.textContent = chipsOpen ? t('lessFeel') : t('moreFeel', EMOTIONS.length - MAIN_EMOTIONS.length);
+    more.textContent = chipsOpen ? t('lessFeel') : t('moreFeel', EMOTIONS.length - chipBox.querySelectorAll('.chip').length);
     more.onclick = () => { chipsOpen = !chipsOpen; orderChips(); renderChips(); };
     chipBox.appendChild(more);
   }
