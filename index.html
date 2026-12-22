@@ -319,6 +319,7 @@
     background:linear-gradient(90deg,#fff2d6,#ffe6ec 50%,#e4eefc);border:2px solid #f3dca6;border-radius:999px;
     padding:7px 16px;box-shadow:0 2px 0 rgba(0,0,0,.04);
   }
+  .stamped .aff-banner{margin:0 86px 28px 0;max-width:none}
   .aff-lb{flex:none;font-size:12.5px;font-weight:700;color:#fff;background:#e9a24a;border-radius:999px;padding:3px 10px;white-space:nowrap}
   .aff-lb::before{content:'✦ '}
   .aff-tx{font-family:var(--title);font-size:17px;color:#6e5524;line-height:1.35;word-break:keep-all;text-align:center}
@@ -351,7 +352,7 @@
   }
   .stamp small{display:block;font-size:15px;margin-top:4px}
   .mini-stamp{
-    position:absolute;right:14px;top:-46px;transform:rotate(-14deg);z-index:3;pointer-events:none;   /* 종이 위 모서리에 걸쳐 찍어 긍정확언 배너와 떨어지게 */
+    position:absolute;right:28px;top:28px;transform:rotate(-14deg);z-index:3;pointer-events:none;   /* 긍정확언 배너 오른쪽 자리. 도장이 있으면 배너가 그만큼 좁아짐 */
   }
   .mini-stamp .stamp{width:74px;height:74px;font-size:16.5px;border-width:3px;background:rgba(255,253,248,.88);box-shadow:inset 0 0 0 2px rgba(255,255,255,.6), inset 0 0 0 3.5px var(--stamp)}
   .mini-stamp .stamp small{font-size:9px;margin-top:2px}
@@ -517,7 +518,8 @@
     .who-btn i{width:30px;height:30px;font-size:15px}
     .brand{gap:5px}.brand svg{width:26px;height:26px}.brand-icon{width:30px;height:30px;border-radius:8px}
     .topbar{gap:6px}
-    .mini-stamp{top:-64px;right:8px}
+    .mini-stamp{top:16px;right:14px}
+    .stamped .aff-banner{margin:0 82px 22px 0;flex-direction:column;gap:3px;border-radius:20px;min-height:60px}
     .mini-stamp .stamp{width:72px;height:72px}
     .tab-btn{padding:10px 14px;font-size:16px;min-height:46px}
   }
@@ -1953,6 +1955,7 @@
     const e = entry(), done = e.done;
     const edited = done && e.doneAt && e.updatedAt > e.doneAt;   // 도장 받은 뒤 고쳤는지
     $('miniStamp').classList.toggle('hidden', !done);
+    document.querySelector('article.notebook').classList.toggle('stamped', !!done);
     $('doneBtn').textContent = t(!done ? 'done' : edited ? 'doneAgain' : 'doneOk'); // 도장 버튼은 지난 날짜에도 '오늘 일기 완료!' 그대로
     $('miniStamp').innerHTML = stampHtml();
     $('doneBtn').classList.toggle('again', !!edited);
