@@ -31,7 +31,7 @@
     --blue:#d7e2f4;
     --blue-ink:#4f6aa6;
     --heart:#6d86c9;
-    --accent:#ee8b6f;
+    --accent:#cf8a76;   /* 채도 낮춘 코랄 */
     --stamp:#e2474b;
     --round:22px;
     /* 제목·버튼·날짜: 카페24 써라운드 / 본문·입력·안내: 프리텐다드 / 손글씨(교보)는 도장에만 */
@@ -89,7 +89,7 @@
     border:0;background:#fff;border-radius:999px;padding:12px 18px;font-size:18px;
     box-shadow:0 3px 0 #e6d6c3;min-height:50px;
   }
-  .tab-btn.on{background:#E28F78;color:#fff;box-shadow:0 3px 0 #c0725c}   /* 앱 아이콘·크림 톤과 어울리는 따뜻한 코랄 */
+  .tab-btn.on{background:var(--accent);color:#fff;box-shadow:0 3px 0 #ab6b59}   /* 앱 아이콘·크림 톤과 어울리는 따뜻한 코랄 */
 
   /* ---------- 공책 ---------- */
   .notebook{
@@ -498,8 +498,8 @@
   .hf-input::placeholder{color:#a3978a;font-weight:400}
   .hf-sub{margin-top:6px}
   .hf-none{font-size:14px;color:#7a6d60;align-self:center}
-  .hf-go{display:block;width:100%;border:0;background:var(--accent);color:#fff;font-size:19px;font-weight:700;border-radius:999px;min-height:54px;box-shadow:0 4px 0 #c76b52}
-  .hf-go:active{transform:translateY(2px);box-shadow:0 2px 0 #c76b52}
+  .hf-go{display:block;width:100%;border:0;background:var(--accent);color:#fff;font-size:19px;font-weight:700;border-radius:999px;min-height:54px;box-shadow:0 4px 0 #ab6b59}
+  .hf-go:active{transform:translateY(2px);box-shadow:0 2px 0 #ab6b59}
   .hf-tip{margin:8px 0 0;font-size:14px;color:#7a6d60;text-align:center}
   .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
