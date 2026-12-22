@@ -1470,7 +1470,7 @@
     const e = entry(), done = e.done;
     const edited = done && e.doneAt && e.updatedAt > e.doneAt;   // 도장 받은 뒤 고쳤는지
     $('miniStamp').classList.toggle('hidden', !done);
-    $('doneBtn').textContent = dayize(t(!done ? 'done' : edited ? 'doneAgain' : 'doneOk'));
+    $('doneBtn').textContent = t(!done ? 'done' : edited ? 'doneAgain' : 'doneOk'); // 도장 버튼은 지난 날짜에도 '오늘 일기 완료!' 그대로
     $('miniStamp').innerHTML = stampHtml();
     $('doneBtn').classList.toggle('again', !!edited);
     $('doneBtn').classList.toggle('ok', done && !edited);
