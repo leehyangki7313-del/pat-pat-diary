@@ -431,16 +431,28 @@
   .starters{margin:0 0 4px}
   .helper-toggle{display:flex;align-items:center;gap:6px;margin:8px 0 0;border:1.5px solid #d9c7b2;background:#fffaf2;color:#5d4a38;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;min-height:44px}
   .helper{margin-top:10px;padding:10px;border-radius:16px;background:#fbf7f0}
-  .w6-label{font-size:16px;color:#5d5246;margin:2px 0 6px}
-  .w6-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
-  .w6-btn{position:relative;border:2px solid #e8dccb;background:#fffdf8;border-radius:14px;padding:6px 4px;text-align:center;height:64px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center}
-  .w6-btn b{display:flex;align-items:center;gap:5px;font-size:18px;font-weight:700;color:var(--wc)}
-  .w6-btn b::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--wc)}
-  .w6-btn small{display:block;font-size:14px;color:#5d5246;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-  .w6-btn.used{background:#f7efe2;border-color:#dccbb3}
-  .w6-btn.used::after{content:'✓';position:absolute;top:2px;right:7px;color:var(--wc);font-size:15px;font-weight:700}
-  @media (min-width:640px){.w6-grid{grid-template-columns:repeat(6,1fr)}}
-  .starters .hint{border-color:#b8c7e8;background:#f5f8ff;color:#4f6aa6}
+  /* 글쓰기 도우미 3단계 */
+  .hf-step{background:#fff;border:1.5px solid #efe3d3;border-radius:16px;padding:10px 12px 12px;margin-bottom:10px}
+  .hf-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:16px;font-weight:700;color:#5d4a38;margin-bottom:8px}
+  .hf-num{flex:none;background:var(--accent);color:#fff;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700}
+  .hf-opt{font-size:13.5px;font-weight:500;color:#7a6d60}
+  .hf-chips{display:flex;flex-wrap:wrap;gap:6px}
+  .hf-chip{border:1.5px solid #e3d6c6;background:#fffdf8;border-radius:999px;padding:6px 14px;font-size:15px;min-height:40px;color:#5d4a38}
+  .hf-chip.on{background:#fde2cf;border-color:#e9a57f;color:#a24f30;font-weight:700}
+  .hf-feel{border-color:transparent;background:var(--gbg);color:var(--gfg);font-weight:600}
+  .hf-feel.on{background:var(--gon);color:#fff;border-color:var(--gon)}
+  .hf-q{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:700;color:#5d4a38;margin:12px 0 6px}
+  .hf-q:first-of-type{margin-top:2px}
+  .hf-q i{flex:none;font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--blue);color:var(--blue-ink);font-size:13px}
+  .hf-q small{font-size:13.5px;font-weight:500;color:#7a6d60}
+  .hf-input{width:100%;font-family:var(--diary,var(--body));font-weight:600;font-size:18px;border:2px solid #e3d6c6;border-radius:12px;padding:8px 12px;background:#fff;color:var(--ink);min-height:46px;outline:0}
+  .hf-input:focus{border-color:var(--accent)}
+  .hf-input::placeholder{color:#a3978a;font-weight:400}
+  .hf-sub{margin-top:6px}
+  .hf-none{font-size:14px;color:#7a6d60;align-self:center}
+  .hf-go{display:block;width:100%;border:0;background:var(--accent);color:#fff;font-size:19px;font-weight:700;border-radius:999px;min-height:54px;box-shadow:0 4px 0 #c76b52}
+  .hf-go:active{transform:translateY(2px);box-shadow:0 2px 0 #c76b52}
+  .hf-tip{margin:8px 0 0;font-size:14px;color:#7a6d60;text-align:center}
   .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
   .save-state.ok{color:#4f8a3e}
@@ -673,10 +685,7 @@
       <div class="box">
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
         <button class="helper-toggle" id="helperToggle" aria-expanded="false"></button>
-        <div class="helper hidden" id="helper">
-          <div class="w6" id="w6"></div>
-          <div class="hints starters" id="starters"><span data-i18n="startersLabel">이렇게 시작해 봐요 →</span></div>
-        </div>
+        <div class="helper hidden" id="helper"></div>
       </div>
     </section>
 
@@ -1080,13 +1089,6 @@
     'I grow a little every day.', 'I can say how I feel. That is great!', 'I like being me.',
     'I worked hard today.', "It's okay to cry. I can smile again.", 'I am kind to my friends.',
   ];
-  const STARTERS_EN = [
-    ['I was happy because ', '.'], ['The most fun thing today was ', '.'], ['I was upset because ', '.'],
-    ['I had fun ', ' with my friend.'], ['Today I tried ', ' for the first time.'], ['Tomorrow I want to ', '.'],
-    ['I will always remember ', '.'], ['I was proud that I ', '.'], ['I was thankful to ', '.'],
-    ['I felt scared when ', '.'], ['I felt sorry because ', '.'], ['The yummiest food today was ', '.'],
-    ['Today I learned ', '.'], ['Next time I want to try ', '.'],
-  ];
   const DOW_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
@@ -1098,7 +1100,7 @@
       q1:'오늘 내 마음에 동그라미! <small class="q-note">(여러 개 골라도 돼요)</small>',
       q2:'오늘 이야기를 그려 봐요', qMoment:'기억하고 싶은 순간',
       padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'그림 지우기', clearStoryBtn:'글 지우기',
-      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penTip:'<b>손으로 써도 돼요!</b> 키보드 위쪽 줄에서 <b>펜 모양 버튼</b>(손글씨)을 누르고 쓰면 글자로 바뀌어요. S펜이 있으면 칸에 바로 써도 돼요.', penTipOk:'알겠어요', startersLabel:'이렇게 시작해 봐요 →',
+      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penTip:'<b>손으로 써도 돼요!</b> 키보드 위쪽 줄에서 <b>펜 모양 버튼</b>(손글씨)을 누르고 쓰면 글자로 바뀌어요. S펜이 있으면 칸에 바로 써도 돼요.', penTipOk:'알겠어요', 
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 감사한 일',
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
@@ -1158,7 +1160,7 @@
       q1:'Circle how I felt today! <small class="q-note">(You can pick many)</small>',
       q2:"Draw today's story", qMoment:'A moment I want to remember',
       padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear drawing', clearStoryBtn:'Clear writing',
-      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penTip:'<b>You can write by hand!</b> Tap the <b>pen button</b> (handwriting) on the top bar of the keyboard, then write. It turns into letters. With an S Pen, you can write right in the box.', penTipOk:'Got it', startersLabel:'Try starting like this →',
+      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penTip:'<b>You can write by hand!</b> Tap the <b>pen button</b> (handwriting) on the top bar of the keyboard, then write. It turns into letters. With an S Pen, you can write right in the box.', penTipOk:'Got it', 
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:"Something I'm thankful for today",
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
@@ -1395,7 +1397,7 @@
     b.onclick = () => {
       const list = entry().emotions.slice();
       const at = list.indexOf(name);
-      if (at >= 0) list.splice(at, 1); else list.push(name);
+      if (at >= 0) list.splice(at, 1); else { list.push(name); if (hf.feels && !hf.feels.includes(name)) hf.feels.push(name); }   // 새로 고른 마음은 글쓰기 도우미에도 바로 켜짐
       update({emotions:list});
       renderChips();
     };
@@ -1452,6 +1454,7 @@
   if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fitChips)).observe(chipBox);
   function renderChips(){
     requestAnimationFrame(fitChips);
+    renderHelperFeels();
     const list = entry().emotions;
     EMOTIONS.forEach(n => {
       const on = list.includes(n);
@@ -1614,13 +1617,11 @@
     if (!v.trim()) return;
     askConfirm(t('storyClearQ'), t('storyClearText'), t('clearOk'), () => {
       storyBackup = v; setStory('');
-      w6Used.clear(); $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used'));
       refreshStoryClear(); $('story').focus();
     });
   };
   $('story').addEventListener('input', () => {
     if (storyBackup !== null && $('story').value){ storyBackup = null; refreshStoryClear(); }
-    if (!$('story').value.trim() && w6Used.size){ w6Used.clear(); $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used')); }
   });
 
   /* ================= 글 칸 ================= */
@@ -1657,48 +1658,111 @@
     });
     addMoreToggle(box);
   }
-  // 문장 시작 도우미: 누르면 빈칸 자리에 커서가 놓여서 바로 이어 쓸 수 있음
-  // 빈칸 뒤 말은 받침이 있든 없든 자연스러운 것만 (이야/를/이·가처럼 받침에 따라 바뀌는 조사는 쓰지 않음)
-  const STARTERS = [
-    ['오늘은 ', '해서 기뻤어.'],
-    ['오늘 가장 재미있었던 일은 바로 ', '!'],
-    ['나는 ', ' 때문에 속상했어.'],
-    ['친구랑 ', '해서 신났어.'],
-    ['오늘 처음으로 ', '에 도전했어.'],
-    ['내일은 ', '하고 싶어.'],
-    ['오래오래 기억하고 싶은 일은 바로 ', '!'],
-    ['', '한 내가 뿌듯했어.'],
-    ['', '에게 고마웠어.'],
-    ['', '해서 조금 무서웠어.'],
-    ['', '해서 미안했어.'],
-    ['오늘 먹은 것 중에 ', ' 맛이 최고였어.'],
-    ['오늘은 ', '에 대해 배웠어.'],
-    ['다음에는 ', '해 보고 싶어.'],
+  // 글쓰기 도우미: ① 주제(선택) → ② 세 칸 채우기 → ③ '일기장에 넣기'로 세 문장 초안 만들기
+  const HF_BASE = {
+    what:'방과 후에 놀이터에서 친구랑 술래잡기를 했다', whatEn:'After school, I played tag with my friend at the playground',
+    feels:[], th:['다음에 또 하고 싶다','정말 뿌듯했다','조금 아쉬웠다','내일은 더 잘하고 싶다'],
+    thEn:['I want to do it again','I felt so proud','It was a little sad it ended','I want to do better tomorrow'],
+  };
+  const HF_TOPICS = [
+    {id:'fun', ko:'신났던 날', en:'A fun day', what:'주말에 놀이공원에서 가족이랑 바이킹을 탔다', whatEn:'On the weekend, I rode the pirate ship at the amusement park with my family',
+      feels:['신났다','즐거웠다','설렜다'], th:['다음에 또 가고 싶다','시간이 너무 빨리 지나갔다','오늘은 최고의 날이었다'],
+      thEn:['I want to go again','Time went by so fast','Today was the best day']},
+    {id:'sad', ko:'속상했던 날', en:'A hard day', what:'쉬는 시간에 교실에서 친구랑 다퉜다', whatEn:'At recess, I had a fight with my friend in the classroom',
+      feels:['속상했다','서운했다','화났다'], th:['다음에는 내 마음을 말로 해 봐야겠다','내일은 먼저 사과해야겠다','그래도 잘 참은 내가 대견하다'],
+      thEn:['Next time I will tell how I feel','Tomorrow I will say sorry first','I am proud that I stayed calm']},
+    {id:'friend', ko:'친구 이야기', en:'About a friend', what:'점심시간에 운동장에서 짝꿍이랑 축구를 했다', whatEn:'At lunch, I played soccer with my friend on the playground',
+      feels:['즐거웠다','고마웠다','신났다'], th:['친구랑 더 친해진 것 같다','내일도 같이 놀고 싶다','친구가 있어서 참 좋다'],
+      thEn:['I think we became better friends','I want to play together tomorrow too','I am glad to have a friend']},
+    {id:'family', ko:'가족과 함께', en:'With my family', what:'저녁에 집에서 가족이랑 보드게임을 했다', whatEn:'In the evening, I played a board game with my family at home',
+      feels:['행복했다','편안했다','든든했다'], th:['가족이랑 함께라서 행복했다','다음에도 또 하고 싶다','우리 가족이 정말 소중하다'],
+      thEn:['I was happy to be with my family','I want to do it again','My family is so special to me']},
   ];
-  // 육하원칙: 누르면 빈칸 문장 조각을 넣고 커서를 빈칸에 둔다
-  const W6 = [
-    // [앞말, 고쳐 쓸 예시 낱말(선택된 채로 들어감), 뒷말]
-    // 한국어는 조사까지 함께 선택해 둠: '친구랑'을 '동생'으로 바꿀 때 조사도 같이 고치게 ('동생와' 같은 실수 방지)
-    {k:'언제', en:'When', c:'#d98a8a', q:'아침·저녁', qen:'morning', ko:['{D} ', '아침에', ''], pen:['{D} ', 'morning', ',']},
-    {k:'어디서', en:'Where', c:'#d79a63', q:'학교·집', qen:'school', ko:['', '학교에서', ''], pen:['at ', 'school', ',']},
-    {k:'누구와', en:'Who', c:'#bfa14f', q:'친구·가족', qen:'friends', ko:['', '친구랑', ''], pen:['with ', 'my friend', ',']},
-    {k:'무엇을', en:'What', c:'#79a37f', q:'놀이·공부', qen:'play', ko:['', '술래잡기를', ' 했다.'], pen:['I ', 'played tag', '.']},
-    {k:'어떻게', en:'How', c:'#7895c0', q:'신나게', qen:'happily', ko:['', '아주 신나게', ' 놀았다.'], pen:['I played ', 'happily', '.']},
-    {k:'왜', en:'Why', c:'#9a86c0', q:'그런 까닭', qen:'reason', ko:['왜냐하면 ', '친구랑 놀고 싶었기', ' 때문이다.'], pen:['Because ', 'I wanted to play', '.']},
-  ];
-  const w6Used = new Set();
-  // 문장 조각을 본문 끝에 자연스럽게 붙이고, 고쳐 쓸 낱말을 선택해 둔다
-  function insertPiece(pre, word, post){
-    const ta = $('story');
-    const raw = ta.value;
-    const head = raw.replace(/[ \t]+$/, '');
-    const sep = !head || /\n$/.test(head) ? '' : ' ';
-    pre = pre.replace('{D}', dayWord());
-    if (!head && L === 'en') pre = pre.charAt(0).toUpperCase() + pre.slice(1);
-    ta.value = head + sep + pre + word + post;
-    const start = head.length + sep.length + pre.length;
-    autoGrow(ta); update({story: ta.value});
-    ta.focus(); ta.setSelectionRange(start, start + word.length);
+  const HF_TXT = {
+    ko:{s1:'주제 고르기', opt:'(골라도 되고 안 골라도 돼요)', s2:'세 칸 채우기', s3:'일기장에 넣기',
+      what:'무슨 일이 있었나요?', whatSub:'언제·어디서·누구랑·무엇을 했는지 한 줄로', feel:'그때 기분은요?', feelSub:'위에서 고른 마음이 먼저 나와요',
+      noFeel:'위에서 마음을 고르면 여기에 나와요', thought:'어떤 생각이 들었나요?', thoughtSub:'예시를 눌러도 돼요',
+      go:'일기장에 넣기 ✎', tip:'세 칸을 합쳐서 일기 세 문장을 만들어 줘요. 넣은 뒤에 마음대로 고쳐 써도 돼요.',
+      empty:'한 칸이라도 채워 볼까요?', replaceQ:'이미 쓴 글이 있어요', replaceText:'도우미 글로 바꿀까요? 바꾼 뒤에도 \'되살리기\'를 누르면 원래 글이 돌아와요.', replaceOk:'바꾸기', put:'일기장에 넣었어요 ✓',
+      feelSay:'그때 나는 '},
+    en:{s1:'Pick a topic', opt:'(optional)', s2:'Fill in 3 boxes', s3:'Put it in my diary',
+      what:'What happened?', whatSub:'When, where, who with, and what — in one line', feel:'How did you feel?', feelSub:'Feelings you circled above come first',
+      noFeel:'Circle feelings above and they show up here', thought:'What did you think?', thoughtSub:'You can tap an example',
+      go:'Put it in my diary ✎', tip:'Your 3 boxes become 3 diary sentences. You can change them after.',
+      empty:'Fill in at least one box!', replaceQ:'You already wrote something', replaceText:'Change it to the helper\'s writing? You can bring it back with Restore.', replaceOk:'Change', put:'Added to your diary ✓',
+      feelSay:'I felt '},
+  };
+  const hft = k => HF_TXT[L][k];
+  // 문장 안에서 자연스럽게 (현재형 마음 단어는 과거형으로, 영어는 형용사로)
+  const FEEL_KO = {'좋다':'좋았다','싫다':'싫었다','재미있다':'재미있었다'};
+  const FEEL_EN = {'재미있다':'amused','웃겼다':'giggly','심심했다':'bored','그리웠다':'like I missed someone'};
+  let hf = {date:null, topic:'', what:'', feels:null, thought:''};
+  const hfTopic = () => HF_TOPICS.find(x => x.id === hf.topic) || HF_BASE;
+  const hfPicked = () => hf.feels || entry().emotions.filter(f => chipEls[f]);
+  function hfCandidates(){
+    const list = entry().emotions.filter(f => chipEls[f]);
+    hfTopic().feels.forEach(f => { if (!list.includes(f)) list.push(f); });
+    hfPicked().forEach(f => { if (!list.includes(f)) list.push(f); });
+    return list;
+  }
+  function renderHelperFeels(){
+    const box = document.getElementById('hfFeels'); if (!box) return;
+    box.innerHTML = '';
+    const cands = hfCandidates(), on = hfPicked();
+    if (!cands.length) { box.innerHTML = `<span class="hf-none">${hft('noFeel')}</span>`; return; }
+    cands.forEach(f => {
+      const g = emoGroup(f), b = document.createElement('button');
+      b.className = 'hf-chip hf-feel' + (on.includes(f) ? ' on' : '');
+      b.style.setProperty('--gbg', g.bg); b.style.setProperty('--gfg', g.fg); b.style.setProperty('--gon', g.on);
+      b.textContent = emoLabel(f); b.setAttribute('aria-pressed', on.includes(f));
+      b.onclick = () => {
+        const cur2 = hfPicked().slice(), at = cur2.indexOf(f);
+        if (at >= 0) cur2.splice(at, 1); else cur2.push(f);
+        hf.feels = cur2; renderHelperFeels();
+      };
+      box.appendChild(b);
+    });
+  }
+  const stepLbl = n => L === 'en' ? `Step ${n}` : `${n}단계`;
+  function buildHelper(){
+    if (hf.date !== cur) hf = {date:cur, topic:'', what:'', feels:null, thought:''};
+    const box = $('helper'), tp = hfTopic(), en = L === 'en';
+    box.innerHTML = `
+      <div class="hf-step"><div class="hf-head"><span class="hf-num">${stepLbl(1)}</span>${hft('s1')} <span class="hf-opt">${hft('opt')}</span></div>
+        <div class="hf-chips" id="hfTopics"></div></div>
+      <div class="hf-step"><div class="hf-head"><span class="hf-num">${stepLbl(2)}</span>${hft('s2')}</div>
+        <div class="hf-q"><i>1</i>${hft('what')} <small>${hft('whatSub')}</small></div>
+        <input class="hf-input" id="hfWhat" type="text" enterkeyhint="next" autocomplete="off">
+        <div class="hf-q"><i>2</i>${hft('feel')} <small>${hft('feelSub')}</small></div>
+        <div class="hf-chips" id="hfFeels"></div>
+        <div class="hf-q"><i>3</i>${hft('thought')} <small>${hft('thoughtSub')}</small></div>
+        <input class="hf-input" id="hfThought" type="text" enterkeyhint="done" autocomplete="off">
+        <div class="hf-chips hf-sub" id="hfThoughts"></div></div>
+      <div class="hf-step"><div class="hf-head"><span class="hf-num">${stepLbl(3)}</span>${hft('s3')}</div>
+        <button class="hf-go" id="hfGo">${hft('go')}</button><p class="hf-tip">${hft('tip')}</p></div>`;
+    HF_TOPICS.forEach(x => {
+      const b = document.createElement('button');
+      b.className = 'hf-chip' + (hf.topic === x.id ? ' on' : ''); b.textContent = en ? x.en : x.ko;
+      b.setAttribute('aria-pressed', hf.topic === x.id);
+      b.onclick = () => { hf.topic = hf.topic === x.id ? '' : x.id; buildHelper(); };
+      $('hfTopics').appendChild(b);
+    });
+    const what = $('hfWhat'), th = $('hfThought');
+    what.value = hf.what; th.value = hf.thought;
+    what.placeholder = (en ? 'e.g. ' : '예) ') + (en ? tp.whatEn : tp.what);
+    th.placeholder = (en ? 'e.g. ' : '예) ') + (en ? tp.thEn : tp.th)[0];
+    what.oninput = () => { hf.what = what.value; };
+    th.oninput = () => { hf.thought = th.value; };
+    what.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); th.focus(); } };
+    th.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); th.blur(); } };
+    (en ? tp.thEn : tp.th).forEach(x => {
+      const b = document.createElement('button');
+      b.className = 'hf-chip'; b.textContent = x;
+      b.onclick = () => { th.value = hf.thought = x; };
+      $('hfThoughts').appendChild(b);
+    });
+    renderHelperFeels();
+    $('hfGo').onclick = putDraft;
   }
   let helperOpen = false;
   function renderHelperToggle(){
@@ -1709,37 +1773,37 @@
       : (L === 'en' ? '✎ Need help? Writing helper ▾' : '✎ 어떻게 쓸지 모르겠으면? 글쓰기 도우미 ▾');
   }
   $('helperToggle').onclick = () => { helperOpen = !helperOpen; renderHelperToggle(); };
-  function buildW6(){
-    const box = $('w6'); box.innerHTML = '';
-    const lab = document.createElement('div'); lab.className = 'w6-label';
-    lab.textContent = L === 'en' ? 'Tell your story in 6 steps (tap one to start) →' : '육하원칙으로 써 봐요 (누르면 빈칸이 생겨요) →';
-    const grid = document.createElement('div'); grid.className = 'w6-grid';
-    W6.forEach(w => {
-      const b = document.createElement('button');
-      b.className = 'w6-btn' + (w6Used.has(w.k) ? ' used' : '');
-      b.style.setProperty('--wc', w.c);
-      b.innerHTML = `<b>${L === 'en' ? w.en : w.k}</b><small>${L === 'en' ? w.qen : w.q}</small>`;
-      b.onclick = () => {
-        const [pre, word, post] = L === 'en' ? w.pen : w.ko;
-        insertPiece(pre, word, post);
-        w6Used.add(w.k); b.classList.add('used');
-      };
-      grid.appendChild(b);
-    });
-    box.append(lab, grid);
+  // 문장 끝 정리: 마침표·느낌표·물음표가 없으면 마침표
+  const endDot = x => { x = x.trim().replace(/\s+/g, ' '); return !x ? '' : /[.!?~]$/.test(x) ? x : x + '.'; };
+  const capFirst = x => x.charAt(0).toUpperCase() + x.slice(1);
+  function draftText(){
+    const en = L === 'en';
+    const feels = hfPicked().slice(0, 3);
+    let feelLine = '';
+    if (feels.length){
+      if (en){
+        const w = feels.map(f => FEEL_EN[f] || EMO_EN[f] || f);
+        feelLine = hft('feelSay') + (w.length > 1 ? w.slice(0, -1).join(', ') + ' and ' + w[w.length - 1] : w[0]) + '.';
+      } else {
+        const w = feels.map(f => FEEL_KO[f] || f);
+        feelLine = hft('feelSay') + w.map((x, i) => i < w.length - 1 ? x.replace(/다$/, '고') : x).join(' ') + '.';
+      }
+    }
+    const parts = [endDot(hf.what), feelLine, endDot(hf.thought)].filter(Boolean);
+    return (en ? parts.map(capFirst) : parts).join(' ');
   }
-  function buildStarters(){
-    buildW6();
-    const box = $('starters'); clearChipsIn(box);
-    (L === 'en' ? STARTERS_EN : STARTERS).forEach(([pre, post], i) => {
-      const b = document.createElement('button');
-      const P = dayize(pre);
-      b.className = 'hint'; b.textContent = `${P.trim()} ___${post.startsWith(' ') ? ' ' : ''}${post.trim()}`.trim();
-      b.onclick = () => insertPiece(P, '', post);
-      if (i >= 6) b.classList.add('more', 'hidden');
-      box.appendChild(b);
-    });
-    addMoreToggle(box);
+  function putDraft(){
+    const text = draftText();
+    if (!hf.what.trim() && !hf.thought.trim() && !hfPicked().length) { toast(hft('empty')); return; }
+    const doPut = () => {
+      const old = $('story').value;
+      setStory(text);
+      storyBackup = old.trim() ? old : null; refreshStoryClear();
+      const ta = $('story'); ta.focus(); ta.setSelectionRange(text.length, text.length);
+      ta.scrollIntoView({block:'center', behavior:'smooth'});
+      toast(hft('put'));
+    };
+    if ($('story').value.trim()) askConfirm(hft('replaceQ'), hft('replaceText'), hft('replaceOk'), doPut); else doPut();
   }
 
   /* ================= 오늘의 좋은 말 (무작위) ================= */
@@ -1794,10 +1858,9 @@
   function renderAll(){
     const e = entry();
     renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
-    renderDayTexts(); buildStarters(); renderHelperToggle(); saveSession('write');
+    renderDayTexts(); buildHelper(); renderHelperToggle(); saveSession('write');
     TEXT_IDS.forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
     storyBackup = null; refreshStoryClear();
-    w6Used.clear(); if ($('w6')) $('w6').querySelectorAll('.w6-btn').forEach(b => b.classList.remove('used'));
     loadDrawing(e.drawing);
     setSaveState(curSaveText(), !unsaved.has(cur));
   }
@@ -2404,7 +2467,7 @@
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
     colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); b.querySelector('.cname').textContent = L === 'en' ? p.en : p.n; });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
-    buildStarters(); buildHints(); refreshStoryClear();
+    buildHints(); refreshStoryClear();
     $('miniStamp').innerHTML = stampHtml();
     if (!me) { renderProfiles(); return; }
     saveDrawing();
