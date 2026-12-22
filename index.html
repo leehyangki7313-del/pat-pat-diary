@@ -1144,7 +1144,7 @@
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'감사한 일 한 가지 써 봐요 <small class="q-note">작은 것도 좋아요</small>',
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
-      q4:'오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.', qLabel:'오늘의 긍정확언', ppMood:'오늘 나의 마음', ppStory:'오늘 하루', ppNoMood:'(고른 마음이 없어요)',
+      q4:'오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.', qLabel:'오늘의 긍정확언', ppMood:'오늘 내 마음에 동그라미!', ppStory:'오늘 하루', ppNoMood:'(고른 마음이 없어요)',
       q5:'수고한 나에게 토닥토닥 <small class="q-note">마음에 드는 말을 골라 봐요</small>',
       hintsLabel:'나에게 해 주는 말 →', kindPh:'예) 속상했지만 끝까지 참은 내가 멋져!',
       done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', doneOk:'완료! 도장 받았어요 ✓', printOne:'종이로 뽑기 (A4)',
@@ -1173,9 +1173,7 @@
       toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
       pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
       ppWho:name => `${name}의 일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
-      pp1:'♥ 오늘 내 마음에 동그라미!', pp2:'♥ 오늘 이야기를 그려 봐요',
-      pp3:'♥ 오늘 감사한 일', pp4:'오늘의 긍정확언',
-      pp5:'♥ 수고한 나를 토닥토닥',
+      pp4:'오늘의 긍정확언', ppMoment:'오늘 기억하고 싶은 순간', ppThanks:'감사한 일 한 가지 써 봐요', ppKind:'수고한 나에게 토닥토닥',   // 인쇄 소제목 = 화면 소제목
       ppCont:'이어서', ppNext:'다음 장에 이어져요 →', ppPage:(a, b) => `${a}/${b}쪽`,
       saveFail:'저장하지 못했어요. 잠시 뒤 다시 해 볼게요.', saveFailToast:'일기를 저장하지 못했어요!',
       storeFail:'이 브라우저에서는 일기를 저장할 수 없어요. 다른 브라우저로 열어 주세요.', loadFail:'일기를 불러오지 못했어요. 다시 눌러 주세요.',
@@ -1202,7 +1200,7 @@
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'One thing I\'m thankful for <small class="q-note">Even a small one counts</small>',
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
-      q4:'Read <em>today\'s affirmation</em> out loud.', qLabel:'Today\'s affirmation', ppMood:'My feelings today', ppStory:'My day', ppNoMood:'(no feelings picked)',
+      q4:'Read <em>today\'s affirmation</em> out loud.', qLabel:'Today\'s affirmation', ppMood:'Circle how I felt today!', ppStory:'My day', ppNoMood:'(no feelings picked)',
       q5:'A gentle pat for myself <small class="q-note">Pick one kind word</small>',
       hintsLabel:'Kind words for me →', kindPh:'e.g. I was upset, but I stayed calm. Good job, me!',
       done:'I finished my diary!', doneAgain:'Finish again', doneOk:'Done! Stamp received ✓', printOne:'Print on paper (A4)',
@@ -1231,9 +1229,7 @@
       toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
       pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
       ppWho:name => `${name}'s diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
-      pp1:'♥ Circle how I felt today!', pp2:"♥ Draw today's story",
-      pp3:"♥ Something I'm thankful for today", pp4:"Today's affirmation",
-      pp5:'♥ Pat myself on the back',
+      pp4:"Today's affirmation", ppMoment:'A moment I want to remember', ppThanks:"One thing I'm thankful for", ppKind:'A gentle pat for myself',
       ppCont:'continued', ppNext:'Continued on the next page →', ppPage:(a, b) => `Page ${a}/${b}`,
       saveFail:"Couldn't save. I'll try again soon.", saveFailToast:"Couldn't save your diary!",
       storeFail:"This browser can't save diaries. Please open it in another browser.", loadFail:"Couldn't open the diary. Please tap again.",
@@ -1423,7 +1419,15 @@
   };
   const ringSvg = i => `<svg class="ring" viewBox="0 0 100 62" preserveAspectRatio="none"><path d="${ringPath(i)}" vector-effect="non-scaling-stroke"/></svg>`;
   // 한글 4글자 이상은 가운데에서 나눌 자리를 둠 (휴대폰에서만 줄바꿈)
-  const lblHtml = l => /[가-힣]/.test(l) && l.length >= 4 ? l.slice(0, Math.ceil(l.length / 2)) + '<br class="m-br">' + l.slice(Math.ceil(l.length / 2)) : l;
+  const lblHtml = l => {
+    if (/[가-힣]/.test(l)) return l.length >= 4 ? l.slice(0, Math.ceil(l.length / 2)) + '<br class="m-br">' + l.slice(Math.ceil(l.length / 2)) : l;
+    if (l === 'uncomfortable') return 'uncom<span class="m-br">-<br></span>fortable';
+    const words = l.split(' ');   // 영어: 가운데에 가장 가까운 띄어쓰기에서 두 줄로
+    if (words.length < 2) return l;
+    const cuts = words.slice(1).map((_, i) => i + 1), len = n => words.slice(0, n).join(' ').length;
+    const n = cuts.reduce((a, b) => Math.abs(len(b) - l.length / 2) < Math.abs(len(a) - l.length / 2) ? b : a);
+    return words.slice(0, n).join(' ') + ' <br class="m-br">' + words.slice(n).join(' ');
+  };
   const chipEls = {};
   EMOTIONS.forEach((name, i) => {
     const b = document.createElement('button');
@@ -1697,6 +1701,8 @@
     };
     box.appendChild(moreBtn);
   }
+  let growW = innerWidth;   // 화면을 돌려 폭이 바뀌면 글 칸 높이를 다시 맞춤 (글이 잘리지 않게)
+  window.addEventListener('resize', () => { if (innerWidth === growW) return; growW = innerWidth; TEXT_IDS.forEach(id => autoGrow($(id))); });
   const clearChipsIn = box => box.querySelectorAll('button').forEach(b => b.remove());
   // 따뜻한 말(자기확언) 도우미
   function buildHints(){
@@ -2417,7 +2423,7 @@
       : `<span class="pp-none">${t('ppNoMood')}</span>`;
     return `<section class="pp">
       ${pageHead(k, e, true)}
-      <div class="pp-mood"><b>${t('ppMood')}</b><div class="pp-chips">${chips}</div></div>
+      <div class="pp-mood"><b>${dayize(t('ppMood'), k)}</b><div class="pp-chips">${chips}</div></div>
       ${e.mode === 'text' ? '' : `<div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>`}
       <div class="pp-box pp-main"><div class="pp-lines"></div><div class="pp-next" hidden>${t('ppNext')}</div></div>
       ${(two => two.length ? `<div class="pp-two">${two.map(smallHtml).join('')}</div>` : '')(smalls)}
@@ -2450,7 +2456,7 @@
     const box = measureEl;
     box.innerHTML = '';
     const story = (e.story || '').trim();
-    let smalls = [[t('cardThanks'), e.thanks, 'pink'], [t('cardKind'), e.kind, 'blue']]
+    let smalls = [[t('ppThanks'), e.thanks, 'pink'], [t('ppKind'), e.kind, 'blue']]
       .filter(x => (x[1] || '').trim()).map(x => ({label:x[0], text:x[1].trim(), cls:x[2]}));
     const pages = [];
     const addPage = html => { const tmp = document.createElement('div'); tmp.innerHTML = html; const pg = tmp.firstElementChild; box.appendChild(pg); pages.push(pg); return pg; };
@@ -2482,7 +2488,7 @@
     }
     // 3) 다음 장들: 남은 이야기 → 옮긴 칸 순서로 흘려 담기
     const blocks = [];
-    if (rest) blocks.push({label: dayize(t('cardStory'), k), text: rest, lined: true, pt: storyPt, cont: true});
+    if (rest) blocks.push({label: dayize(t('ppMoment'), k), text: rest, lined: true, pt: storyPt, cont: true});
     moved.forEach(s => blocks.push({label: s.label, text: s.text, cls: s.cls, pt: smallPt, cont: false}));
     let guard = 0;
     while (blocks.length && guard++ < 200){
