@@ -237,6 +237,7 @@
   .size b{font-weight:normal;line-height:1;font-size:15px}
   .kind-hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
   .kind-hints .hint{width:100%;min-width:0;text-align:center;border:1.5px solid #f3cdd6;background:#fff7f8;border-radius:14px;padding:8px 10px;line-height:1.3;word-break:keep-all}
+  .kind-hints .hint.on{background:#f9d3dc;border-color:#d98599;color:#8d3550}
   .kind-hints .chip-more{margin-top:2px}
   .size i{display:block;border-radius:50%;background:var(--ink)}
   .size.on{background:#fff;box-shadow:0 2px 0 #e6d6c3;color:var(--ink)}
@@ -867,12 +868,12 @@
   ];
   const wSvg = (w, size) => `<svg viewBox="0 0 48 48" ${size?`width="${size}" height="${size}"`:''} fill="none" stroke="${INK}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${w.svg}</svg>`;
 
+  // 토닥토닥 추천 칩: '오늘 한 일 칭찬' (소중해·믿어·응원해 같은 말은 위쪽 긍정확언 몫)
   const HINTS = [
-    '오늘도 잘했어!', '나는 소중한 사람이야.', '조금 힘들었지만 포기하지 않았어.', '내일도 힘내자!',
-    '속상해도 괜찮아, 내 마음은 소중해.', '실수해도 괜찮아, 다시 하면 돼.',
-    '나는 할 수 있어!', '나는 사랑받는 아이야.', '천천히 해도 괜찮아.', '용기 낸 내가 멋져!',
-    '나는 날마다 조금씩 자라고 있어.', '내 마음을 말할 수 있어서 대단해.', '나는 나라서 좋아.',
-    '오늘 하루도 수고 많았어.', '울어도 괜찮아, 다시 웃을 수 있어.', '나는 친구에게 친절한 사람이야.',
+    '오늘도 끝까지 해냈어!', '친구랑 사이좋게 지냈어!', '속상한 마음 잘 달랬어!',
+    '실수해도 괜찮아, 다시 하면 돼!', '재미있게 잘 놀았어!', '새로운 걸 배워 봤어!',
+    '할 일을 스스로 했어!', '밥을 골고루 잘 먹었어!', '어려운 일도 포기하지 않았어!',
+    '내 마음을 말로 잘 말했어!', '정리를 깨끗하게 잘했어!', '누군가를 도와줬어!',
   ];
 
   // 오늘의 긍정확언 30개 (날짜마다 바뀜)
@@ -1140,11 +1141,10 @@
   // 오늘의 긍정확언 30개 (날짜마다 바뀜)
   const QUOTES_EN = ["I am special just as I am.", "I can do great today.", "Mistakes are okay. I am growing.", "I deserve to be loved.", "I am brave and strong.", "It's okay to go slow at my own pace.", "I can be a good friend.", "My feelings and thoughts matter.", "I am getting better every day.", "It's okay to ask for help.", "I have the power to keep going.", "My smile lights up the room.", "I have my own special gifts.", "I can do hard things one step at a time.", "I say thank you with a warm heart.", "Even if today is hard, tomorrow will be better.", "I believe in myself and cheer for me.", "I like myself without comparing.", "I enjoy learning new things.", "I have a kind and warm heart.", "When I feel mad, I can take a deep breath.", "I did my best today.", "I am good at finding happy moments.", "I take good care of my body and heart.", "If I fail, I can try again.", "I have wonderful ideas.", "I am a precious gift to my family.", "Good things happen when I smile first.", "I really like who I am today.", "Tomorrow will be an even brighter day!"];
   const HINTS_EN = [
-    'I did a great job today!', 'I am special.', "It was hard, but I didn't give up.", "Tomorrow, I'll do my best!",
-    "It's okay to feel upset. My feelings matter.", 'Mistakes are okay. I can try again.',
-    'I can do it!', 'I am loved.', "It's okay to go slowly.", 'I was brave!',
-    'I grow a little every day.', 'I can say how I feel. That is great!', 'I like being me.',
-    'I worked hard today.', "It's okay to cry. I can smile again.", 'I am kind to my friends.',
+    'I finished what I started!', 'I got along with my friends!', 'I calmed my upset feelings!',
+    'Mistakes are okay. I can try again!', 'I had so much fun playing!', 'I learned something new!',
+    'I did my work by myself!', 'I ate my meals well!', "It was hard, but I didn't give up!",
+    'I said how I felt!', 'I tidied up nicely!', 'I helped someone!',
   ];
   const DOW_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
   const MON_EN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -1713,7 +1713,7 @@
     moreBtn.onclick = () => {
       const open = !moreBtn.classList.contains('open');
       moreBtn.classList.toggle('open', open);
-      box.querySelectorAll('.more').forEach(x => x.classList.toggle('hidden', !open));
+      box.querySelectorAll('.more').forEach(x => x.classList.toggle('hidden', !open && !x.classList.contains('on')));
       moreBtn.textContent = t(open ? 'less' : 'more');
     };
     box.appendChild(moreBtn);
@@ -1725,16 +1725,28 @@
     (L === 'en' ? HINTS_EN : HINTS).forEach((h, i) => {
       const b = document.createElement('button');
       b.className = 'hint'; b.textContent = h;
-      b.onclick = () => {
+      b.onclick = () => {   // 이어 붙이지 않고 바꿔 넣음. 고른 칩을 다시 누르면 비움
         const ta = $('kind');
-        ta.value = ta.value.trim() ? ta.value.replace(/\s*$/, ' ') + h : h;
-        autoGrow(ta); update({kind: ta.value}); ta.focus();
+        ta.value = ta.value.trim() === h ? '' : h;
+        autoGrow(ta); update({kind: ta.value}); renderHints();
       };
       if (i >= 6) b.classList.add('more', 'hidden');
       box.appendChild(b);
     });
     addMoreToggle(box);
+    renderHints();
   }
+  // 칸의 글이 칩 문장과 똑같을 때만 고른 표시 (직접 고치면 저절로 풀림)
+  function renderHints(){
+    const v = $('kind').value.trim();
+    const open = !!$('hints').querySelector('.chip-more.open');
+    $('hints').querySelectorAll('.hint').forEach(b => {
+      const on = b.textContent === v;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on);
+      if (b.classList.contains('more')) b.classList.toggle('hidden', !open && !on);   // 접혀 있어도 고른 칩은 보이게
+    });
+  }
+  $('kind').addEventListener('input', renderHints);
   // 글쓰기 도우미: ① 주제(선택) → ② 세 칸 채우기 → ③ '일기장에 넣기'로 세 문장 초안 만들기
   const HF_BASE = {
     what:'방과 후에 놀이터에서 친구랑 술래잡기를 했다', whatEn:'After school, I played tag with my friend at the playground',
@@ -1979,6 +1991,7 @@
     renderMode(); renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
     renderDayTexts(); buildHelper(); renderHelperToggle(); applyDiaryFont(); saveSession('write');
     TEXT_IDS.forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
+    renderHints();
     storyBackup = null; refreshStoryClear();
     loadDrawing(e.drawing);
     setSaveState(curSaveText(), !unsaved.has(cur));
@@ -1988,6 +2001,7 @@
     const e = entry();
     renderMode(); renderWeather(); orderChips(); renderChips(); renderDone(); renderStreak();
     TEXT_IDS.forEach(id => { const ta = $(id); if (document.activeElement !== ta && ta.value !== (e[id] || '')) { ta.value = e[id] || ''; autoGrow(ta); } });
+    renderHints();
     if (!drawing) loadDrawing(e.drawing);
     setSaveState(curSaveText(), !unsaved.has(cur));
   }
