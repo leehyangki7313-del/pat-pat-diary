@@ -477,8 +477,15 @@
   .chip-divider{grid-column:1/-1;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
   .starters{margin:0 0 4px}
   .helper-toggle{display:flex;align-items:center;gap:6px;margin:8px 0 0;border:1.5px solid #d9c7b2;background:#fffaf2;color:#5d4a38;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;min-height:44px;white-space:nowrap}
-  @media (max-width:480px){.ht-lead{display:none}}   /* 휴대폰은 '글쓰기 도우미'만 남겨 한 줄로 */
+  @media (max-width:480px){.ht-lead{display:none}.story-tools{gap:0 6px}.story-tools .helper-toggle{font-size:14.5px;padding:8px 11px}}   /* 휴대폰은 '글쓰기 도우미'만 남겨 한 줄로 */
   .helper{margin-top:10px;padding:10px;border-radius:16px;background:#fbf7f0}
+  .story-tools{display:flex;flex-wrap:wrap;gap:0 8px}
+  .helper-toggle[hidden]{display:none}
+  .spell-box{margin-top:10px;background:#f1f7ee;border-radius:14px;padding:10px 12px}
+  .spell-head{margin:0;font-size:15px;font-weight:600;color:#4c7a45}
+  .spell-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:8px;padding-top:8px;border-top:1.5px dotted #cfe0c8;font-size:17px;color:#4a4560}
+  .spell-bad{color:#7a6d60}
+  .spell-fix{margin-left:auto;border:0;background:#6AB898;color:#fff;border-radius:999px;padding:6px 16px;min-height:40px;font-family:var(--body);font-size:15px;font-weight:700}
   /* 글쓰기 도우미 3단계 */
   .hf-step{background:#fff;border:1.5px solid #efe3d3;border-radius:16px;padding:10px 12px 12px;margin-bottom:10px}
   .hf-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;font-size:16px;font-weight:700;color:#5d4a38;margin-bottom:8px}
@@ -733,7 +740,8 @@
       <div class="font-pop hidden" id="fontPop" role="group"></div>
       <div class="box">
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
-        <button class="helper-toggle" id="helperToggle" aria-expanded="false"></button>
+        <div class="story-tools"><button class="helper-toggle" id="helperToggle" aria-expanded="false"></button><button class="helper-toggle" id="spellBtn" aria-expanded="false" aria-controls="spellBox">맞춤법 살펴보기</button></div>
+        <div class="spell-box" id="spellBox" aria-live="polite" hidden></div>
         <div class="helper hidden" id="helper"></div>
       </div>
       <p class="pen-line" id="penLine" hidden></p>
@@ -1914,6 +1922,109 @@
     if ($('story').value.trim()) askConfirm(hft('replaceQ'), hft('replaceText'), hft('replaceOk'), doPut); else doPut();
   }
 
+  /* ================= 맞춤법 살펴보기 (한국어, 기기 안에서만) =================
+     아이들이 자주 틀리는 말 가운데 확실한 것만. 글은 밖으로 보내지 않는다.
+     [찾을 모양, 바꿀 말, 앞 글자 조건]  조건: '^' 낱말 첫머리만, '+' 앞에 한글이 있을 때만, '!글자' 앞 글자가 그 글자면 넘어감
+     (구형 아이패드에서 오류가 나므로 뒤돌아보기 정규식 (?<= ) 은 쓰지 않는다) */
+  const E = '(다|어|는|고|지|습|던)';
+  const SPELL = [
+    // 되 / 돼
+    ['됬|됏','됐'],['됫(다|어|는|고|지|습|던)','됐$1'],['됀','된'],['되(요|서|야)','돼$1'],['돼(다|는|고|면|니|네|겠|게|어|었)','되$1'],['뵈요','봬요'],
+    // 안 / 않
+    ['않 ?돼','안 돼','^'],['않 ?되','안 되','^'],['않 ?된','안 된','^'],['않 ?(하|해|했|먹|가|갔|놀|좋|울|자|잤|봤|왔)','안 $1','^'],
+    ['(하|먹|놀|울|좋|싫|아프|춥|덥|있|괜찮)지 안(았|는|아|고|습)','$1지 않$2'],
+    // 받침 ㅆ
+    ['재밋','재밌'],['잇엇','있었'],['(재미|맛|멋)잇','$1있'],['고 잇(다|었|는|어|습)','고 있$1'],
+    ['햇'+E,'했$1'],['갓(어|는데|습|다(?! ?(주|줬|줘|놓|놨|드|대)))','갔$1'],['왓'+E,'왔$1'],['엇'+E,'었$1'],['앗'+E,'았$1','!빼'],
+    ['봣','봤'],['줫','줬'],['졋','졌'],['쳣','쳤'],['켯','켰'],['녓','녔'],['웟','웠'],['놧','놨'],['렷'+E,'렸$1','!뚜'],['겻'+E,'겼$1'],['셧(어|습|는)','셨$1'],
+    ['랏(다|어|는데|고|습)','랐$1'],['(만|어|화|떠|신|끝)낫'+E,'$1났$2'],['잣(다|어)','잤$1','^'],['탓(다|어|는데)','탔$1','^'],['삿(다|어|는데)','샀$1','^'],['어쨋든','어쨌든'],
+    // 소리 나는 대로 쓴 말
+    ['몇 ?일','며칠','^'],['어떻해','어떡해'],['어떡게|어떻케|어떠케|어떻개','어떻게'],['괜찬|괞찮|괞찬','괜찮'],['귀찬','귀찮'],['재미업','재미없'],['수 업(다|었|어|는|고)','수 없$1','^'],
+    ['조았','좋았','^'],['조아(서|요|해|했|하)','좋아$1','^'],['시러(요|서|해|했)','싫어$1','^'],['마니(?=[\\s.,!?]|$)','많이','^'],['구지(?=\\s)','굳이','^'],
+    ['고 ?십(다|어|었|은)','고 싶$1'],['고 ?시퍼','고 싶어'],['고 ?시펐','고 싶었'],['우꼈|웃꼈','웃겼'],['오랫만','오랜만'],['오랜동안','오랫동안'],['금새','금세','^'],['같애','같아'],
+    ['(할|갈|볼|줄|을|올|놀|쓸|알|낼|릴|킬|칠|질|될|둘)께(?=요|[\\s.,!?~]|$)','$1게'],['(할|갈|볼|줄|을)껄(?=[\\s.,!?~]|$)','$1걸'],['(할|갈|볼|줄|올|을|될)수 ?(있|없)','$1 수 $2'],
+    ['할려고','하려고'],['볼려고','보려고'],['먹을려고','먹으려고'],['(했|었|았|갔|왔|봤|됐)는대(?!로)','$1는데'],['그레(서|도)','그래$1','^'],['그런대(?!로)','그런데','^'],
+    ['예기(를|했|해)','얘기$1','^'],['내꺼','내 거','^'],['(거|꺼)에요|꺼예요','거예요'],['아니예요','아니에요'],['십시요','십시오'],['읍니다','습니다','+'],['(있|없)슴','$1음'],
+    ['님게(?!임)','님께'],['에개','에게','+'],['한태(?=[\\s.,!?]|$|서|는|도)','한테','+'],['깨끗히','깨끗이'],['가까히','가까이'],['곰곰히','곰곰이'],['일일히','일일이'],['틈틈히','틈틈이'],['솔직이','솔직히'],
+    ['열심이 (했|공부|놀|뛰|연습|노력|하|해)','열심히 $1','^'],['설레였','설렜'],['웬지','왠지'],['왠(일|만)','웬$1','^'],['희안','희한','^'],['어의(없|가 없)','어이$1','^'],
+    ['(감기|병|상처|배탈)(가|이) (다 |빨리 )?낳(았|아|으)','$1$2 $3나$4'],['(돈|지갑|연필|우산|장난감|물건|지우개)(을|를) 잊어버','$1$2 잃어버'],
+    ['깍(았|아|고|는|다)','깎$1','^'],['꺽(었|어|고)','꺾$1'],['닥았','닦았','^'],['쫒','쫓'],['담궜','담갔'],['담궈','담가'],['잠궜','잠갔'],['잠궈','잠가'],['치뤘','치렀'],
+    // 낱말
+    ['떡볶기|떡뽁이|떡복이|떡뽂이|떡복기','떡볶이'],['(김치|된장|부대|순두부) ?찌게','$1찌개'],['육계장','육개장'],['복음밥|뽁음밥','볶음밥','^'],['쥬스','주스'],['쵸콜릿|초콜렛|쵸코렛|초코렛|쵸콜렛','초콜릿'],
+    ['케익|케잌','케이크'],['소세지','소시지'],['쭈꾸미','주꾸미'],['텔레비젼','텔레비전'],['설겆이','설거지'],['베게(를|에|가|랑|싸움)','베개$1','^'],['숨박꼭질|숨밖꼭질|숨바꼭찔','숨바꼭질'],['술레잡기','술래잡기'],
+    ['눈꼽','눈곱'],['곱배기','곱빼기'],['숫가락','숟가락'],['젖가락','젓가락'],['칫과','치과'],['부억','부엌'],['무릅(?![쓰썼])','무릎'],['꼿(을|이|들|밭)','꽃$1','!꼿'],['역활','역할'],['폭팔','폭발'],['낭떨어지','낭떠러지'],['통채로','통째로'],['안밖','안팎','^'],['어름','얼음','^'],
+    ['빨강색','빨간색'],['노랑색','노란색'],['파랑색','파란색'],['윗(층|쪽)','위$1','^'],['아랫층','아래층'],['뒷쪽','뒤쪽'],['햇님','해님'],['등교길','등굣길'],['하교길','하굣길'],['어제밤','어젯밤'],['장마비','장맛비'],['존대말','존댓말'],['인삿말','인사말'],['갯수','개수'],
+    // 글자판에서 잘못 눌린 글자
+    ['떄','때'],['꺠','깨'],['쨰','째'],['뺴','빼'],
+  ].map(([p, to, cond]) => ({re: new RegExp(p, 'g'), to, cond: cond || ''}));
+  const isHangul = c => !!c && /[가-힣]/.test(c);
+  const spellOk = (rule, text, at) => {
+    const prev = text[at - 1];
+    return rule.cond === '^' ? !isHangul(prev) : rule.cond === '+' ? isHangul(prev) : rule.cond[0] === '!' ? prev !== rule.cond[1] : true;
+  };
+  function spellFix(str){
+    for (let n = 0; n < 3; n++){
+      const before = str;
+      SPELL.forEach(rule => {
+        str = str.replace(rule.re, (...a) => {
+          const whole = a[a.length - 1], at = a[a.length - 2];
+          return spellOk(rule, whole, at) ? rule.to.replace(/\$(\d)/g, (_, d) => a[+d] || '') : a[0];
+        });
+      });
+      if (str === before) break;
+    }
+    return str;
+  }
+  // 틀린 곳이 든 낱말을 통째로 묶어 [{from, to, bad, good}]
+  function spellScan(text){
+    const spans = [];
+    SPELL.forEach(rule => {
+      rule.re.lastIndex = 0;
+      for (let m; (m = rule.re.exec(text)); ){
+        if (!spellOk(rule, text, m.index)) continue;
+        let a = m.index, b = a + m[0].length;
+        while (a > 0 && isHangul(text[a - 1])) a--;
+        while (b < text.length && isHangul(text[b])) b++;
+        spans.push([a, b]);
+      }
+    });
+    spans.sort((x, y) => x[0] - y[0]);
+    const merged = [];
+    spans.forEach(s => { const l = merged[merged.length - 1]; if (l && s[0] < l[1]) l[1] = Math.max(l[1], s[1]); else merged.push(s.slice()); });
+    return merged.map(([from, to]) => ({from, to, bad: text.slice(from, to), good: null, tail: text.slice(to, to + 4)}))
+      .map(x => { const f = spellFix(x.bad + x.tail); return Object.assign(x, {good: f.endsWith(x.tail) ? f.slice(0, f.length - x.tail.length) : spellFix(x.bad)}); })
+      .filter(x => x.good !== x.bad);
+  }
+  let spellOpen = false;
+  function closeSpell(){ spellOpen = false; renderSpell(); }
+  function renderSpell(){
+    const box = $('spellBox');
+    $('spellBtn').hidden = L === 'en';
+    $('spellBtn').setAttribute('aria-expanded', spellOpen && L !== 'en');
+    box.hidden = !spellOpen || L === 'en'; box.innerHTML = '';
+    if (box.hidden) return;
+    const found = TEXT_IDS.flatMap(id => {
+      const seen = new Set();
+      return spellScan($(id).value).filter(x => !seen.has(x.bad) && seen.add(x.bad)).map(x => Object.assign(x, {id}));
+    });
+    const head = document.createElement('p'); head.className = 'spell-head';
+    head.textContent = found.length ? '이렇게 쓰면 더 좋아요!' : TEXT_IDS.some(id => $(id).value.trim()) ? '자주 틀리는 말은 안 보여요. 잘 썼어요!' : '글을 먼저 써 볼까요?';
+    box.appendChild(head);
+    found.forEach(x => {
+      const row = document.createElement('div'); row.className = 'spell-row';
+      row.innerHTML = `<span class="spell-bad">${escapeHtml(x.bad)}</span><span aria-label="바르게 쓰면">→</span><b>${escapeHtml(x.good)}</b><button class="spell-fix">고치기</button>`;
+      row.querySelector('button').onclick = () => {
+        const ta = $(x.id); let v = ta.value;
+        spellScan(v).filter(y => y.bad === x.bad).reverse().forEach(y => { v = v.slice(0, y.from) + y.good + v.slice(y.to); });
+        ta.value = v; autoGrow(ta); update({[x.id]: v}); if (x.id === 'kind') renderHints();
+        renderSpell();
+      };
+      box.appendChild(row);
+    });
+  }
+  $('spellBtn').onclick = () => { spellOpen = !spellOpen; renderSpell(); };
+  TEXT_IDS.forEach(id => $(id).addEventListener('input', () => { if (spellOpen) closeSpell(); }));   // 글을 고치면 예전 결과는 접음
+
   /* ================= 일기 글씨체 (아이마다 저장) ================= */
   const DIARY_FONTS = [
     {id:'story', ko:'동화', en:'Storybook', css:"'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, sans-serif"},
@@ -2011,7 +2122,7 @@
     renderMode(); renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
     renderDayTexts(); buildHelper(); renderHelperToggle(); applyDiaryFont(); saveSession('write');
     TEXT_IDS.forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
-    renderHints();
+    renderHints(); closeSpell();
     storyBackup = null; refreshStoryClear();
     loadDrawing(e.drawing);
     setSaveState(curSaveText(), !unsaved.has(cur));
