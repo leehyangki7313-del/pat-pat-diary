@@ -153,8 +153,8 @@
   /* ---------- 감정 칩 ---------- */
   .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
   @media (min-width:600px){.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
-  @media (max-width:420px){.chips .chip{font-size:15px;letter-spacing:-.03em}}
-  .chips .chip{width:100%;min-width:0;transform:none;white-space:nowrap;padding-left:4px;padding-right:4px}
+  @media (max-width:420px){.chips .chip{font-size:15px;letter-spacing:-.03em;padding-left:8px;padding-right:8px}}
+  .chips .chip{width:100%;min-width:0;transform:none;white-space:nowrap;padding-left:10px;padding-right:10px}
   .chips .chip:active{transform:scale(.94)}
   .chip-more{grid-column:1/-1;justify-self:center;border:1.5px solid #e3d6c6;background:#fff;border-radius:999px;padding:8px 20px;font-size:15px;color:var(--ink-soft);min-height:42px}
   .chip{
@@ -1089,7 +1089,25 @@
     more.onclick = () => { chipsOpen = !chipsOpen; orderChips(); renderChips(); };
     chipBox.appendChild(more);
   }
+  // 글자가 칸 양옆 여백을 침범하면 그 칩만 글자를 살짝 줄임
+  function fitChips(){
+    chipBox.querySelectorAll('.chip').forEach(b => {
+      const lbl = b.querySelector('.lbl'); lbl.style.fontSize = ''; b.style.paddingLeft = b.style.paddingRight = '';
+      if (!b.offsetParent) return;
+      const fit = () => {
+        const cs = getComputedStyle(b);
+        const room = b.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        return parseFloat(cs.fontSize) * room / lbl.getBoundingClientRect().width * 0.98;
+      };
+      let size = fit();
+      if (size >= parseFloat(getComputedStyle(b).fontSize)) return;
+      if (size < 13) { b.style.paddingLeft = b.style.paddingRight = '4px'; size = fit(); }   // 아주 좁은 화면: 여백을 줄여 글자를 지킴
+      lbl.style.fontSize = Math.max(size, 12).toFixed(1) + 'px';
+    });
+  }
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fitChips)).observe(chipBox);
   function renderChips(){
+    requestAnimationFrame(fitChips);
     const list = entry().emotions;
     EMOTIONS.forEach(n => {
       const on = list.includes(n);
@@ -1718,7 +1736,7 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     $('langBtn').textContent = L === 'en' ? '한국어' : 'EN';
     $('langBtn').setAttribute('aria-label', L === 'en' ? '한국어로 보기' : 'Switch to English');
-    EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').textContent = emoLabel(n); });
+    EMOTIONS.forEach(n => { const l = emoLabel(n); chipEls[n].querySelector('.lbl').textContent = l; });
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
     colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); b.querySelector('.cname').textContent = L === 'en' ? p.en : p.n; });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
