@@ -104,7 +104,7 @@
   .sec{margin-top:26px}
   .sec:first-of-type{margin-top:0}
   .q{
-    font-size:20px;line-height:1.45;margin:0 0 12px;display:flex;gap:8px;align-items:flex-start;
+    font-size:19px;line-height:1.45;margin:0 0 12px;display:flex;gap:8px;align-items:flex-start;
   }
   /* 소제목 앞 파스텔 네잎클로버 (하트 잎, 섹션마다 민트→버터→살구→라벤더) */
   .q .clover{flex:none;width:24px;height:24px;margin-top:2px;overflow:visible}
@@ -252,9 +252,9 @@
 
   /* ---------- 줄노트 입력 ---------- */
   .lined{
-    --lh:46px;
+    --lh:38px;
     width:100%;border:0;outline:0;resize:none;overflow:hidden;
-    font-family:var(--diary);font-size:23px;font-weight:600;color:#34304a;letter-spacing:-.01em;
+    font-family:var(--diary);font-size:18px;font-weight:500;color:#34304a;letter-spacing:-.01em;
     line-height:var(--lh);padding:0 8px;min-height:calc(var(--lh) * 3);
     background:transparent repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 2px), var(--line) calc(var(--lh) - 2px) var(--lh));
     background-attachment:local;
@@ -285,15 +285,13 @@
   .text-only #story{min-height:calc(var(--lh) * 9)}
   .q-spacer{flex:1}
   /* 손글씨(Gaegu)는 글자가 작고 가늘게 보여서 조금 크고 굵게 */
-  html.df-hand .lined,html.df-hand .card .txt,html.df-hand .hf-input{font-weight:700}
-  html.df-hand .lined{font-size:27px}
+  html.df-hand .card .txt,html.df-hand .hf-input{font-weight:700}
+  html.df-hand .lined{font-size:21px}   /* 18px인 다른 글씨체와 눈으로 비슷한 크기 */
   html.df-hand .card .txt{font-size:19px}
   html.df-hand .pp-lines,html.df-hand .pp-txt{font-weight:700;font-size:calc(var(--fs, 11.5pt) * 1.15)}
-  @media (min-width:700px){html.df-hand .lined{font-size:29px}}
   /* 굵기가 하나뿐인 글씨체는 억지로 굵게 하지 않음 */
   html.df-kyobo :is(.lined,.card .txt,.hf-input,.pp-lines,.pp-txt),html.df-poor :is(.lined,.card .txt,.hf-input,.pp-lines,.pp-txt),html.df-round :is(.lined,.card .txt,.hf-input,.pp-lines,.pp-txt){font-weight:400}
-  html.df-kyobo .lined,html.df-poor .lined{font-size:25px}
-  @media (min-width:700px){html.df-kyobo .lined,html.df-poor .lined{font-size:27px}}
+  html.df-kyobo .lined,html.df-poor .lined{font-size:19.5px}
   html.df-kyobo :is(.pp-lines,.pp-txt),html.df-poor :is(.pp-lines,.pp-txt){font-size:calc(var(--fs, 11.5pt) * 1.08)}
   .font-opt.kyobo b,.font-opt.poor b,.font-opt.round b{font-weight:400}
   .font-btn{flex:none;border:1.5px solid #e3d6c6;background:#fff;color:#5d4a38;border-radius:999px;padding:4px 12px;min-height:40px;font-family:var(--body);font-size:15px;font-weight:600;-webkit-text-stroke:0;margin-right:6px}
@@ -526,9 +524,8 @@
     body{padding:24px 24px 120px}
     .notebook{padding:44px 36px 40px 56px}
     .notebook::before{left:18px}
-    .q{font-size:22px}
     .chip{font-size:21px;padding:13px 20px}
-    .lined{font-size:25px;--lh:50px}
+    .lined{--lh:40px}
   }
 
   .card-top svg .f{fill:var(--fc)}
