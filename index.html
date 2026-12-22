@@ -475,7 +475,8 @@
   }
   .chip-divider{grid-column:1/-1;height:0;border-top:2px dotted #eadfd2;margin:2px 0}
   .starters{margin:0 0 4px}
-  .helper-toggle{display:flex;align-items:center;gap:6px;margin:8px 0 0;border:1.5px solid #d9c7b2;background:#fffaf2;color:#5d4a38;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;min-height:44px}
+  .helper-toggle{display:flex;align-items:center;gap:6px;margin:8px 0 0;border:1.5px solid #d9c7b2;background:#fffaf2;color:#5d4a38;border-radius:999px;padding:8px 16px;font-size:16px;font-weight:600;min-height:44px;white-space:nowrap}
+  @media (max-width:480px){.ht-lead{display:none}}   /* 휴대폰은 '글쓰기 도우미'만 남겨 한 줄로 */
   .helper{margin-top:10px;padding:10px;border-radius:16px;background:#fbf7f0}
   /* 글쓰기 도우미 3단계 */
   .hf-step{background:#fff;border:1.5px solid #efe3d3;border-radius:16px;padding:10px 12px 12px;margin-bottom:10px}
@@ -1852,9 +1853,9 @@
   function renderHelperToggle(){
     $('helper').classList.toggle('hidden', !helperOpen);
     $('helperToggle').setAttribute('aria-expanded', helperOpen);
-    $('helperToggle').textContent = helperOpen
+    $('helperToggle').innerHTML = helperOpen
       ? (L === 'en' ? 'Hide writing helper ▴' : '글쓰기 도우미 접기 ▴')
-      : (L === 'en' ? '✎ Need help? Writing helper ▾' : '✎ 어떻게 쓸지 모르겠으면? 글쓰기 도우미 ▾');
+      : (L === 'en' ? '✎ <span class="ht-lead">Need help?</span> Writing helper ▾' : '✎ <span class="ht-lead">어떻게 쓸지 모르겠으면?</span> 글쓰기 도우미 ▾');
   }
   $('helperToggle').onclick = () => { helperOpen = !helperOpen; renderHelperToggle(); };
   // 문장 끝 정리: 마침표·느낌표·물음표가 없으면 마침표
