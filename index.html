@@ -272,7 +272,6 @@
   .write-label svg{width:20px;height:20px}
   .sub-box{border:2.5px solid #e9c9cf;border-radius:var(--round);padding:10px 12px;background:#fff}
   .sub-box.blue{border-color:#c8d4ee}
-  .sub-box.green{border-color:#cfe3c6}
   .q-row{align-items:center;flex-wrap:wrap;row-gap:6px}
   .q-row > [data-i18n="qMoment"]{flex:1 1 auto}   /* 좁으면 글씨체·지우기 버튼이 아랫줄 오른쪽으로 */
   .q-btns{display:flex;align-items:center;margin-left:auto;flex:none}
@@ -331,7 +330,7 @@
   .quote-text{font-family:var(--body);font-size:25px;font-weight:700;line-height:1.45;margin:6px 0 2px;color:#4a3c22;word-break:keep-all}
 
   /* ---------- 완료 버튼/도장 ---------- */
-  .done-wrap{text-align:center;margin-top:30px}
+  .done-wrap{text-align:center;margin-top:24px}
   .done-btn{
     border:0;background:#6AB898;color:#fff;font-size:24px;padding:18px 34px;border-radius:999px;
     box-shadow:0 5px 0 #4a8f73;min-height:64px;
@@ -581,7 +580,7 @@
     .pp-draw{flex:none;height:102mm;border:0.3mm solid #d9cfc0;border-radius:3mm;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
     .pp-draw img{max-width:100%;max-height:100%;display:block}
     .pp-box{border:0.4mm solid #c8d0e6;border-radius:3mm;padding:2mm 4mm;background:#fff}
-    .pp-box.pink{border-color:#e9c9cf}.pp-box.blue{border-color:#c8d4ee}.pp-box.green{border-color:#cfe3c6}
+    .pp-box.pink{border-color:#e9c9cf}.pp-box.blue{border-color:#c8d4ee}
     .pp-main{flex:1 1 0;min-height:20mm;overflow:hidden;display:flex;flex-direction:column}
     /* 글이 길면 --fs(글자 크기)·--lh(줄 간격)를 읽기 좋은 한도까지만 줄이고, 넘치는 글은 다음 장으로 */
     .pp-lines{
@@ -590,11 +589,8 @@
       background:repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - .4mm), #dfe6f3 calc(var(--lh) - .4mm) var(--lh));word-break:keep-all;overflow-wrap:anywhere;
     }
     .pp-two{display:flex;gap:3mm}
-    .pp-small{flex:1 1 0;min-width:0;max-height:24mm;overflow:hidden}
-    .pp-small.wide{flex:none;max-height:16mm;display:flex;align-items:baseline;gap:3mm}
-    .pp-small.wide .pp-txt{margin-top:0;flex:1;min-width:0}
+    .pp-small{flex:1 1 0;min-width:0;max-height:30mm;overflow:hidden}
     .pp-small b{font-size:10pt;font-weight:600;color:#5a5f86}
-    .pp-flow .pp-small.wide{display:block;max-height:none}
     .pp-txt{font-family:var(--diary);font-size:var(--fs,11.5pt);font-weight:600;color:#3d3a5c;line-height:1.45;margin-top:1mm;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
     .pp-next{flex:none;text-align:right;font-size:9.5pt;font-weight:600;color:#8a7c6c;margin-top:1mm}
     .pp-pg{flex:none;font-size:9pt;color:#8a7c6c}
@@ -724,7 +720,7 @@
 
     <!-- 3. 글 -->
     <section class="sec">
-      <div class="q q-row"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#F8C4AE"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
+      <div class="q q-row"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
         <span data-i18n="qMoment">오늘 기억하고 싶은 순간 <small class="q-note"><span class="sub-draw">그림이나 글로 남겨 봐요</span><span class="sub-text">글로 남겨 봐요</span></small></span><span class="q-spacer"></span><div class="q-btns"><button class="font-btn" id="fontBtn" aria-expanded="false" aria-controls="fontPop"></button><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div></div>
       <div class="font-pop hidden" id="fontPop" role="group"></div>
       <div class="box">
@@ -737,24 +733,17 @@
 
     <!-- 4. 감사 -->
     <section class="sec">
-      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#D4CAF4"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#F8C4AE"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
         <span data-i18n="q3">감사한 일 한 가지 써 봐요 <small class="q-note">작은 것도 좋아요</small></span></p>
       <div class="sub-box"><textarea class="lined one" id="thanks" rows="1" data-i18n-ph="thanksPh" placeholder="예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다."></textarea></div>
     </section>
 
     <!-- 5. 따뜻한 말 -->
     <section class="sec">
-      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#A8DEC4"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#D4CAF4"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
         <span data-i18n="q5">수고한 나에게 토닥토닥 <small class="q-note">마음에 드는 말을 골라 봐요</small></span></p>
       <div class="kind-hints" id="hints"></div>
       <div class="sub-box blue"><textarea class="lined one" id="kind" rows="1" data-i18n-ph="kindPh" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
-    </section>
-
-    <!-- 6. 내일 -->
-    <section class="sec">
-      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem" d="M12.6 12.9q1.2 5 5 8.6"/><g transform="rotate(-14 12 12)"><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(90 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(180 12 12)"/><path class="leaf" d="M12 12C9.3 10.7 7.6 8.7 8.1 6.4C8.5 4.5 10.8 4 12 5.7C13.2 4 15.5 4.5 15.9 6.4C16.4 8.7 14.7 10.7 12 12Z" transform="rotate(270 12 12)"/><path class="vein" d="M12 12V7.2M12 12H16.8M12 12V16.8M12 12H7.2"/></g><ellipse class="shine" cx="10.2" cy="6.6" rx="1.2" ry=".7" transform="rotate(-40 10.2 6.6)"/></svg>
-        <span data-i18n="q6">내일 해 보고 싶은 일 <small class="q-note">선택 사항</small></span></p>
-      <div class="sub-box green"><textarea class="lined one" id="tomorrow" rows="1" data-i18n-ph="tomorrowPh" placeholder="예) 줄넘기 10번 연속으로 넘기"></textarea></div>
     </section>
 
     <div class="done-wrap">
@@ -919,6 +908,7 @@
   const JOURNAL_PREFIX = 'maeumDiary.pending.';   // 화면이 닫히는 순간 아직 저장 못 한 일기를 잠깐 맡겨 두는 곳 (다음에 열 때 넣음)
   const TAB_ID = Math.random().toString(36).slice(2, 10);
   const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+  // tomorrow('내일 해 보고 싶은 일')는 화면·인쇄에서 뺐지만, 이미 쓴 글이 사라지지 않게 저장·백업에는 남겨 둠
   const TEXT_FIELDS = ['weather','story','thanks','kind','tomorrow','trace'];
   let idb = null;
   const reqP = r => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
@@ -1156,7 +1146,6 @@
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
       q4:'오늘의 <em>긍정확언</em>을 소리 내어 읽어 보세요.', qLabel:'오늘의 긍정확언', ppMood:'오늘 나의 마음', ppStory:'오늘 하루', ppNoMood:'(고른 마음이 없어요)',
       q5:'수고한 나에게 토닥토닥 <small class="q-note">마음에 드는 말을 골라 봐요</small>',
-      q6:'내일 해 보고 싶은 일 <small class="q-note">선택 사항</small>', tomorrowPh:'예) 줄넘기 10번 연속으로 넘기',
       hintsLabel:'나에게 해 주는 말 →', kindPh:'예) 속상했지만 끝까지 참은 내가 멋져!',
       done:'오늘 일기 완료!', doneAgain:'고친 내용 다시 완료하기', doneOk:'완료! 도장 받았어요 ✓', printOne:'종이로 뽑기 (A4)',
       albumDefault:'지난 일기 모아보기', selMode:'여러 날 골라서 종이로 뽑기', period:'기간', rangePick:'이 기간 고르기',
@@ -1180,7 +1169,7 @@
       albumSummary:(k, d, n) => `지금까지 ${k}일 일기를 썼어요. 칭찬 도장 ${d}개!` + (n ? ` 지금 ${n}일 연속이에요.` : ''),
       oftenFelt:'자주 고른 마음', times:(f, c) => `${f} ${c}번`,
       empty:'아직 쓴 일기가 없어요.<br>오늘의 마음부터 골라 볼까요?',
-      cardStory:'기억하고 싶은 순간', cardThanks:'오늘 감사한 일', cardTomorrow:'내일 해 보고 싶은 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나에게 하는 말', drawingAlt:'그림',
+      cardStory:'기억하고 싶은 순간', cardThanks:'오늘 감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나에게 하는 말', drawingAlt:'그림',
       toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
       pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
       ppWho:name => `${name}의 일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
@@ -1215,7 +1204,6 @@
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
       q4:'Read <em>today\'s affirmation</em> out loud.', qLabel:'Today\'s affirmation', ppMood:'My feelings today', ppStory:'My day', ppNoMood:'(no feelings picked)',
       q5:'A gentle pat for myself <small class="q-note">Pick one kind word</small>',
-      q6:'One thing to try tomorrow <small class="q-note">Optional</small>', tomorrowPh:'e.g. Jump rope 10 times in a row',
       hintsLabel:'Kind words for me →', kindPh:'e.g. I was upset, but I stayed calm. Good job, me!',
       done:'I finished my diary!', doneAgain:'Finish again', doneOk:'Done! Stamp received ✓', printOne:'Print on paper (A4)',
       albumDefault:'My Diaries', selMode:'Pick days to print', period:'Dates', rangePick:'Pick these days',
@@ -1239,7 +1227,7 @@
       albumSummary:(k, d, n) => `You wrote ${k} diar${k === 1 ? 'y' : 'ies'} and got ${d} stamp${d === 1 ? '' : 's'}!` + (n ? ` ${n} days in a row now.` : ''),
       oftenFelt:'Feelings I picked most', times:(f, c) => `${f} ×${c}`,
       empty:"No diaries yet.<br>Let's start by picking today's feelings!",
-      cardStory:'A moment to remember', cardThanks:'Thankful for', cardTomorrow:'Want to try tomorrow', cardTrace:'Good words I copied', cardKind:'Kind words to me', drawingAlt:'drawing',
+      cardStory:'A moment to remember', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'Kind words to me', drawingAlt:'drawing',
       toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
       pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
       ppWho:name => `${name}'s diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
@@ -1271,7 +1259,7 @@
       : str.replace(/오늘/g, '이날');
   };
   const dayWord = () => L === 'en' ? (isPastDay(cur) ? 'That day' : 'Today') : (isPastDay(cur) ? '이날' : '오늘');
-  const DAY_KEYS = ['q1','qMoment','q3','q4','q5','q6','qLabel','storyPh'];
+  const DAY_KEYS = ['q1','qMoment','q3','q4','q5','qLabel','storyPh'];
   function renderDayTexts(){
     document.querySelectorAll('[data-i18n]').forEach(el => { if (DAY_KEYS.includes(el.dataset.i18n)) el.innerHTML = dayize(t(el.dataset.i18n)); });
     document.querySelectorAll('[data-i18n-ph]').forEach(el => { if (DAY_KEYS.includes(el.dataset.i18nPh)) el.placeholder = dayize(t(el.dataset.i18nPh)); });
@@ -1302,7 +1290,7 @@
   const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   /* ================= 저장 ================= */
-  const TEXT_IDS = ['story','thanks','kind','tomorrow'];   // 글 칸 (id = 저장 이름)
+  const TEXT_IDS = ['story','thanks','kind'];   // 글 칸 (id = 저장 이름)
   let saveTimer = null;
   function update(patch, immediate){
     if (!me) return;
@@ -1922,7 +1910,7 @@
   $('doneBtn').onclick = () => {
     saveDrawing();
     const e = entry();
-    if (!e.emotions.length && !e.story.trim() && !e.drawing && !e.thanks.trim() && !e.kind.trim() && !(e.tomorrow||'').trim()) {
+    if (!e.emotions.length && !e.story.trim() && !e.drawing && !e.thanks.trim() && !e.kind.trim()) {
       toast(t('needSomething'));
       return;
     }
@@ -2356,7 +2344,7 @@
           <span class="card-date">${shortDate(k)}</span></div>
         ${tags ? `<div class="tags">${tags}</div>` : ''}
         ${e.drawing && e.mode !== 'text' ? `<img class="thumb" src="${e.drawing}" alt="${k} ${t('drawingAlt')}">` : ''}
-        ${line(dayize(t('cardStory'), k), e.story)}${line(t('cardThanks'), e.thanks)}${line(t('cardTrace'), e.trace)}${line(t('cardKind'), e.kind)}${line(t('cardTomorrow'), e.tomorrow)}
+        ${line(dayize(t('cardStory'), k), e.story)}${line(t('cardThanks'), e.thanks)}${line(t('cardTrace'), e.trace)}${line(t('cardKind'), e.kind)}
         <span class="open">${selecting ? t(picked.has(k) ? 'toPrint' : 'tapPick') : t('openEdit')}</span>
       </button>`;
     }).join('');
@@ -2432,8 +2420,7 @@
       <div class="pp-mood"><b>${t('ppMood')}</b><div class="pp-chips">${chips}</div></div>
       ${e.mode === 'text' ? '' : `<div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>`}
       <div class="pp-box pp-main"><div class="pp-lines"></div><div class="pp-next" hidden>${t('ppNext')}</div></div>
-      ${(two => two.length ? `<div class="pp-two">${two.map(smallHtml).join('')}</div>` : '')(smalls.filter(x => !/wide/.test(x.cls)))}
-      ${smalls.filter(x => /wide/.test(x.cls)).map(smallHtml).join('')}
+      ${(two => two.length ? `<div class="pp-two">${two.map(smallHtml).join('')}</div>` : '')(smalls)}
       <div class="pp-foot">
         <div class="pp-quote"><span>✦ ${t('pp4')} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
         ${e.done ? `<div class="p-stamp">${stampHtml()}</div>` : ''}
@@ -2463,7 +2450,7 @@
     const box = measureEl;
     box.innerHTML = '';
     const story = (e.story || '').trim();
-    let smalls = [[t('cardThanks'), e.thanks, 'pink'], [t('cardKind'), e.kind, 'blue'], [t('cardTomorrow'), e.tomorrow, 'green wide']]
+    let smalls = [[t('cardThanks'), e.thanks, 'pink'], [t('cardKind'), e.kind, 'blue']]
       .filter(x => (x[1] || '').trim()).map(x => ({label:x[0], text:x[1].trim(), cls:x[2]}));
     const pages = [];
     const addPage = html => { const tmp = document.createElement('div'); tmp.innerHTML = html; const pg = tmp.firstElementChild; box.appendChild(pg); pages.push(pg); return pg; };
@@ -2529,7 +2516,7 @@
   // 재기 전에 글꼴을 다 받아 둠 (글꼴이 늦게 오면 재는 값이 달라짐)
   function prepareFonts(keys){
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
-    const sample = keys.map(k => { const e = db[k] || {}; return [e.story, e.thanks, e.kind, e.tomorrow].join(''); }).join('').slice(0, 30000) + '가나다ABC123';
+    const sample = keys.map(k => { const e = db[k] || {}; return [e.story, e.thanks, e.kind].join(''); }).join('').slice(0, 30000) + '가나다ABC123';
     return Promise.all(['13pt "KyoboHandwriting2025lyb"', '13pt "Poor Story"', '13pt "Cafe24Ssurround"', '13pt "Gaegu"', '13pt "Gowun Dodum"', '600 13pt "Pretendard Variable"', '13pt "Pretendard Variable"']
       .map(f => document.fonts.load(f, sample).catch(() => {}))).then(() => document.fonts.ready);
   }
