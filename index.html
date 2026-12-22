@@ -767,15 +767,18 @@
   const STORE_KEY = 'maeumDiary.v1';
   // 비슷한 마음끼리 묶음. 따뜻한 마음은 살구 분홍, 차분·슬픔·화남·걱정은 그레이블루. 이름은 저장된 일기와 맞아야 하니 기존 이름은 그대로 둔다.
   const EMOTION_GROUPS = [
-    {bg:'#fde3da', fg:'#9a4b3d', on:'#e08a74', ring:'#8a3a2a', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다','설렜다','좋다']},
+    {bg:'#fde3da', fg:'#9a4b3d', on:'#e08a74', ring:'#8a3a2a', list:['기뻤다','행복했다','즐거웠다','신났다','재미있다','웃겼다']},
+    {bg:'#fde3da', fg:'#9a4b3d', on:'#e08a74', ring:'#8a3a2a', list:['설렜다','기대됐다','신기했다','궁금했다','반가웠다','좋다']},
     {bg:'#fde3da', fg:'#9a4b3d', on:'#e08a74', ring:'#8a3a2a', list:['뿌듯했다','자랑스러웠다','만족했다','감동했다','고마웠다','든든했다']},
-    {bg:'#fde3da', fg:'#9a4b3d', on:'#e08a74', ring:'#8a3a2a', list:['편안했다','홀가분했다','후련했다','궁금했다']},
-    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','불행했다']},
-    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['화났다','짜증났다','분했다','미웠다','괘씸했다','싫다']},
-    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['무서웠다','걱정됐다','긴장됐다','당황했다','부끄러웠다','불편했다']},
-    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
+    {bg:'#fde3da', fg:'#9a4b3d', on:'#e08a74', ring:'#8a3a2a', list:['편안했다','홀가분했다','후련했다','따뜻했다','용기 났다','다행이었다']},
+    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['슬펐다','속상했다','서운했다','외로웠다','그리웠다','싫다']},
+    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['화났다','짜증났다','무서웠다','걱정됐다','긴장됐다','당황했다']},
+    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['부끄러웠다','불편했다','미안했다','후회했다','심심했다','지루했다']},
+    // 칩에서 뺀 마음 (감정이 아닌 몸 상태·무거운 표현). 예전 일기에 남아 있으면 색·인쇄·백업은 그대로 되게 숨겨 둠
+    {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', hidden:true, list:['불행했다','괘씸했다','분했다','미웠다','지쳤다','졸렸다']},
   ];
-  const EMOTIONS = EMOTION_GROUPS.flatMap(g => g.list);
+  const EMOTIONS = EMOTION_GROUPS.filter(g => !g.hidden).flatMap(g => g.list);   // 칩으로 보이는 마음 (분홍 24 + 파랑 18)
+  const ALL_EMOTIONS = EMOTION_GROUPS.flatMap(g => g.list);
   // 처음엔 대표 감정 12개만 (따뜻한 마음 6 + 차분·속상한 마음 6 → 넓은 화면에서 분홍 한 줄, 파랑 한 줄), '더 보기'로 전부
   const MAIN_EMOTIONS = ['기뻤다','신났다','재미있다','뿌듯했다','고마웠다','편안했다','슬펐다','속상했다','화났다','무서웠다','걱정됐다','미안했다'];
   const emoGroup = n => EMOTION_GROUPS.find(g => g.list.includes(n)) || EMOTION_GROUPS[0];
@@ -811,7 +814,7 @@
     {id:'sun', name:'맑음', wc:'#f2a33a', svg:
       `<path d="${rays(24,24,15.5,20,8)}" stroke="#f2a33a" stroke-width="2.8"/>
        <circle cx="24" cy="24" r="12" fill="#ffe27a"/>${face(24, 23.5)}`},
-    {id:'partly', name:'구름조금', wc:'#f2a33a', svg:
+    {id:'partly', name:'구름', wc:'#f2a33a', svg:
       `<path d="${rays(20,21,14,18,8)}" stroke="#f2a33a" stroke-width="2.6"/>
        <g transform="translate(19.5 17) scale(.62)"><path d="${CLOUD}" fill="#f4f7fd" stroke-width="3.4"/></g>
        <circle cx="20" cy="21" r="11" fill="#ffe27a"/>${face(20, 20.5)}`},
@@ -1095,6 +1098,7 @@
     '즐거웠다':'joyful','자랑스러웠다':'proud of myself','감동했다':'touched','든든했다':'safe and strong','궁금했다':'curious',
     '외로웠다':'lonely','그리웠다':'missed someone','화났다':'angry','짜증났다':'grumpy','걱정됐다':'worried','긴장됐다':'nervous',
     '당황했다':'flustered','부끄러웠다':'shy','심심했다':'had nothing to do','졸렸다':'sleepy',
+    '신기했다':'amazed','따뜻했다':'warm inside','반가웠다':'glad to see','기대됐다':'looking forward','용기 났다':'brave','다행이었다':'glad it was okay',
   };
   const emoLabel = n => L === 'en' ? (EMO_EN[n] || n) : n;
   const WEATHER_EN = {sun:'Sunny', partly:'Few clouds', cloud:'Cloudy', rain:'Rainy', snow:'Snowy'};
@@ -1442,7 +1446,7 @@
       chipEls[n].appendChild(s);
     });
     const picked = entry().emotions;
-    if (picked.some(n => !MAIN_EMOTIONS.includes(n) && !recent.includes(n))) chipsOpen = true;
+    if (picked.some(n => chipEls[n] && !MAIN_EMOTIONS.includes(n) && !recent.includes(n))) chipsOpen = true;
     if (chipsOpen) EMOTIONS.forEach(n => chipBox.appendChild(chipEls[n]));
     else {
       MAIN_EMOTIONS.forEach(n => chipBox.appendChild(chipEls[n]));
@@ -1730,7 +1734,7 @@
   const hft = k => HF_TXT[L][k];
   // 문장 안에서 자연스럽게 (현재형 마음 단어는 과거형으로, 영어는 형용사로)
   const FEEL_KO = {'좋다':'좋았다','싫다':'싫었다','재미있다':'재미있었다'};
-  const FEEL_EN = {'재미있다':'amused','웃겼다':'giggly','심심했다':'bored','그리웠다':'like I missed someone'};
+  const FEEL_EN = {'재미있다':'amused','웃겼다':'giggly','심심했다':'bored','그리웠다':'like I missed someone','반가웠다':'glad to see someone'};
   let hf = {date:null, topic:'', what:'', feels:null, thought:''};
   const hfTopic = () => HF_TOPICS.find(x => x.id === hf.topic) || HF_BASE;
   const hfPicked = () => hf.feels || entry().emotions.filter(f => chipEls[f]);
@@ -2201,7 +2205,7 @@
       if (e.drawing && !(typeof e.drawing === 'string' && /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(e.drawing))) return null;
       es.push({kid:e.kid, date:e.date,
         weather: WEATHERS.some(w => w.id === e.weather) ? e.weather : '',
-        emotions: (e.emotions || []).filter(f => EMOTIONS.includes(f)),
+        emotions: (e.emotions || []).filter(f => ALL_EMOTIONS.includes(f)),
         story: str(e.story), thanks: str(e.thanks), kind: str(e.kind), tomorrow: str(e.tomorrow), trace: str(e.trace),
         done: !!e.done, updatedAt: +e.updatedAt || 0, drawingData: e.drawing || ''});
       if (e.doneAt) es[es.length - 1].doneAt = +e.doneAt || 0;
@@ -2359,7 +2363,7 @@
   }
   const smallHtml = x => `<div class="pp-box pp-small ${x.cls}"><b>${x.label}</b><div class="pp-txt"></div></div>`;
   function firstPageHtml(k, e, smalls){
-    const picked = EMOTIONS.filter(f => e.emotions.includes(f));
+    const picked = ALL_EMOTIONS.filter(f => e.emotions.includes(f));
     const chips = picked.length
       ? picked.map(f => `<span class="pchip" style="background:${emoGroup(f).on};color:#fff">${emoLabel(f)}</span>`).join('')
       : `<span class="pp-none">${t('ppNoMood')}</span>`;
