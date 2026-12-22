@@ -512,6 +512,7 @@
     .round-btn{width:42px;height:42px}
     .round-btn svg{width:22px;height:22px}
     .wbtn svg{width:38px;height:38px}
+    .weather-label{display:none}   /* 날씨 6칸이 한 줄에 넉넉하게 */
     .wname{font-size:11.5px;line-height:1.1;text-align:center;letter-spacing:-.04em}
     .wbtn{height:auto;min-height:72px;padding-bottom:4px}
     .brand{font-size:clamp(15px,4.1vw,23px)}
@@ -845,10 +846,12 @@
        <circle cx="16" cy="17.4" r=".55" fill="#fff" stroke="none"/><circle cx="24" cy="17.4" r=".55" fill="#fff" stroke="none"/>
        <circle cx="19.7" cy="22" r="1.7" fill="#fff" stroke-width="1.6"/>
        <path d="M37.5 19q1-6 7-6.5q.3 6.300-7 6.500zM37.500 19l-2 2.500" fill="#a9d99b" stroke-width="1.6"/>`},
-    {id:'rain', name:'비', wc:'#5c9be0', svg:
-      `<path d="M24 6C30 14 37 21 37 30A13 13 0 0 1 11 30C11 21 18 14 24 6Z" fill="#cfe1f7"/>
-       <path d="M17.5 24.5q1.5-4 4-6.5" stroke="#fff" stroke-width="2"/>${face(24, 30)}
-       ${drop(7.5, 13)}${drop(41, 17)}${drop(6.5, 36)}`},
+    {id:'rain', name:'비', wc:'#5c9be0', svg:   // 우산 쓴 빗방울
+      `<path d="M35.5 18V33.5a2.9 2.9 0 0 0 5.6 .8" stroke-width="2.4"/>
+       <path d="M24 15C28.500 21 33.500 26 33.500 34A9.500 9.500 0 0 1 14.500 34C14.500 26 19.500 21 24 15Z" fill="#cfe1f7"/>${face(24, 33.5)}
+       <path d="M6 21C7 11 15 5.500 24 5.500S41 11 42 21q-3.500-3.500-7 0q-5.500-4-11 0q-5.500-4-11 0q-3.500-3.500-7 0Z" fill="#f6a58f"/>
+       <path d="M24 5.500V2.800M24 5.500Q15 11 13 21M24 5.500Q33 11 35 21" stroke-width="1.8"/>
+       ${drop(6.5, 31)}${drop(9.5, 42)}${drop(43.5, 43)}`},
     {id:'snow', name:'눈', wc:'#7fb0de', svg:
       `<circle cx="24" cy="35.5" r="10.5" fill="#f6f9fe"/>
        <circle cx="24" cy="17.5" r="8.5" fill="#f6f9fe"/>${face(24, 16.5)}
@@ -856,6 +859,12 @@
        <path d="M29 27l1.6 5.2" stroke="#f28b8b" stroke-width="3"/>
        <circle cx="24" cy="34" r="1.3" fill="${INK}" stroke="none"/><circle cx="24" cy="39.5" r="1.3" fill="${INK}" stroke="none"/>
        ${flake(7, 10, 3.6)}${flake(41.5, 12, 3.6)}${flake(6.5, 32, 3)}`},
+    {id:'rainbow', name:'무지개', wc:'#e79a6c', svg:
+      `<path d="M4 37A20 20 0 0 1 44 37H34.500A10.500 10.500 0 0 0 13.500 37Z" fill="#fff"/>
+       <path d="M6.500 36.500A17.500 17.500 0 0 1 41.500 36.500" stroke="#f49a94" stroke-width="3.4" stroke-linecap="butt"/>
+       <path d="M9.700 36.500A14.300 14.300 0 0 1 38.300 36.500" stroke="#ffdb6e" stroke-width="3.2" stroke-linecap="butt"/>
+       <path d="M12.500 36.500A11.500 11.500 0 0 1 35.500 36.500" stroke="#8ec2f0" stroke-width="2.6" stroke-linecap="butt"/>
+       <g transform="translate(5.400 17) scale(.76)"><path d="${CLOUD}" fill="#fff" stroke-width="2.9"/></g>${face(24, 37)}`},
   ];
   // 예전 '구름 조금(partly)'은 '구름'에 합침. 저장된 일기는 고치지 않고 보일 때만 '구름'으로
   const weatherId = id => id === 'partly' ? 'cloud' : id;
@@ -1129,7 +1138,7 @@
     '신기했다':'amazed','따뜻했다':'warm inside','반가웠다':'glad to see','기대됐다':'looking forward','용기 났다':'brave','다행이었다':'glad it was okay',
   };
   const emoLabel = n => L === 'en' ? (EMO_EN[n] || n) : n;
-  const WEATHER_EN = {sun:'Sunny', cloud:'Cloudy', wind:'Windy', rain:'Rainy', snow:'Snowy'};
+  const WEATHER_EN = {sun:'Sunny', cloud:'Cloudy', wind:'Windy', rain:'Rainy', snow:'Snowy', rainbow:'Rainbow'};
   const weatherName = w => L === 'en' ? WEATHER_EN[w.id] : w.name;
 
   // 오늘의 긍정확언 30개 (날짜마다 바뀜)
