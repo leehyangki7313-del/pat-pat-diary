@@ -222,7 +222,9 @@
   .sizes{display:flex;gap:4px;background:#f7f1e8;border-radius:999px;padding:4px}
   .size{min-width:64px;height:58px;border-radius:999px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:14px;color:var(--ink-soft)}
   .size b{font-weight:normal;line-height:1;font-size:15px}
-  .kind-hints{margin:0 0 10px}
+  .kind-hints{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 12px}
+  .kind-hints .hint{width:100%;min-width:0;text-align:center;border:1.5px solid #f3cdd6;background:#fff7f8;border-radius:14px;padding:8px 10px;line-height:1.3;word-break:keep-all}
+  .kind-hints .chip-more{margin-top:2px}
   .size i{display:block;border-radius:50%;background:var(--ink)}
   .size.on{background:#fff;box-shadow:0 2px 0 #e6d6c3;color:var(--ink)}
   .tool{
@@ -700,8 +702,8 @@
     <section class="sec">
       <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
         <span data-i18n="q5">수고한 나를 토닥토닥</span></p>
-      <div class="hints kind-hints" id="hints"><span data-i18n="hintsLabel">나에게 해 주는 말 →</span></div>
-      <div class="sub-box blue"><textarea class="lined short" id="kind" rows="2" data-i18n-ph="kindPh" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
+      <div class="kind-hints" id="hints"></div>
+      <div class="sub-box blue"><textarea class="lined one" id="kind" rows="1" data-i18n-ph="kindPh" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
     </section>
 
     <!-- 6. 내일 -->
@@ -1632,7 +1634,7 @@
   });
   function addMoreToggle(box){
     const moreBtn = document.createElement('button');
-    moreBtn.className = 'hint more-btn'; moreBtn.textContent = t('more');
+    moreBtn.className = 'chip-more'; moreBtn.textContent = t('more');
     moreBtn.onclick = () => {
       const open = !moreBtn.classList.contains('open');
       moreBtn.classList.toggle('open', open);
