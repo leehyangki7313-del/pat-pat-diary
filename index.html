@@ -703,7 +703,8 @@
       <button class="print-btn" id="exportBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span data-i18n="exportBtn">일기 내보내기</span></button>
       <button class="print-btn" id="importBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 19h16"/></svg><span data-i18n="importBtn">일기 불러오기</span></button>
       <p class="last-backup" id="lastBackup"></p>
-      <p data-i18n="backupNote">모든 친구의 일기와 그림을 파일 하나로 저장하거나 다시 불러와요.</p>
+      <p data-i18n="autoSaved">일기는 이 기기에 자동으로 저장돼요.</p>
+      <p id="backupNote" data-i18n="backupNote">모든 친구의 일기와 그림을 파일 하나로 저장하거나 다시 불러와요.</p>
       <input type="file" id="importFile" accept=".json,application/json" hidden>
     </div>
   </div>
@@ -1229,11 +1230,11 @@
       albumSummary:(k, d, n) => `지금까지 ${k}일 일기를 썼어요. 칭찬 도장 ${d}개!` + (n ? ` 지금 ${n}일 연속이에요.` : ''),
       oftenFelt:'자주 고른 마음', times:(f, c) => `${f} ${c}번`,
       empty:'아직 쓴 일기가 없어요.<br>오늘의 마음부터 골라 볼까요?',
-      cardStory:'기억하고 싶은 순간', cardThanks:'오늘 감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나에게 하는 말', drawingAlt:'그림',
+      cardStory:'기억하고 싶은 순간', cardThanks:'감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나를 칭찬해요, 토닥토닥', drawingAlt:'그림',
       toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
       pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
       ppWho:name => `${name}의 일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
-      pp4:'오늘의 긍정확언', ppMoment:'오늘의 기억', ppThanks:'감사한 일', ppKind:'나에게 한마디',   // 인쇄·미리보기는 쓰기용 소제목 대신 짧은 명사형 라벨
+      pp4:'오늘의 긍정확언', ppMoment:'오늘의 기억', ppThanks:'감사한 일', ppKind:'나를 칭찬해요, 토닥토닥',   // 감사·칭찬 칸 이름은 지난 일기 카드(cardThanks·cardKind)와 같게
       ppCont:'이어서', ppNext:'다음 장에 이어져요 →', ppPage:(a, b) => `${a}/${b}쪽`,
       saveFail:'저장하지 못했어요. 잠시 뒤 다시 해 볼게요.', saveFailToast:'일기를 저장하지 못했어요!',
       storeFail:'이 브라우저에서는 일기를 저장할 수 없어요. 다른 브라우저로 열어 주세요.', loadFail:'일기를 불러오지 못했어요. 다시 눌러 주세요.',
@@ -1249,7 +1250,8 @@
       kidDeleted:name => `${name} 일기장을 지웠어요.`, deleteFail:'지우지 못했어요. 다시 해 주세요.',
       deleteDay:'오늘 일기 지우기', deleteDayQ:k => `${dayName(k)} 일기를 지울까요?`, deleteDayText:'그림, 글, 고른 마음이 모두 지워져요. 지운 뒤 잠깐 동안만 되돌릴 수 있어요.', deleteDayOk:'지우기', dayDeleted:k => `${dayName(k)} 일기를 지웠어요.`,
       undoDelete:'되돌리기', dayRestored:'일기를 되살렸어요.', undoFail:'되살리지 못했어요. 다시 눌러 주세요.', undoOverQ:'그날 새로 쓴 일기가 있어요', undoOverText:'새로 쓴 것을 지우고 아까 지운 일기로 바꿀까요?', undoOverOk:'바꾸기',
-      lastBackup:n => n == null ? '마지막 저장: 아직 없어요' : n < 1 ? '마지막 저장: 오늘' : `마지막 저장: ${n}일 전`,
+      lastBackup:n => n == null ? '마지막 백업 파일: 아직 없어요' : n < 1 ? '마지막 백업 파일: 오늘' : `마지막 백업 파일: ${n}일 전`,
+      autoSaved:'일기는 이 기기에 자동으로 저장돼요.', downloaded:'백업 파일을 내려받았어요. 파일이 저장됐는지 확인해 주세요.',
       backupTip:n => n == null ? '일기가 많이 모였어요! 파일로 한 번 저장해 두면 더 안심이에요.' : `파일로 저장한 지 ${n}일이 지났어요. 한 번 더 저장해 둘까요?`, tipLater:'나중에', tipOk:'알겠어요',
       installTip:'홈 화면에 추가하면 일기가 더 안전해요.', installTipIos:'홈 화면에 추가하면 일기가 더 안전해요. (공유 버튼 → 홈 화면에 추가)', installMove:'이미 쓴 일기는 먼저 내보내기로 저장하고, 홈 화면 앱에서 불러와 주세요.',
       shareReadyQ:'파일이 준비됐어요', shareReadyText:'아래 버튼을 눌러 파일로 저장해 주세요.', shareReadyOk:'저장하기',
@@ -1292,11 +1294,11 @@
       albumSummary:(k, d, n) => `You wrote ${k} diar${k === 1 ? 'y' : 'ies'} and got ${d} stamp${d === 1 ? '' : 's'}!` + (n ? ` ${n} days in a row now.` : ''),
       oftenFelt:'Feelings I picked most', times:(f, c) => `${f} ×${c}`,
       empty:"No diaries yet.<br>Let's start by picking today's feelings!",
-      cardStory:'A moment to remember', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'Kind words to me', drawingAlt:'drawing',
+      cardStory:'A moment to remember', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'A gentle pat for myself', drawingAlt:'drawing',
       toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
       pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
       ppWho:name => `${name}'s diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
-      pp4:"Today's affirmation", ppMoment:'Today\'s memory', ppThanks:'Thankful for', ppKind:'A word to myself',
+      pp4:"Today's affirmation", ppMoment:'Today\'s memory', ppThanks:'Thankful for', ppKind:'A gentle pat for myself',
       ppCont:'continued', ppNext:'Continued on the next page →', ppPage:(a, b) => `Page ${a}/${b}`,
       saveFail:"Couldn't save. I'll try again soon.", saveFailToast:"Couldn't save your diary!",
       storeFail:"This browser can't save diaries. Please open it in another browser.", loadFail:"Couldn't open the diary. Please tap again.",
@@ -1312,7 +1314,8 @@
       kidDeleted:name => `Deleted ${name}'s diary book.`, deleteFail:"Couldn't delete. Please try again.",
       deleteDay:"Delete today's diary", deleteDayQ:k => `Delete the diary for ${dayName(k)}?`, deleteDayText:'The drawing, writing and feelings will all be deleted. You can undo it only for a few seconds.', deleteDayOk:'Delete', dayDeleted:k => `Deleted ${dayName(k)}.`,
       undoDelete:'Undo', dayRestored:'Your diary is back.', undoFail:"Couldn't bring it back. Please tap again.", undoOverQ:'You wrote something new that day', undoOverText:'Remove the new writing and bring back the deleted diary?', undoOverOk:'Bring back',
-      lastBackup:n => n == null ? 'Last saved: not yet' : n < 1 ? 'Last saved: today' : `Last saved: ${n} day${n === 1 ? '' : 's'} ago`,
+      lastBackup:n => n == null ? 'Last backup file: not yet' : n < 1 ? 'Last backup file: today' : `Last backup file: ${n} day${n === 1 ? '' : 's'} ago`,
+      autoSaved:'Diaries are saved on this device automatically.', downloaded:'Your backup file was downloaded. Please check that the file was saved.',
       backupTip:n => n == null ? 'You have lots of diaries now! Saving them to a file keeps them safe.' : `It has been ${n} days since you saved a file. Save again?`, tipLater:'Later', tipOk:'Got it',
       installTip:'Add this app to your home screen to keep your diaries safer.', installTipIos:'Add this app to your home screen to keep your diaries safer. (Share button → Add to Home Screen)', installMove:'First save the diaries you already wrote to a file, then load them in the home screen app.',
       shareReadyQ:'Your file is ready', shareReadyText:'Tap the button below to save it.', shareReadyOk:'Save file',
@@ -1434,11 +1437,11 @@
   const curSaveText = () => saveFailed && unsaved.has(cur) ? I18N[L].saveFail : '';
 
   let toastTimer;
-  function toast(msg){
+  function toast(msg, ms){
     let t = document.querySelector('.toast');
     if (!t){ t = document.createElement('div'); t.className='toast'; document.body.appendChild(t); }
     t.textContent = msg;
-    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.remove(), 2200);
+    clearTimeout(toastTimer); toastTimer = setTimeout(()=>t.remove(), ms || 2200);
   }
 
   // 확인 창 (브라우저 기본 confirm 대신 아이 눈높이 창)
@@ -2392,7 +2395,11 @@
   const BACKUP_KEY = 'maeumDiary.lastBackup', NUDGE_KEY = 'maeumDiary.backupNudged', INSTALL_KEY = 'maeumDiary.installTip', BACKUP_DAYS = 14;
   const daysSince = k => Math.round((fromKey(todayKey()) - fromKey(k)) / 864e5);
   const lastBackupKey = () => { const k = localStorage.getItem(BACKUP_KEY); return k && DATE_RE.test(k) ? k : null; };
-  function renderLastBackup(){ const k = lastBackupKey(); $('lastBackup').textContent = t('lastBackup', k ? daysSince(k) : null); }
+  function renderLastBackup(){
+    const k = lastBackupKey(); $('lastBackup').textContent = t('lastBackup', k ? daysSince(k) : null);
+    ['exportBtn','lastBackup','backupNote'].forEach(id => $(id).classList.toggle('hidden', !profiles.length));   // 친구가 없으면 내보낼 일기도 없음 (불러오기는 그대로)
+    if (!profiles.length && tip && tip.kind === 'backup') tip = null;
+  }
   let tip = null;   // {kind, n}
   function renderTip(){
     const c = $('tipCard'); c.classList.toggle('hidden', !tip); c.innerHTML = '';
@@ -2574,16 +2581,17 @@
         }
       }
       const name = `${t('backupFile')}-${todayKey()}.json`, blob = new Blob([JSON.stringify(out)], {type:'application/json'});
-      const saved = () => {
+      // 내려받기는 취소했는지 알 수 없어, BACKUP_KEY는 '내려받기를 시작한 날'로만 적고 파일을 확인해 달라고 알림
+      const saved = started => {
         localStorage.setItem(BACKUP_KEY, todayKey());
         if (tip && tip.kind === 'backup') tip = null;
         renderLastBackup(); renderTip();
-        toast(t('exported', out.profiles.length, out.entries.length));
+        if (started) toast(t('downloaded'), 4500); else toast(t('exported', out.profiles.length, out.entries.length));
       };
       // 아이폰·아이패드는 a.download가 안 될 수 있어 공유 시트('파일에 저장')로
       const files = IS_IOS && window.File ? [new File([blob], name, {type: blob.type})] : null;
       if (files && navigator.canShare && navigator.canShare({files})) {
-        const share = again => navigator.share({files}).then(saved, e => {
+        const share = again => navigator.share({files}).then(() => saved(false), e => {
           if (e && e.name === 'AbortError') return;   // 그만두기를 누름
           if (again && e && e.name === 'NotAllowedError') { askConfirm(t('shareReadyQ'), t('shareReadyText'), t('shareReadyOk'), () => share(false)); return; }   // 파일 만드는 사이 시간이 지나 한 번 더 눌러야 할 때
           console.warn(e); download();
@@ -2596,7 +2604,7 @@
         a.download = name;
         document.body.appendChild(a); a.click();
         setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-        saved();
+        saved(true);
       }
     } catch(e) { console.warn(e); toast(t('exportFail')); }
   };
@@ -2716,7 +2724,7 @@
     const w = WEATHERS.find(x => x.id === weatherId(e.weather));
     const tags = e.emotions.map(f => `<i style="background:${emoGroup(f).bg};color:${emoGroup(f).fg}">${emoLabel(f)}</i>`).join('');
     const line = (label, v) => v && v.trim() ? `<p class="txt"><span>${label}</span><em class="tx">${escapeHtml(v.trim()).replace(/\n/g,'<br>')}</em></p>` : '';
-    const txt = line(dayize(t('cardStory'), k), e.story) + line(t('cardThanks'), e.thanks) + line(t('cardTrace'), e.trace) + line(t('cardKind'), e.kind);
+    const txt = line(dayize(t('cardStory'), k), e.story) + line(dayize(t('cardThanks'), k), e.thanks) + line(t('cardTrace'), e.trace) + line(t('cardKind'), e.kind);
     const on = picked.has(k), open = albumOpen.has(k);
     return `<div class="card${on ? ' picked' : ''}" data-k="${k}">
         ${selecting ? `<span class="check" aria-hidden="true"></span>` : ''}
@@ -2834,7 +2842,7 @@
       <div class="pp-box pp-main"><b>${dayize(t('ppMoment'), k)}</b><div class="pp-lines"></div><div class="pp-next" hidden>${t('ppNext')}</div></div>
       ${(two => two.length ? `<div class="pp-two">${two.map(smallHtml).join('')}</div>` : '')(smalls)}
       <div class="pp-foot">
-        <div class="pp-quote"><span>✦ ${t('pp4')} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
+        <div class="pp-quote"><span>✦ ${dayize(t('pp4'), k)} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
         ${e.done ? `<div class="p-stamp">${stampHtml()}</div>` : ''}
       </div>
     </section>`;
@@ -2862,7 +2870,7 @@
     const box = measureEl;
     box.innerHTML = '';
     const story = (e.story || '').trim();
-    let smalls = [[t('ppThanks'), e.thanks, 'pink'], [t('ppKind'), e.kind, 'blue']]
+    let smalls = [[dayize(t('ppThanks'), k), e.thanks, 'pink'], [t('ppKind'), e.kind, 'blue']]
       .filter(x => (x[1] || '').trim()).map(x => ({label:x[0], text:x[1].trim(), cls:x[2]}));
     const pages = [];
     const addPage = html => { const tmp = document.createElement('div'); tmp.innerHTML = html; const pg = tmp.firstElementChild; box.appendChild(pg); pages.push(pg); return pg; };
