@@ -294,11 +294,12 @@
   .font-opt.kyobo b,.font-opt.poor b,.font-opt.round b{font-weight:400}
   .font-btn{flex:none;border:1.5px solid #e3d6c6;background:#fff;color:#5d4a38;border-radius:999px;padding:4px 12px;min-height:40px;font-family:var(--body);font-size:15px;font-weight:600;-webkit-text-stroke:0;margin-right:6px}
   .font-btn[aria-expanded=true]{background:#fde2cf;border-color:#e9a57f;color:#a24f30}
-  .font-pop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
-  .font-opt{border:2px solid #e8dccb;background:#fffdf8;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4a4560;min-width:0}
-  .font-opt b{font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap}
-  .font-opt span{font-size:13px;color:#7a6d60;font-family:var(--body);white-space:nowrap}
-  .font-opt.hand b{font-size:27px;font-weight:700}
+  .font-pop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px}
+  @media (min-width:700px){.font-pop{grid-template-columns:repeat(6,minmax(0,1fr))}}   /* 넓은 화면은 한 줄 */
+  .font-opt{border:1.5px solid #e8dccb;background:#fffdf8;border-radius:11px;padding:4px;min-height:46px;justify-content:center;display:flex;flex-direction:column;align-items:center;gap:0;color:#4a4560;min-width:0}
+  .font-opt b{font-size:16px;font-weight:600;line-height:1.2;white-space:nowrap}
+  .font-opt span{font-size:12px;line-height:1.3;color:#7a6d60;font-family:var(--body);white-space:nowrap}
+  .font-opt.hand b{font-size:19px;line-height:1;font-weight:700}
   .font-opt.on{border-color:var(--accent);background:#fff4ee;box-shadow:0 2px 0 #f3c9b8}
   .font-opt.on span{color:#a24f30;font-weight:700}
   .q-btns .tool{font-family:var(--body);-webkit-text-stroke:0}
@@ -1892,7 +1893,7 @@
     const f = diaryFont();
     document.documentElement.style.setProperty('--diary', f.css);
     DIARY_FONTS.forEach(x => document.documentElement.classList.toggle('df-' + x.id, x === f));
-    $('fontBtn').textContent = (L === 'en' ? 'Font' : '가') + (fontOpen ? ' ▴' : ' ▾');
+    $('fontBtn').textContent = (L === 'en' ? 'Choose font' : '글씨체 고르기') + (fontOpen ? ' ▴' : ' ▾');
     $('fontBtn').setAttribute('aria-expanded', fontOpen);
     $('fontBtn').setAttribute('aria-label', L === 'en' ? 'Choose a font' : '글씨체 고르기');
     const pop = $('fontPop'); pop.classList.toggle('hidden', !fontOpen); pop.innerHTML = '';
