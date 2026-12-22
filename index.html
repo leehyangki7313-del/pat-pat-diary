@@ -341,6 +341,7 @@
   .done-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #4a8f73}
   .done-btn.again{background:#9fb8e6;box-shadow:0 4px 0 #7c93c2}
   .done-btn.ok{background:#eaf4e6;color:#3f7a3c;box-shadow:0 4px 0 #c3dcbc}
+  .save-state:empty{display:none}   /* 저장은 조용히. 저장하지 못했을 때만 알림 */
   .save-state{margin-top:12px;font-size:15px;color:var(--ink-soft);min-height:20px}
 
   .stamp{
@@ -502,7 +503,6 @@
   .hf-tip{margin:8px 0 0;font-size:14px;color:#7a6d60;text-align:center}
   .hints .more-btn{border-style:solid;background:#fff;color:var(--ink-soft)}
   .cal-streak{text-align:center;font-size:16px;color:#a8742a;margin:0 0 8px}
-  .save-state.ok{color:#4f8a3e}
   .date-sub{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:6px}
 
   .d-short{display:none}
@@ -1163,7 +1163,7 @@
       albumDefault:'지난 일기 모아보기', selMode:'여러 날 골라서 종이로 뽑기', period:'기간', rangePick:'이 기간 고르기',
       selAll:'모두 고르기', selNone:'모두 빼기', selCancel:'그만하기', printSel:'인쇄하기',
       selTip:'일기 카드를 눌러서 하나씩 고르거나 뺄 수도 있어요.',
-      saving:'저장하는 중…', saved:'저장됐어요 ✓', full:'저장 공간이 꽉 찼어요. 오래된 그림을 지워 주세요.', fullToast:'저장 공간이 부족해요!',
+      full:'저장 공간이 꽉 찼어요. 오래된 그림을 지워 주세요.', fullToast:'저장 공간이 부족해요!',
       no:'아니요', streak:n => `★ 연속 ${n}일째 도장!`,
       todayNote:'오늘의 일기 · 눌러서 달력 보기', pastNote:'지난 일기 · 눌러서 달력 보기', last:'지난번',
       picked:l => `고른 마음: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'모두 취소',
@@ -1219,7 +1219,7 @@
       albumDefault:'My Diaries', selMode:'Pick days to print', period:'Dates', rangePick:'Pick these days',
       selAll:'Select all', selNone:'Clear', selCancel:'Cancel', printSel:'Print',
       selTip:'You can also tap a diary card to pick it or take it out.',
-      saving:'Saving…', saved:'Saved ✓', full:'Storage is full. Please delete some old drawings.', fullToast:'Not enough storage!',
+      full:'Storage is full. Please delete some old drawings.', fullToast:'Not enough storage!',
       no:'No', streak:n => `★ ${n}-day stamp streak!`,
       todayNote:"Today's diary · tap for calendar", pastNote:'Past diary · tap for calendar', last:'last time',
       picked:l => `My feelings: <strong style="color:var(--ink)">${l}</strong>`, clearChips:'Clear all',
@@ -1314,7 +1314,7 @@
     if (isEmpty(e)) { delete db[cur]; deletedAt.set(cur, e.updatedAt); if (e.mode) pendingMode.set(pmKey(cur), e.mode); else pendingMode.delete(pmKey(cur)); } else { db[cur] = e; pendingMode.delete(pmKey(cur)); }
     unsaved.add(cur);
     clearTimeout(saveTimer);
-    setSaveState(t('saving'), false);
+    setSaveState('', false);
     if (undone) { renderDone(); renderStreak(); }
     if (immediate) persist(); else saveTimer = setTimeout(persist, 400);
   }
@@ -1336,7 +1336,7 @@
       if (me && me.id === kid && !unsaved.size) {
         saveFailed = false;
         try { localStorage.removeItem(journalKey(kid)); } catch(e){}
-        setSaveState(t('saved'), true);
+        setSaveState('', true);
       }
       renderStreak();
       return true;
@@ -1365,7 +1365,7 @@
     const del = $('deleteDay');
     if (del) { del.classList.toggle('hidden', !me || !db[cur]); del.textContent = dayize(I18N[L].deleteDay); }
   }
-  const curSaveText = () => saveFailed && unsaved.has(cur) ? I18N[L].saveFail : unsaved.has(cur) ? I18N[L].saving : db[cur] ? I18N[L].saved : '';
+  const curSaveText = () => saveFailed && unsaved.has(cur) ? I18N[L].saveFail : '';
 
   let toastTimer;
   function toast(msg){
