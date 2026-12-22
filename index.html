@@ -7,7 +7,7 @@
 <title>마음 그림일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poor+Story&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
@@ -31,9 +31,10 @@
     --stamp:#e2474b;
     --round:22px;
     /* 제목·버튼·날짜: 카페24 써라운드 / 본문·입력·안내: 프리텐다드 / 손글씨(교보)는 도장에만 */
+    --example:'Poor Story', 'Gowun Dodum', sans-serif;
     --hand:'KyoboHandwriting2025lyb', 'Cafe24Ssurround', system-ui, sans-serif;
     --title:'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    --body:'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --body:'Gowun Dodum', 'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0}
@@ -50,7 +51,9 @@
     padding:14px 12px 120px;
   }
   button{font-family:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
-  textarea::placeholder,input::placeholder{font-family:var(--body);font-weight:400;letter-spacing:-.01em}
+  /* 예시 글씨(입력칸 안내·예시 문구 칩)만 Poor Story, 너무 크지 않게 */
+  textarea::placeholder,input::placeholder{font-family:var(--example);font-weight:400;letter-spacing:0;font-size:.9em}
+  .hints .hint:not(.more-btn){font-family:var(--example);font-weight:400;font-size:16.5px;letter-spacing:0}
   /* 글꼴 역할: 제목·날짜·긍정확언 = 고운돋움 굵게 / 본문·칩·안내·버튼·입력칸 = 프리텐다드 */
   .brand,.p-title,.sheet h3.s-title,.album h2,.cal-head h3{font-family:var(--title);letter-spacing:0}
   .brand,.p-title,.sheet h3.s-title,.album h2,.cal-head h3,.date-text,.aff-tx,.card-date,.pp-who,.pp-date{
