@@ -274,6 +274,8 @@
   .moment > *{flex:0 0 100%;min-width:0}
   .moment > .q-row{align-items:center}
   .moment > .mode-tabs{flex:none;margin:0 0 12px}
+  .moment > .pad-clear{flex:none;margin:0 0 12px auto;font-family:var(--body)}   /* 그림칸 오른쪽 위 (글 지우기와 같은 모양) */
+  .text-only .pad-clear{display:none}
   .moment > .q-btns{flex:none;display:flex;align-items:center;margin:14px 0 8px auto}   /* 그림+글: 글칸 바로 위 오른쪽 */
   .text-only .moment > .q-btns{margin:0 0 12px auto}   /* 글만: 고르기 단추와 같은 줄, 좁으면 아랫줄 */
   .q-row .clover{margin-top:0}
@@ -699,6 +701,7 @@
       <div class="mode-tabs" id="modeTabs" role="group" data-i18n-aria="modeAria" aria-label="일기 모양 고르기">
         <button class="mode-tab" data-mode="" aria-pressed="true" data-i18n="modeDraw">그림+글</button><button class="mode-tab" data-mode="text" aria-pressed="false" data-i18n="modeText">글만</button>
       </div>
+      <button class="tool story-clear pad-clear" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">그림 지우기</span></button>
       <div class="draw-sec" id="drawSec">
       <div class="box">
         <div class="draw-wrap">
@@ -714,7 +717,6 @@
           <button class="tool" id="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l6 6" /><path d="M8 20h12" stroke-linecap="round"/></svg><span data-i18n="eraser">지우개</span></button>
           <span class="spacer"></span>
           <button class="tool" id="undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span data-i18n="undo">되돌리기</span></button>
-          <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">그림 지우기</span></button>
         </div>
       </div>
       </div>
