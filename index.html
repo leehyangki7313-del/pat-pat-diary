@@ -1881,14 +1881,14 @@
 
   /* ================= 일기 글씨체 (아이마다 저장) ================= */
   const DIARY_FONTS = [
-    {id:'clean', ko:'깔끔', en:'Clean', css:"'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"},
     {id:'story', ko:'동화', en:'Storybook', css:"'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, sans-serif"},
+    {id:'clean', ko:'깔끔', en:'Clean', css:"'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"},
     {id:'hand', ko:'손글씨', en:'Handwriting', css:"'Gaegu', 'Gowun Dodum', 'Pretendard Variable', system-ui, sans-serif"},
     {id:'kyobo', ko:'또박또박', en:'Neat hand', css:"'KyoboHandwriting2025lyb', 'Gowun Dodum', system-ui, sans-serif"},
     {id:'poor', ko:'말랑', en:'Soft', css:"'Poor Story', 'Gowun Dodum', system-ui, sans-serif"},
     {id:'round', ko:'동글동글', en:'Round', css:"'Cafe24Ssurround', 'Gowun Dodum', system-ui, sans-serif"},
   ];
-  const diaryFont = () => DIARY_FONTS.find(f => me && f.id === me.font) || DIARY_FONTS[1];   // 고르지 않았으면 제목과 같은 '동화'
+  const diaryFont = () => DIARY_FONTS.find(f => me && f.id === me.font) || DIARY_FONTS[0];   // 고르지 않았으면 제목과 같은 '동화'
   let fontOpen = false;
   function applyDiaryFont(){
     const f = diaryFont();
