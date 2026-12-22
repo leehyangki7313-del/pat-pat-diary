@@ -272,14 +272,14 @@
   .sub-box.blue{border-color:#c8d4ee}
   .moment{display:flex;flex-wrap:wrap;align-items:center}
   .moment > *{flex:0 0 100%;min-width:0}
-  .moment > .q-row{flex:1 1 auto;max-width:100%;align-items:center}
+  .moment > .q-row{align-items:center}
+  .moment > .mode-tabs{flex:none;margin:0 0 12px}
   .moment > .q-btns{flex:none;display:flex;align-items:center;margin:14px 0 8px auto}   /* 그림+글: 글칸 바로 위 오른쪽 */
-  .text-only .moment > .q-btns{margin:0 0 12px auto}   /* 글만: 소제목과 같은 줄, 좁으면 아랫줄 */
+  .text-only .moment > .q-btns{margin:0 0 12px auto}   /* 글만: 고르기 단추와 같은 줄, 좁으면 아랫줄 */
   .q-row .clover{margin-top:0}
-  .mode-tabs{display:flex;justify-content:center;width:max-content;margin:24px auto 0;border:1.5px solid #e3d6c6;border-radius:999px;background:#fff;padding:3px;gap:2px}
+  .mode-tabs{display:flex;justify-content:center;width:max-content;border:1.5px solid #e3d6c6;border-radius:999px;background:#fff;padding:3px;gap:2px}
   .mode-tab{border:0;background:transparent;border-radius:999px;padding:6px 16px;min-height:36px;font-family:var(--body);font-size:15px;font-weight:600;color:#7a6d60}
   .mode-tab[aria-pressed=true]{background:#fde2cf;color:#a24f30}
-  .mode-tabs + .sec{margin-top:14px}
   .text-only .draw-sec{display:none}
   .text-only #story{min-height:calc(var(--lh) * 9)}
   /* 손글씨(Gaegu)는 글자가 작고 가늘게 보여서 조금 크고 굵게 */
@@ -691,15 +691,14 @@
       <div class="picked" id="picked"></div>
     </section>
 
-    <!-- 그림+글 / 글만 (날짜마다 따로 저장) -->
-    <div class="mode-tabs" id="modeTabs" role="group" data-i18n-aria="modeAria" aria-label="일기 모양 고르기">
-      <button class="mode-tab" data-mode="" aria-pressed="true" data-i18n="modeDraw">그림+글</button><button class="mode-tab" data-mode="text" aria-pressed="false" data-i18n="modeText">글만</button>
-    </div>
-
-    <!-- 3. 기억하고 싶은 순간: 소제목 → 그림칸(그림+글일 때) → 글칸 -->
+    <!-- 3. 기억하고 싶은 순간: 소제목 → 그림+글/글만 고르기 → 그림칸(그림+글일 때) → 글칸 -->
     <section class="sec moment">
       <div class="q q-row"><svg class="clover" viewBox="0 0 48 48" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem-o" d="M25 25q2.5 9 11 16"/><path class="stem" d="M25 25q2.5 9 11 16"/><g transform="rotate(-14 24 24)"><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(90 24 24)"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(180 24 24)"/><path class="leaf" d="M24 24C20 22.5 15.2 18.6 15.2 13.4C15.2 9.4 18.8 7.6 21.4 8.4C22.9 8.9 23.6 10 24 11.4C24.4 10 25.1 8.9 26.6 8.4C29.2 7.6 32.8 9.4 32.8 13.4C32.8 18.6 28 22.5 24 24Z" transform="rotate(270 24 24)"/></g><ellipse class="shine" cx="19.3" cy="12" rx="2.2" ry="1.3" transform="rotate(-40 19.3 12)"/></svg>
         <span data-i18n="qMoment">오늘 기억하고 싶은 순간</span></div>
+      <!-- 그림+글 / 글만 (날짜마다 따로 저장) -->
+      <div class="mode-tabs" id="modeTabs" role="group" data-i18n-aria="modeAria" aria-label="일기 모양 고르기">
+        <button class="mode-tab" data-mode="" aria-pressed="true" data-i18n="modeDraw">그림+글</button><button class="mode-tab" data-mode="text" aria-pressed="false" data-i18n="modeText">글만</button>
+      </div>
       <div class="draw-sec" id="drawSec">
       <div class="box">
         <div class="draw-wrap">
