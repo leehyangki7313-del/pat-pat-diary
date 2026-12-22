@@ -224,13 +224,20 @@
   .eraser-ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid rgba(93,83,72,.55);background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(255,255,255,.8);pointer-events:none;transform:translate(-50%,-50%);z-index:2}
   .pad-pencil{width:24px;height:24px;color:#c9a57a}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
-  .colors{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px;width:100%}
+  .colors{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px 4px;width:100%}
   @media (max-width:520px){.colors{grid-template-columns:repeat(5,minmax(0,1fr))}}
   .color{border:0;background:none;padding:2px 0;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
   .color .dot{width:38px;height:38px;border-radius:50%;border:3px solid #fff;background:var(--c);box-shadow:0 0 0 2px #e8ddd0;transition:transform .15s}
   .color .cname{font-size:13px;color:#5d5246;line-height:1.1;white-space:nowrap}
   .color.on .dot{box-shadow:0 0 0 3px var(--ink);transform:scale(1.1)}
   .color.on .cname{color:var(--ink);font-weight:700}
+  .papers{display:flex;align-items:center;gap:10px;margin-top:12px;padding:0 4px}
+  .papers-lb{flex:none;font-size:14px;font-weight:600;color:#5d5246}
+  .paper-row{flex:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-width:440px}
+  .paper{border:0;background:none;padding:4px 0;min-height:40px;display:grid;place-items:center;min-width:0}
+  .paper::before{content:'';width:min(100%,34px);height:30px;border-radius:9px;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(93,83,72,.22)}
+  .paper.on::before{box-shadow:0 0 0 2px #fff,0 0 0 4.5px var(--ink)}
+  @media (max-width:520px){.paper-row{gap:6px}}
   .sizes{display:flex;gap:4px;background:#f7f1e8;border-radius:999px;padding:4px}
   .size{min-width:64px;height:58px;border-radius:999px;border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:0 10px;font-size:14px;color:var(--ink-soft)}
   .size b{font-weight:normal;line-height:1;font-size:15px}
@@ -728,6 +735,7 @@
         <div class="tools">
           <div class="colors" id="colors"></div>
         </div>
+        <div class="papers"><span class="papers-lb" data-i18n="paper">바탕</span><div class="paper-row" id="papers" role="group" data-i18n-aria="paperAria" aria-label="바탕색 고르기"></div></div>
         <div class="tools">
           <div class="sizes" id="sizes"></div>
           <button class="tool" id="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l6 6" /><path d="M8 20h12" stroke-linecap="round"/></svg><span data-i18n="eraser">지우개</span></button>
@@ -885,7 +893,12 @@
 
   const PALETTE = [
     {c:'#2f2b3a',n:'검정',en:'Black'},{c:'#e2474b',n:'빨강',en:'Red'},{c:'#f39237',n:'주황',en:'Orange'},{c:'#f7cf3c',n:'노랑',en:'Yellow'},
-    {c:'#5bb85d',n:'초록',en:'Green'},{c:'#3f8fd6',n:'파랑',en:'Blue'},{c:'#9b5fd0',n:'보라',en:'Purple'},{c:'#f48fb1',n:'분홍',en:'Pink'},{c:'#8d5a3b',n:'갈색',en:'Brown'},
+    {c:'#5bb85d',n:'초록',en:'Green'},{c:'#3f8fd6',n:'파랑',en:'Blue'},{c:'#9b5fd0',n:'보라',en:'Purple'},{c:'#f48fb1',n:'분홍',en:'Pink'},{c:'#8d5a3b',n:'갈색',en:'Brown'},{c:'#ffffff',n:'흰색',en:'White'},
+  ];
+  // 그림판 바탕색 (앞의 여섯은 연하게, 뒤의 둘은 흰색 그림이 잘 보이게 진하게)
+  const PAPERS = [
+    {c:'#ffffff',n:'흰색',en:'White'},{c:'#fff1cc',n:'크림',en:'Cream'},{c:'#fcdce3',n:'분홍',en:'Pink'},{c:'#cfe6f8',n:'하늘',en:'Sky blue'},
+    {c:'#d5edca',n:'연두',en:'Light green'},{c:'#e3d8f6',n:'연보라',en:'Lavender'},{c:'#34406e',n:'밤하늘',en:'Night sky'},{c:'#2f5d4e',n:'칠판',en:'Chalkboard'},
   ];
   const SIZES = [{w:5,dot:8},{w:12,dot:14},{w:24,dot:22}];
   const ERASER_W = [20, 48, 80];   // 지우개는 붓보다 넉넉하게 (기본 '보통' = 굵은 붓의 2배)
@@ -1162,6 +1175,7 @@
       q1:'오늘 내 마음에 동그라미! <small class="q-note">여러 개 골라도 돼요</small>',
       qMoment:'오늘 기억하고 싶은 순간', modeDraw:'그림+글', modeText:'글만', modeAria:'일기 모양 고르기',
       padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'그림 지우기', clearStoryBtn:'글 지우기',
+      paper:'바탕', paperAria:'바탕색 고르기', whiteTip:'흰색은 바탕색을 바꾸면 잘 보여요!',
       sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penLine:'✎ 펜으로 쓰고 싶으면: 키보드 위쪽의 펜(손글씨) 버튼을 누르고 쓰면 글자로 바뀌어요.', penLineIos:'✎ 펜으로 쓰고 싶으면: Apple Pencil로 칸에 바로 쓰면 글자로 바뀌어요.', 
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'감사한 일 한 가지 써 봐요 <small class="q-note">작은 것도 좋아요</small>',
@@ -1218,6 +1232,7 @@
       q1:'Circle how I felt today! <small class="q-note">Pick as many as you like</small>',
       qMoment:'A moment I want to remember', modeDraw:'Picture + words', modeText:'Words only', modeAria:'Choose diary style',
       padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear drawing', clearStoryBtn:'Clear writing',
+      paper:'Paper', paperAria:'Choose a paper color', whiteTip:'Pick a paper color to see white!',
       sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penLine:'✎ Want to use a pen? Tap the pen (handwriting) button on the keyboard and write. It turns into letters.', penLineIos:'✎ Want to use a pen? Write right in the box with Apple Pencil. It turns into letters.', 
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'One thing I\'m thankful for <small class="q-note">Even a small one counts</small>',
@@ -1555,11 +1570,62 @@
   let history = [];
   let drawing = false, last = null, dirty = false, loadToken = 0;
 
-  function fillWhite(){ ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H); }
+  // 바탕색: 그림과 함께 일기에 저장(bg, 흰색이면 없음). 아직 안 그린 날에 고른 것은 잠시 들고 있음
+  let bg = '#ffffff', bgBase = null;
+  const pendingBg = new Map();
+  const paperOf = c => PAPERS.some(p => p.c === c) ? c : '#ffffff';
+  const rgbOf = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+  function fillPaper(){ ctx.globalAlpha = 1; ctx.fillStyle = bg; ctx.fillRect(0,0,W,H); }
+  const snapPad = () => ({img: ctx.getImageData(0,0,W,H), bg});
+  function pushHistory(){ history.push(snapPad()); if (history.length > 20) history.shift(); refreshUndo(); }
+  function useBg(c){ bg = c; if (me) pendingBg.set(pmKey(cur), c); syncTools(); }
+  // 그린 것은 그대로 두고 바탕만 바꿈. 선 가장자리의 섞인 색은 옆의 선 색으로 섞인 만큼을 어림해서 새 바탕과 다시 섞음
+  function repaper(base, to){
+    const w = W, h = base.img.height, src = base.img.data, out = new ImageData(new Uint8ClampedArray(src), w, h), o = out.data;
+    const [r0, g0, b0] = rgbOf(base.bg), [r1, g1, b1] = rgbOf(to), n = w * h, far = new Uint8Array(n);
+    for (let p = 0, i = 0; p < n; p++, i += 4) far[p] = Math.max(Math.abs(src[i]-r0), Math.abs(src[i+1]-g0), Math.abs(src[i+2]-b0));
+    // 저장할 때(JPEG) 선 둘레에 생긴 얼룩 점은 비슷한 색 이웃이 거의 없음. 진짜 선은 이웃이 많음
+    const speck = p => {
+      if (far[p] >= 60) return false;
+      const x = p % w, y = (p - x) / w, i = p * 4; let same = 0;
+      for (let yy = Math.max(0, y-2); yy <= Math.min(h-1, y+2); yy++) for (let xx = Math.max(0, x-2); xx <= Math.min(w-1, x+2); xx++){
+        const j = (yy*w+xx) * 4;
+        if (far[yy*w+xx] >= 12 && Math.abs(src[j]-src[i]) < 12 && Math.abs(src[j+1]-src[i+1]) < 12 && Math.abs(src[j+2]-src[i+2]) < 12) same++;
+      }
+      return same < 10;
+    };
+    for (let y = 0, p = 0; y < h; y++) for (let x = 0; x < w; x++, p++){
+      const i = p * 4;
+      let a = 0;
+      if (far[p] >= 12){
+        let q = p;
+        for (let yy = Math.max(0, y-2); yy <= Math.min(h-1, y+2); yy++) for (let xx = Math.max(0, x-2); xx <= Math.min(w-1, x+2); xx++) if (far[yy*w+xx] > far[q]) q = yy*w+xx;
+        a = 1;
+        if (q !== p){
+          const j = q * 4, sr = src[j]-r0, sg = src[j+1]-g0, sb = src[j+2]-b0, pr = src[i]-r0, pg = src[i+1]-g0, pb = src[i+2]-b0;
+          const k = Math.max(0, Math.min(1, (pr*sr + pg*sg + pb*sb) / (sr*sr + sg*sg + sb*sb)));
+          const off = Math.max(Math.abs(pr-k*sr), Math.abs(pg-k*sg), Math.abs(pb-k*sb));
+          if (off < 20 || (far[p] < 45 && far[q] > 100)) a = k;   // 바탕과 섞인 가장자리만. 다른 색 선은 그대로
+        }
+        if (speck(p) && (far[q] < 60 ? speck(q) : a === 1)) a = 0;
+      }
+      o[i] = src[i] + (1-a)*(r1-r0); o[i+1] = src[i+1] + (1-a)*(g1-g0); o[i+2] = src[i+2] + (1-a)*(b1-b0);
+    }
+    return out;
+  }
+  function pickPaper(c){
+    if (drawing || c === bg) return;
+    if (canvasIsBlank()) { useBg(c); fillPaper(); return; }
+    const base = bgBase || snapPad();   // 바탕을 여러 번 바꿔 봐도 처음 그림에서 다시 칠해 흐려지지 않게
+    pushHistory();
+    ctx.putImageData(c === base.bg ? base.img : repaper(base, c), 0, 0);
+    bgBase = base; useBg(c); dirty = true; saveDrawing();
+  }
   function loadDrawing(src){
     const token = ++loadToken;
     if (!src) setPadH(newPadH());
-    fillWhite(); history = []; refreshUndo(); dirty = false;
+    bg = paperOf(src ? entry().bg : pendingBg.get(pmKey(cur))); bgBase = null; syncTools();
+    fillPaper(); history = []; refreshUndo(); dirty = false;
     $('padHint').classList.toggle('hidden', !!src);
     if (!src) return;
     const img = new Image();
@@ -1567,7 +1633,7 @@
     img.onload = () => {
       if (token !== loadToken) return;
       const h = W * img.naturalHeight / img.naturalWidth;
-      setPadH(Math.min(Math.max(h, W * .75), W * 1.2)); fillWhite();
+      setPadH(Math.min(Math.max(h, W * .75), W * 1.2)); fillPaper();
       ctx.drawImage(img, 0, 0, W, Math.min(H, h));
     };
     img.src = src;
@@ -1580,8 +1646,14 @@
     b.className = 'color' + (i===0?' on':''); b.style.setProperty('--c', p.c);
     b.dataset.i = i;
     b.innerHTML = `<i class="dot"></i><span class="cname">${p.n}</span>`;
-    b.onclick = () => { color = p.c; erasing = false; syncTools(); };
+    b.onclick = () => { color = p.c; erasing = false; syncTools(); if (color === '#ffffff' && bg === '#ffffff') toast(t('whiteTip')); };
     colorBox.appendChild(b);
+  });
+  const paperBox = $('papers');
+  PAPERS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.className = 'paper'; b.dataset.i = i; b.style.setProperty('--c', p.c); b.onclick = () => pickPaper(p.c);
+    paperBox.appendChild(b);
   });
   const sizeBox = $('sizes');
   SIZES.forEach((s, i) => {
@@ -1594,7 +1666,8 @@
   function syncTools(){
     colorBox.querySelectorAll('.color').forEach((b,i) => b.classList.toggle('on', !erasing && PALETTE[i].c === color));
     sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', !erasing && i === size));   // 지우개를 켜면 지우개만 강조 (크기는 지우개 동그라미로 보임)
-    if (!erasing) eraserRing.classList.add('hidden');
+    paperBox.querySelectorAll('.paper').forEach((b,i) => { const on = PAPERS[i].c === bg; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (!erasing) $('eraserRing').classList.add('hidden');
     $('eraser').classList.toggle('on', erasing);
   }
   $('eraser').onclick = () => { erasing = !erasing; syncTools(); };
@@ -1622,7 +1695,7 @@
   function stroke(a, b, c){
     const w = erasing ? ERASER_W[size] : SIZES[size].w;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    ctx.strokeStyle = erasing ? '#fff' : color;
+    ctx.strokeStyle = erasing ? bg : color;
     ctx.globalAlpha = 1;
     ctx.lineWidth = w;
     ctx.beginPath(); ctx.moveTo(a.x, a.y);
@@ -1634,7 +1707,7 @@
     const at = t => c
       ? { x:(1-t)*(1-t)*a.x + 2*(1-t)*t*c.x + t*t*b.x, y:(1-t)*(1-t)*a.y + 2*(1-t)*t*c.y + t*t*b.y }
       : { x:a.x + (b.x-a.x)*t, y:a.y + (b.y-a.y)*t };
-    ctx.fillStyle = '#fff'; // 종이 결처럼 선 안쪽에 군데군데 옅은 틈 (가장자리는 매끈하게 둠)
+    ctx.fillStyle = bg; // 종이 결처럼 선 안쪽에 군데군데 옅은 틈 (가장자리는 매끈하게 둠)
     for (let i = 0; i < n/2; i++){
       const q = at(Math.random());
       ctx.globalAlpha = 0.18;
@@ -1656,9 +1729,7 @@
     ev.preventDefault();
     if (drawing) return;                       // 두 번째 손가락은 무시
     try { canvas.setPointerCapture(ev.pointerId); } catch(e){}
-    history.push(ctx.getImageData(0,0,W,H));
-    if (history.length > 20) history.shift();
-    refreshUndo();
+    pushHistory(); bgBase = null;
     drawing = true; last = pos(ev); sm = {...last}; mid = {...last};
     stroke(last, {x:last.x+0.1, y:last.y+0.1});
     $('padHint').classList.add('hidden');
@@ -1680,7 +1751,8 @@
 
   function canvasIsBlank(){
     const d = ctx.getImageData(0,0,W,H).data;
-    for (let i = 0; i < d.length; i += 16) if (d[i] < 250 || d[i+1] < 250 || d[i+2] < 250) return false;
+    const [r, g, b] = rgbOf(bg);
+    for (let i = 0; i < d.length; i += 16) if (Math.abs(d[i]-r) > 5 || Math.abs(d[i+1]-g) > 5 || Math.abs(d[i+2]-b) > 5) return false;
     return true;
   }
   function saveDrawing(){
@@ -1688,18 +1760,18 @@
     const data = canvasIsBlank() ? '' : canvas.toDataURL('image/jpeg', 0.78);
     const src = setDrawing(cur, data ? dataUrlToBlob(data) : null);   // 저장소에는 Blob으로
     freshDrawData.set(cur, data);
-    update({drawing: src});
+    update({drawing: src, bg: src && bg !== '#ffffff' ? bg : ''});
   }
   $('undo').onclick = () => {
-    const img = history.pop(); if (!img) return;
-    ctx.putImageData(img, 0, 0); refreshUndo(); dirty = true; saveDrawing();
+    const was = history.pop(); if (!was) return;
+    ctx.putImageData(was.img, 0, 0); bgBase = null; useBg(was.bg); refreshUndo(); dirty = true; saveDrawing();
     $('padHint').classList.toggle('hidden', !canvasIsBlank());
   };
   $('clearPad').onclick = () => {
     if (canvasIsBlank()) return;
     askConfirm(t('clearQ'), t('clearText'), t('clearOk'), () => {
-      history.push(ctx.getImageData(0,0,W,H)); refreshUndo();
-      fillWhite(); dirty = true; saveDrawing();
+      pushHistory(); bgBase = null;
+      fillPaper(); dirty = true; saveDrawing();
       $('padHint').classList.remove('hidden');
     });
   };
@@ -2408,6 +2480,7 @@
         story: str(e.story), thanks: str(e.thanks), kind: str(e.kind), tomorrow: str(e.tomorrow), trace: str(e.trace),
         done: !!e.done, updatedAt: +e.updatedAt || 0, drawingData: e.drawing || ''});
       if (e.mode === 'text') es[es.length - 1].mode = 'text';
+      if (PAPERS.some(p => p.c === e.bg)) es[es.length - 1].bg = e.bg;
       if (e.doneAt) es[es.length - 1].doneAt = +e.doneAt || 0;
     }
     return {profiles: ps, entries: es};
@@ -2727,6 +2800,7 @@
     EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').innerHTML = lblHtml(emoLabel(n)); });
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
     colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); b.querySelector('.cname').textContent = L === 'en' ? p.en : p.n; });
+    paperBox.querySelectorAll('.paper').forEach((b, i) => { b.setAttribute('aria-label', L === 'en' ? PAPERS[i].en : PAPERS[i].n + ' 바탕'); });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
     buildHints(); refreshStoryClear(); renderPenLine();
     $('miniStamp').innerHTML = stampHtml();
