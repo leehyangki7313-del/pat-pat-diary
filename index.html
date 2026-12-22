@@ -38,7 +38,7 @@
     --example:'Poor Story', 'Gowun Dodum', sans-serif;
     --hand:'KyoboHandwriting2025lyb', 'Cafe24Ssurround', system-ui, sans-serif;
     --title:'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
-    --diary:'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;   /* 아이가 쓴 일기 글씨 (아이마다 고름) */
+    --diary:'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, sans-serif;   /* 아이가 쓴 일기 글씨: 기본은 제목·메뉴와 같은 글씨(동화), 아이마다 바꿀 수 있음 */
     --body:'Gowun Dodum', 'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -1873,7 +1873,7 @@
     {id:'story', ko:'동화', en:'Storybook', css:"'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, sans-serif"},
     {id:'hand', ko:'손글씨', en:'Handwriting', css:"'Gaegu', 'Gowun Dodum', 'Pretendard Variable', system-ui, sans-serif"},
   ];
-  const diaryFont = () => DIARY_FONTS.find(f => me && f.id === me.font) || DIARY_FONTS[0];
+  const diaryFont = () => DIARY_FONTS.find(f => me && f.id === me.font) || DIARY_FONTS[1];   // 고르지 않았으면 제목과 같은 '동화'
   let fontOpen = false;
   function applyDiaryFont(){
     const f = diaryFont();
