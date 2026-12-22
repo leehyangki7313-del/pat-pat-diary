@@ -415,7 +415,7 @@
   .card-top{display:flex;align-items:center;gap:8px}
   .card-date{font-family:var(--title);font-weight:normal;font-size:20px;flex:1}
   .card-top svg{width:34px;height:34px}
-  .card .thumb{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:14px;border:2px solid #efe6da;background:#fff}
+  .card .thumb{width:100%;aspect-ratio:auto 4/3;object-fit:contain;border-radius:14px;border:2px solid #efe6da;background:#fff}
   .card .tags{display:flex;flex-wrap:wrap;gap:5px}
   .card .tags i{font-style:normal;font-size:14px;padding:4px 9px;border-radius:9px}
   .card .tags i.p{background:var(--pink);color:#8d4152}
@@ -524,6 +524,8 @@
     .stamped .aff-banner{margin:0 82px 22px 0;flex-direction:column;gap:3px;border-radius:20px;min-height:60px}
     .mini-stamp .stamp{width:72px;height:72px}
     .tab-btn{padding:10px 14px;font-size:16px;min-height:46px}
+    .draw-sec .box{padding:6px 6px 10px}   /* 그림칸을 넓게 */
+    .draw-sec .tools{padding:0 4px}
   }
   @media (min-width:700px){
     body{padding:24px 24px 120px}
@@ -1532,7 +1534,15 @@
   /* ================= 그림판 ================= */
   const canvas = $('pad');
   const ctx = canvas.getContext('2d', {willReadFrequently:true});
-  const W = canvas.width, H = canvas.height;
+  const W = canvas.width;
+  let H = canvas.height;
+  // 휴대폰에서 새로 그릴 때는 세로로 긴 그림칸(5:6), 넓은 화면은 4:3. 이미 그린 그림은 그 그림의 비율 그대로
+  const newPadH = () => window.matchMedia('(max-width:520px)').matches ? W * 1.2 : W * .75;
+  function setPadH(h){
+    h = Math.round(h);
+    if (h !== H) { H = h; canvas.height = h; }
+    canvas.style.aspectRatio = W + '/' + h;
+  }
   let color = PALETTE[0].c, size = 1, erasing = false;
   let history = [];
   let drawing = false, last = null, dirty = false, loadToken = 0;
@@ -1540,12 +1550,18 @@
   function fillWhite(){ ctx.globalAlpha = 1; ctx.fillStyle = '#fff'; ctx.fillRect(0,0,W,H); }
   function loadDrawing(src){
     const token = ++loadToken;
+    if (!src) setPadH(newPadH());
     fillWhite(); history = []; refreshUndo(); dirty = false;
     $('padHint').classList.toggle('hidden', !!src);
     if (!src) return;
     const img = new Image();
     // 예전 그림(8:5)은 늘리지 않고 원래 비율 그대로 위에 그림
-    img.onload = () => { if (token === loadToken) ctx.drawImage(img, 0, 0, W, Math.min(H, W * img.naturalHeight / img.naturalWidth)); };
+    img.onload = () => {
+      if (token !== loadToken) return;
+      const h = W * img.naturalHeight / img.naturalWidth;
+      setPadH(Math.min(Math.max(h, W * .75), W * 1.2)); fillWhite();
+      ctx.drawImage(img, 0, 0, W, Math.min(H, h));
+    };
     img.src = src;
   }
   function refreshUndo(){ $('undo').disabled = history.length === 0; }
