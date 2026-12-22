@@ -1555,7 +1555,7 @@
   });
   function syncTools(){
     colorBox.querySelectorAll('.color').forEach((b,i) => b.classList.toggle('on', !erasing && PALETTE[i].c === color));
-    sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', i === size));
+    sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', !erasing && i === size));   // 지우개를 켜면 지우개만 강조 (크기는 지우개 동그라미로 보임)
     if (!erasing) eraserRing.classList.add('hidden');
     $('eraser').classList.toggle('on', erasing);
   }
