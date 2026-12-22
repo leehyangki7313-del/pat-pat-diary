@@ -11,7 +11,7 @@
 <title>토닥토닥 마음일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poor+Story&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Gowun+Dodum&family=Poor+Story&display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
 <style>
@@ -38,6 +38,7 @@
     --example:'Poor Story', 'Gowun Dodum', sans-serif;
     --hand:'KyoboHandwriting2025lyb', 'Cafe24Ssurround', system-ui, sans-serif;
     --title:'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    --diary:'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;   /* 아이가 쓴 일기 글씨 (아이마다 고름) */
     --body:'Gowun Dodum', 'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -241,7 +242,7 @@
   .lined{
     --lh:46px;
     width:100%;border:0;outline:0;resize:none;overflow:hidden;
-    font-family:var(--body);font-size:23px;font-weight:600;color:#34304a;letter-spacing:-.01em;
+    font-family:var(--diary);font-size:23px;font-weight:600;color:#34304a;letter-spacing:-.01em;
     line-height:var(--lh);padding:0 8px;min-height:calc(var(--lh) * 3);
     background:transparent repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - 2px), var(--line) calc(var(--lh) - 2px) var(--lh));
     background-attachment:local;
@@ -262,6 +263,21 @@
   .q-row{align-items:center}
   .q-row .heart{margin-top:0}
   .q-spacer{flex:1}
+  /* 손글씨(Gaegu)는 글자가 작고 가늘게 보여서 조금 크고 굵게 */
+  html.df-hand .lined,html.df-hand .card .txt,html.df-hand .hf-input{font-weight:700}
+  html.df-hand .lined{font-size:27px}
+  html.df-hand .card .txt{font-size:19px}
+  html.df-hand .pp-lines,html.df-hand .pp-txt{font-weight:700;font-size:calc(var(--fs, 11.5pt) * 1.15)}
+  @media (min-width:700px){html.df-hand .lined{font-size:29px}}
+  .font-btn{flex:none;border:1.5px solid #e3d6c6;background:#fff;color:#5d4a38;border-radius:999px;padding:4px 12px;min-height:40px;font-family:var(--body);font-size:15px;font-weight:600;-webkit-text-stroke:0;margin-right:6px}
+  .font-btn[aria-expanded=true]{background:#fde2cf;border-color:#e9a57f;color:#a24f30}
+  .font-pop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
+  .font-opt{border:2px solid #e8dccb;background:#fffdf8;border-radius:14px;padding:8px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4a4560;min-width:0}
+  .font-opt b{font-size:22px;font-weight:600;line-height:1.2;white-space:nowrap}
+  .font-opt span{font-size:13px;color:#7a6d60;font-family:var(--body);white-space:nowrap}
+  .font-opt.hand b{font-size:27px;font-weight:700}
+  .font-opt.on{border-color:var(--accent);background:#fff4ee;box-shadow:0 2px 0 #f3c9b8}
+  .font-opt.on span{color:#a24f30;font-weight:700}
   .q-row .tool{font-family:var(--body);-webkit-text-stroke:0}
   .pen-tip{display:flex;gap:10px;align-items:flex-start;margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:#fff6e0;border:1.5px dashed #e8c98a;color:#6e5524;font-size:16px;line-height:1.5;word-break:keep-all}
   .pen-tip svg{flex:none;width:22px;height:22px;margin-top:2px}
@@ -376,7 +392,7 @@
   .card .tags i{font-style:normal;font-size:14px;padding:4px 9px;border-radius:9px}
   .card .tags i.p{background:var(--pink);color:#8d4152}
   .card .tags i.b{background:var(--blue);color:#3f5688}
-  .card .txt{font-family:var(--body);font-size:17px;font-weight:600;line-height:1.35;color:#4a4560;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+  .card .txt{font-family:var(--diary);font-size:17px;font-weight:600;line-height:1.35;color:#4a4560;margin:0;word-break:keep-all;overflow-wrap:anywhere}
   .card .txt span{font-family:var(--body);font-weight:normal;font-size:13px;color:var(--ink-soft);display:block}
   .card .mini{position:absolute;right:10px;top:8px;transform:rotate(-12deg) scale(.38);transform-origin:top right}
   .card .open{align-self:flex-end;font-size:15px;color:var(--accent)}
@@ -550,7 +566,7 @@
     /* 글이 길면 --fs(글자 크기)·--lh(줄 간격)를 읽기 좋은 한도까지만 줄이고, 넘치는 글은 다음 장으로 */
     .pp-lines{
       --fs:13pt;--lh:8.5mm;
-      font-family:var(--body);font-weight:600;font-size:var(--fs);line-height:var(--lh);color:#3d3a5c;flex:1 1 auto;min-height:0;overflow:hidden;white-space:pre-line;
+      font-family:var(--diary);font-weight:600;font-size:var(--fs);line-height:var(--lh);color:#3d3a5c;flex:1 1 auto;min-height:0;overflow:hidden;white-space:pre-line;
       background:repeating-linear-gradient(to bottom, transparent 0 calc(var(--lh) - .4mm), #dfe6f3 calc(var(--lh) - .4mm) var(--lh));word-break:keep-all;overflow-wrap:anywhere;
     }
     .pp-two{display:flex;gap:3mm}
@@ -559,7 +575,7 @@
     .pp-small.wide .pp-txt{margin-top:0;flex:1;min-width:0}
     .pp-small b{font-size:10pt;font-weight:600;color:#5a5f86}
     .pp-flow .pp-small.wide{display:block;max-height:none}
-    .pp-txt{font-size:var(--fs,11.5pt);font-weight:600;color:#3d3a5c;line-height:1.45;margin-top:1mm;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
+    .pp-txt{font-family:var(--diary);font-size:var(--fs,11.5pt);font-weight:600;color:#3d3a5c;line-height:1.45;margin-top:1mm;word-break:keep-all;overflow-wrap:anywhere;white-space:pre-line}
     .pp-next{flex:none;text-align:right;font-size:9.5pt;font-weight:600;color:#8a7c6c;margin-top:1mm}
     .pp-pg{flex:none;font-size:9pt;color:#8a7c6c}
     .pp-cont{flex:none;font-size:10pt;color:#8a7c6c}
@@ -685,7 +701,8 @@
     <!-- 3. 글 -->
     <section class="sec">
       <div class="q q-row"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
-        <span data-i18n="qMoment">기억하고 싶은 순간</span><span class="q-spacer"></span><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div>
+        <span data-i18n="qMoment">기억하고 싶은 순간</span><span class="q-spacer"></span><button class="font-btn" id="fontBtn" aria-expanded="false" aria-controls="fontPop"></button><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div>
+      <div class="font-pop hidden" id="fontPop" role="group"></div>
       <div class="box">
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
         <button class="helper-toggle" id="helperToggle" aria-expanded="false"></button>
@@ -1826,6 +1843,32 @@
     if ($('story').value.trim()) askConfirm(hft('replaceQ'), hft('replaceText'), hft('replaceOk'), doPut); else doPut();
   }
 
+  /* ================= 일기 글씨체 (아이마다 저장) ================= */
+  const DIARY_FONTS = [
+    {id:'clean', ko:'깔끔', en:'Clean', css:"'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"},
+    {id:'story', ko:'동화', en:'Storybook', css:"'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, sans-serif"},
+    {id:'hand', ko:'손글씨', en:'Handwriting', css:"'Gaegu', 'Gowun Dodum', 'Pretendard Variable', system-ui, sans-serif"},
+  ];
+  const diaryFont = () => DIARY_FONTS.find(f => me && f.id === me.font) || DIARY_FONTS[0];
+  let fontOpen = false;
+  function applyDiaryFont(){
+    const f = diaryFont();
+    document.documentElement.style.setProperty('--diary', f.css);
+    DIARY_FONTS.forEach(x => document.documentElement.classList.toggle('df-' + x.id, x === f));
+    $('fontBtn').textContent = (L === 'en' ? 'Font' : '가') + (fontOpen ? ' ▴' : ' ▾');
+    $('fontBtn').setAttribute('aria-expanded', fontOpen);
+    $('fontBtn').setAttribute('aria-label', L === 'en' ? 'Choose a font' : '글씨체 고르기');
+    const pop = $('fontPop'); pop.classList.toggle('hidden', !fontOpen); pop.innerHTML = '';
+    DIARY_FONTS.forEach(x => {
+      const b = document.createElement('button');
+      b.className = 'font-opt ' + x.id + (x === f ? ' on' : ''); b.setAttribute('aria-pressed', x === f);
+      b.innerHTML = `<b style="font-family:${x.css.replace(/"/g, '&quot;')}">${L === 'en' ? 'Aa Bb' : '가나다'}</b><span>${L === 'en' ? x.en : x.ko}</span>`;
+      b.onclick = () => { if (!me) return; me.font = x.id; saveProfiles(); fontOpen = false; applyDiaryFont(); TEXT_IDS.forEach(id => autoGrow($(id))); };
+      pop.appendChild(b);
+    });
+  }
+  $('fontBtn').onclick = () => { fontOpen = !fontOpen; applyDiaryFont(); };
+
   /* ================= 오늘의 좋은 말 (무작위) ================= */
   function renderQuote(){ $('quoteText').textContent = dayize(quoteFor(cur)); }
 
@@ -1878,7 +1921,7 @@
   function renderAll(){
     const e = entry();
     renderDate(); renderWeather(); orderChips(); renderChips(); renderDone(); renderQuote(); renderStreak();
-    renderDayTexts(); buildHelper(); renderHelperToggle(); saveSession('write');
+    renderDayTexts(); buildHelper(); renderHelperToggle(); applyDiaryFont(); saveSession('write');
     TEXT_IDS.forEach(id => { $(id).value = e[id] || ''; autoGrow($(id)); });
     storyBackup = null; refreshStoryClear();
     loadDrawing(e.drawing);
@@ -2149,6 +2192,7 @@
       ids.add(p.id);
       const q = {id:p.id, name:p.name.trim().slice(0, 20), color: /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : KID_COLORS[ps.length % KID_COLORS.length]};
       if (p.lang === 'ko' || p.lang === 'en') q.lang = p.lang;
+      if (['clean','story','hand'].includes(p.font)) q.font = p.font;
       ps.push(q);
     }
     for (const e of o.entries){
@@ -2209,7 +2253,7 @@
     if (me) {
       const p = profiles.find(x => x.id === me.id);
       if (!p) { clearTimeout(saveTimer); unsaved.clear(); me = null; db = {}; clearDrawings(); showView('profile'); }
-      else { me = p; renderWho(); }
+      else { me = p; renderWho(); applyDiaryFont(); }
     }
     if (!$('profileView').classList.contains('hidden')) showProfileList();
   });
@@ -2424,7 +2468,7 @@
   function prepareFonts(keys){
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     const sample = keys.map(k => { const e = db[k] || {}; return [e.story, e.thanks, e.kind, e.tomorrow].join(''); }).join('').slice(0, 30000) + '가나다ABC123';
-    return Promise.all(['13pt "Gowun Dodum"', '600 13pt "Pretendard Variable"', '13pt "Pretendard Variable"']
+    return Promise.all(['13pt "Gaegu"', '13pt "Gowun Dodum"', '600 13pt "Pretendard Variable"', '13pt "Pretendard Variable"']
       .map(f => document.fonts.load(f, sample).catch(() => {}))).then(() => document.fonts.ready);
   }
   let lastLayout = null;
