@@ -210,6 +210,7 @@
     color:#b9ab98;font-size:18px;font-family:var(--body);font-weight:500;
   }
   .pad-hint > span{display:inline-flex;align-items:center;gap:6px}
+  .eraser-ring{position:absolute;left:0;top:0;border-radius:50%;border:2px solid rgba(93,83,72,.55);background:rgba(255,255,255,.35);box-shadow:0 0 0 1px rgba(255,255,255,.8);pointer-events:none;transform:translate(-50%,-50%);z-index:2}
   .pad-pencil{width:24px;height:24px;color:#c9a57a}
   .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
   .colors{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px 4px;width:100%}
@@ -665,6 +666,7 @@
       <div class="box">
         <div class="draw-wrap">
           <canvas id="pad" width="800" height="600"></canvas>
+          <div class="eraser-ring hidden" id="eraserRing" aria-hidden="true"></div>
           <div class="pad-hint" id="padHint"><span><span data-i18n="padHint">여기에 손가락으로 그려 보세요</span><svg class="pad-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1 11-11-3-3L5 16z" fill="#fde7c4"/><path d="M14 7l3 3"/></svg></span></div>
         </div>
         <div class="tools">
@@ -830,6 +832,7 @@
     {c:'#5bb85d',n:'초록',en:'Green'},{c:'#3f8fd6',n:'파랑',en:'Blue'},{c:'#9b5fd0',n:'보라',en:'Purple'},{c:'#f48fb1',n:'분홍',en:'Pink'},{c:'#8d5a3b',n:'갈색',en:'Brown'},
   ];
   const SIZES = [{w:5,dot:8},{w:12,dot:14},{w:24,dot:22}];
+  const ERASER_W = [20, 48, 80];   // 지우개는 붓보다 넉넉하게 (기본 '보통' = 굵은 붓의 2배)
 
   /* ================= 아이 프로필 & 저장소 ================= */
   const PROFILE_KEY = 'maeumDiary.profiles';
@@ -1503,16 +1506,31 @@
     const b = document.createElement('button');
     b.className = 'size' + (i===1?' on':'');
     b.innerHTML = `<i style="width:${s.dot}px;height:${s.dot}px"></i><b>${t('sizes')[i]}</b>`;
-    b.onclick = () => { size = i; erasing = false; syncTools(); };
+    b.onclick = () => { size = i; syncTools(); };   // 지우개를 쓰는 중이면 지우개 크기가 바뀜
     sizeBox.appendChild(b);
   });
   function syncTools(){
     colorBox.querySelectorAll('.color').forEach((b,i) => b.classList.toggle('on', !erasing && PALETTE[i].c === color));
-    sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', !erasing && i === size));
+    sizeBox.querySelectorAll('.size').forEach((b,i) => b.classList.toggle('on', i === size));
+    if (!erasing) eraserRing.classList.add('hidden');
     $('eraser').classList.toggle('on', erasing);
   }
   $('eraser').onclick = () => { erasing = !erasing; syncTools(); };
 
+  // 지우개 동그라미: 지워지는 크기만큼 원이 손가락·마우스를 따라다님
+  const eraserRing = $('eraserRing');
+  function moveRing(ev){
+    if (!erasing) { eraserRing.classList.add('hidden'); return; }
+    const r = canvas.getBoundingClientRect(), d = ERASER_W[size] * r.width / W;
+    eraserRing.style.width = eraserRing.style.height = d + 'px';
+    eraserRing.style.left = (ev.clientX - r.left) + 'px'; eraserRing.style.top = (ev.clientY - r.top) + 'px';
+    eraserRing.classList.remove('hidden');
+  }
+  canvas.addEventListener('pointerover', moveRing);
+  canvas.addEventListener('pointermove', moveRing);
+  canvas.addEventListener('pointerdown', moveRing);
+  canvas.addEventListener('pointerleave', () => eraserRing.classList.add('hidden'));
+  canvas.addEventListener('pointerup', ev => { if (ev.pointerType !== 'mouse') eraserRing.classList.add('hidden'); });
   function pos(ev){
     const r = canvas.getBoundingClientRect();
     return { x:(ev.clientX - r.left) * W / r.width, y:(ev.clientY - r.top) * H / r.height };
@@ -1520,7 +1538,7 @@
   // 크레파스 느낌: 매끈한 곡선 + 선 안쪽에만 결이 보이는 작은 점들
   // a→b 구간을 c(조절점)를 따라 둥글게 그림. 한 획 안에서 겹쳐 그려져도 진하기가 얼룩지지 않도록 불투명하게 그림
   function stroke(a, b, c){
-    const w = SIZES[size].w * (erasing ? 2.2 : 1);
+    const w = erasing ? ERASER_W[size] : SIZES[size].w;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.strokeStyle = erasing ? '#fff' : color;
     ctx.globalAlpha = 1;
