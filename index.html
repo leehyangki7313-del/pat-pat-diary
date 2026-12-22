@@ -281,6 +281,12 @@
   html.df-hand .card .txt{font-size:19px}
   html.df-hand .pp-lines,html.df-hand .pp-txt{font-weight:700;font-size:calc(var(--fs, 11.5pt) * 1.15)}
   @media (min-width:700px){html.df-hand .lined{font-size:29px}}
+  /* 굵기가 하나뿐인 글씨체는 억지로 굵게 하지 않음 */
+  html.df-kyobo :is(.lined,.card .txt,.hf-input,.pp-lines,.pp-txt),html.df-poor :is(.lined,.card .txt,.hf-input,.pp-lines,.pp-txt),html.df-round :is(.lined,.card .txt,.hf-input,.pp-lines,.pp-txt){font-weight:400}
+  html.df-kyobo .lined,html.df-poor .lined{font-size:25px}
+  @media (min-width:700px){html.df-kyobo .lined,html.df-poor .lined{font-size:27px}}
+  html.df-kyobo :is(.pp-lines,.pp-txt),html.df-poor :is(.pp-lines,.pp-txt){font-size:calc(var(--fs, 11.5pt) * 1.08)}
+  .font-opt.kyobo b,.font-opt.poor b,.font-opt.round b{font-weight:400}
   .font-btn{flex:none;border:1.5px solid #e3d6c6;background:#fff;color:#5d4a38;border-radius:999px;padding:4px 12px;min-height:40px;font-family:var(--body);font-size:15px;font-weight:600;-webkit-text-stroke:0;margin-right:6px}
   .font-btn[aria-expanded=true]{background:#fde2cf;border-color:#e9a57f;color:#a24f30}
   .font-pop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 10px}
@@ -1872,6 +1878,9 @@
     {id:'clean', ko:'깔끔', en:'Clean', css:"'Pretendard Variable', Pretendard, -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif"},
     {id:'story', ko:'동화', en:'Storybook', css:"'Gowun Dodum', 'Pretendard Variable', Pretendard, system-ui, sans-serif"},
     {id:'hand', ko:'손글씨', en:'Handwriting', css:"'Gaegu', 'Gowun Dodum', 'Pretendard Variable', system-ui, sans-serif"},
+    {id:'kyobo', ko:'또박또박', en:'Neat hand', css:"'KyoboHandwriting2025lyb', 'Gowun Dodum', system-ui, sans-serif"},
+    {id:'poor', ko:'말랑', en:'Soft', css:"'Poor Story', 'Gowun Dodum', system-ui, sans-serif"},
+    {id:'round', ko:'동글동글', en:'Round', css:"'Cafe24Ssurround', 'Gowun Dodum', system-ui, sans-serif"},
   ];
   const diaryFont = () => DIARY_FONTS.find(f => me && f.id === me.font) || DIARY_FONTS[1];   // 고르지 않았으면 제목과 같은 '동화'
   let fontOpen = false;
@@ -2229,7 +2238,7 @@
       ids.add(p.id);
       const q = {id:p.id, name:p.name.trim().slice(0, 20), color: /^#[0-9a-f]{6}$/i.test(p.color) ? p.color : KID_COLORS[ps.length % KID_COLORS.length]};
       if (p.lang === 'ko' || p.lang === 'en') q.lang = p.lang;
-      if (['clean','story','hand'].includes(p.font)) q.font = p.font;
+      if (['clean','story','hand','kyobo','poor','round'].includes(p.font)) q.font = p.font;
       ps.push(q);
     }
     for (const e of o.entries){
@@ -2506,7 +2515,7 @@
   function prepareFonts(keys){
     if (!document.fonts || !document.fonts.load) return Promise.resolve();
     const sample = keys.map(k => { const e = db[k] || {}; return [e.story, e.thanks, e.kind, e.tomorrow].join(''); }).join('').slice(0, 30000) + '가나다ABC123';
-    return Promise.all(['13pt "Gaegu"', '13pt "Gowun Dodum"', '600 13pt "Pretendard Variable"', '13pt "Pretendard Variable"']
+    return Promise.all(['13pt "KyoboHandwriting2025lyb"', '13pt "Poor Story"', '13pt "Cafe24Ssurround"', '13pt "Gaegu"', '13pt "Gowun Dodum"', '600 13pt "Pretendard Variable"', '13pt "Pretendard Variable"']
       .map(f => document.fonts.load(f, sample).catch(() => {}))).then(() => document.fonts.ready);
   }
   let lastLayout = null;
