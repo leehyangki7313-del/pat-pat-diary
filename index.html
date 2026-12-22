@@ -152,10 +152,14 @@
   .wbtn.on svg{opacity:1;filter:none;transform:scale(1.08)}
 
   /* ---------- 감정 칩 ---------- */
-  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px}
-  @media (min-width:540px){.chips{grid-template-columns:repeat(6,minmax(0,1fr))}}
-  @media (max-width:420px){.chips .chip{font-size:15px;letter-spacing:-.03em;padding-left:8px;padding-right:8px}}
+  .chips{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px 10px}   /* 휴대폰도 6칸: 분홍 6개 한 줄, 파랑 6개 한 줄 */
   .chips .chip{width:100%;min-width:0;transform:none;white-space:nowrap;padding-left:10px;padding-right:10px}
+  @media (max-width:539px){
+    .chips{gap:9px 5px}
+    .chips .chip{font-size:15px;letter-spacing:-.04em;padding:7px 3px;min-height:52px;border-radius:11px;line-height:1.15}
+    .chips .chip .m-br{display:inline}
+  }
+  .m-br{display:none}   /* 휴대폰에서만 긴 마음 단어를 두 줄로 (재미/있다) */
   .chips .chip:active{transform:scale(.94)}
   .chip-more{grid-column:1/-1;justify-self:center;border:1.5px solid #e3d6c6;background:#fff;border-radius:999px;padding:8px 20px;font-size:15px;color:var(--ink-soft);min-height:42px}
   .chip{
@@ -1046,6 +1050,8 @@
     return `M${12+j} ${50-j*0.5} C 2 ${30+j}, 14 6, 50 ${5+j*0.4} S 98 ${16-j}, 97 ${32+j*0.4} S 70 ${58+j*0.3}, 42 ${57} S 0 ${46+j*0.3}, 10 ${22-j} S 40 3, ${64+j} 6`;
   };
   const ringSvg = i => `<svg class="ring" viewBox="0 0 100 62" preserveAspectRatio="none"><path d="${ringPath(i)}" vector-effect="non-scaling-stroke"/></svg>`;
+  // 한글 4글자 이상은 가운데에서 나눌 자리를 둠 (휴대폰에서만 줄바꿈)
+  const lblHtml = l => /[가-힣]/.test(l) && l.length >= 4 ? l.slice(0, Math.ceil(l.length / 2)) + '<br class="m-br">' + l.slice(Math.ceil(l.length / 2)) : l;
   const chipEls = {};
   EMOTIONS.forEach((name, i) => {
     const b = document.createElement('button');
@@ -1056,7 +1062,7 @@
     b.style.setProperty('--rc', g.ring); b.style.setProperty('--gon', g.on);
     b.dataset.name = name;
     b.setAttribute('aria-pressed','false');
-    b.innerHTML = `<span class="lbl">${name}</span>${ringSvg(i)}`;
+    b.innerHTML = `<span class="lbl">${lblHtml(name)}</span>${ringSvg(i)}`;
     b.onclick = () => {
       const list = entry().emotions.slice();
       const at = list.indexOf(name);
@@ -1110,8 +1116,8 @@
       };
       let size = fit();
       if (size >= parseFloat(getComputedStyle(b).fontSize)) return;
-      if (size < 13) { b.style.paddingLeft = b.style.paddingRight = '4px'; size = fit(); }   // 아주 좁은 화면: 여백을 줄여 글자를 지킴
-      lbl.style.fontSize = Math.max(size, 12).toFixed(1) + 'px';
+      if (size < 12 && parseFloat(getComputedStyle(b).paddingLeft) > 4) { b.style.paddingLeft = b.style.paddingRight = '4px'; size = fit(); }   // 아주 좁은 화면: 여백을 줄여 글자를 지킴
+      lbl.style.fontSize = Math.max(size, 10.5).toFixed(1) + 'px';
     });
   }
   if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fitChips)).observe(chipBox);
@@ -1759,7 +1765,7 @@
     document.querySelectorAll('[data-i18n-aria]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.i18nAria)); });
     $('langBtn').textContent = L === 'en' ? '한국어' : 'EN';
     $('langBtn').setAttribute('aria-label', L === 'en' ? '한국어로 보기' : 'Switch to English');
-    EMOTIONS.forEach(n => { const l = emoLabel(n); chipEls[n].querySelector('.lbl').textContent = l; });
+    EMOTIONS.forEach(n => { chipEls[n].querySelector('.lbl').innerHTML = lblHtml(emoLabel(n)); });
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
     colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); b.querySelector('.cname').textContent = L === 'en' ? p.en : p.n; });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
