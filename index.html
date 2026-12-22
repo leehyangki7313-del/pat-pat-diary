@@ -279,10 +279,7 @@
   .font-opt.on{border-color:var(--accent);background:#fff4ee;box-shadow:0 2px 0 #f3c9b8}
   .font-opt.on span{color:#a24f30;font-weight:700}
   .q-row .tool{font-family:var(--body);-webkit-text-stroke:0}
-  .pen-tip{display:flex;gap:10px;align-items:flex-start;margin:8px 0 4px;padding:10px 12px;border-radius:14px;background:#fff6e0;border:1.5px dashed #e8c98a;color:#6e5524;font-size:16px;line-height:1.5;word-break:keep-all}
-  .pen-tip svg{flex:none;width:22px;height:22px;margin-top:2px}
-  .pen-tip p{margin:0;flex:1}
-  .pen-tip button{flex:none;border:0;border-radius:999px;background:#f3d98f;color:#6e5524;font-family:var(--body);font-weight:700;font-size:15px;padding:6px 12px;min-height:36px}
+  .pen-line{margin:8px 4px 0;font-size:15px;color:#7a6d60;line-height:1.4;word-break:keep-all}
 
   .hints{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .hints span{font-size:16px;color:#5d5246;align-self:center}
@@ -708,6 +705,7 @@
         <button class="helper-toggle" id="helperToggle" aria-expanded="false"></button>
         <div class="helper hidden" id="helper"></div>
       </div>
+      <p class="pen-line" id="penLine" hidden></p>
     </section>
 
     <!-- 4. 감사 -->
@@ -1122,7 +1120,7 @@
       q1:'오늘 내 마음에 동그라미! <small class="q-note">(여러 개 골라도 돼요)</small>',
       q2:'오늘 이야기를 그려 봐요', qMoment:'기억하고 싶은 순간',
       padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'그림 지우기', clearStoryBtn:'글 지우기',
-      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penTip:'<b>손으로 써도 돼요!</b> 키보드 위쪽 줄에서 <b>펜 모양 버튼</b>(손글씨)을 누르고 쓰면 글자로 바뀌어요. S펜이 있으면 칸에 바로 써도 돼요.', penTipOk:'알겠어요', 
+      sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penLine:'✎ 펜으로 쓰고 싶으면: 키보드 위쪽의 펜(손글씨) 버튼을 누르고 쓰면 글자로 바뀌어요.', penLineIos:'✎ 펜으로 쓰고 싶으면: Apple Pencil로 칸에 바로 쓰면 글자로 바뀌어요.', 
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 감사한 일',
       thanksPh:'예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다.',
@@ -1182,7 +1180,7 @@
       q1:'Circle how I felt today! <small class="q-note">(You can pick many)</small>',
       q2:"Draw today's story", qMoment:'A moment I want to remember',
       padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear drawing', clearStoryBtn:'Clear writing',
-      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penTip:'<b>You can write by hand!</b> Tap the <b>pen button</b> (handwriting) on the top bar of the keyboard, then write. It turns into letters. With an S Pen, you can write right in the box.', penTipOk:'Got it', 
+      sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penLine:'✎ Want to use a pen? Tap the pen (handwriting) button on the keyboard and write. It turns into letters.', penLineIos:'✎ Want to use a pen? Write right in the box with Apple Pencil. It turns into letters.', 
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:"Something I'm thankful for today",
       thanksPh:'e.g. Mom made me a yummy snack. Thank you, Mom!',
@@ -2504,18 +2502,14 @@
   // 브라우저 메뉴(Ctrl+P)로 바로 인쇄해도 지금 쓰는 일기가 나오게 (미리보기와 같은 방법으로 나눔)
   window.addEventListener('beforeprint', () => { const area = $('printArea'); if (!area.innerHTML.trim() && me) { try { saveDrawing(); } catch (_) {} area.innerHTML = layoutDay(cur).join(''); } });
 
-  /* ================= 손글씨 안내 (안드로이드 태블릿) ================= */
-  // 웹에서 키보드를 손글씨 모드로 바꿀 수는 없어서, 글 칸을 누르면 방법을 한 번 알려 줌 ('알겠어요'를 누르면 다시 안 뜸)
-  const PEN_TIP_KEY = 'maeumDiary.penTipSeen';
-  if (/Android/i.test(navigator.userAgent)) {
-    TEXT_IDS.forEach(id => $(id).addEventListener('focus', () => {
-      if (localStorage.getItem(PEN_TIP_KEY)) return;
-      let tip = $('penTip');
-      if (!tip) { tip = document.createElement('div'); tip.id = 'penTip'; tip.className = 'pen-tip'; }
-      tip.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><p>${t('penTip')}</p><button type="button">${t('penTipOk')}</button>`;
-      tip.querySelector('button').onclick = () => { localStorage.setItem(PEN_TIP_KEY, '1'); tip.remove(); };
-      const ta = $(id); (ta.closest('.sub-box') || ta).after(tip);
-    }));
+  /* ================= 펜으로 쓰기 안내 (터치 화면에서만 한 줄) ================= */
+  // 웹에서 키보드를 손글씨 모드로 바꿀 수는 없어서 방법만 알려 줌. 아이패드는 Apple Pencil로 칸에 바로 쓰면 됨
+  const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const HAS_TOUCH = (window.matchMedia && matchMedia('(any-pointer: coarse)').matches) || navigator.maxTouchPoints > 0;
+  function renderPenLine(){
+    const el = $('penLine');
+    el.hidden = !HAS_TOUCH;
+    el.textContent = t(IS_IOS ? 'penLineIos' : 'penLine');
   }
 
   /* ================= 언어 바꾸기 ================= */
@@ -2531,7 +2525,7 @@
     weatherBox.querySelectorAll('.wbtn').forEach(b => { b.querySelector('.wname').textContent = weatherName(WEATHERS.find(w => w.id === b.dataset.id)); });
     colorBox.querySelectorAll('.color').forEach(b => { const p = PALETTE[b.dataset.i]; b.setAttribute('aria-label', L === 'en' ? p.en : p.n + ' 색'); b.querySelector('.cname').textContent = L === 'en' ? p.en : p.n; });
     sizeBox.querySelectorAll('.size b').forEach((b, i) => { b.textContent = t('sizes')[i]; });
-    buildHints(); refreshStoryClear();
+    buildHints(); refreshStoryClear(); renderPenLine();
     $('miniStamp').innerHTML = stampHtml();
     if (!me) { renderProfiles(); return; }
     saveDrawing();
