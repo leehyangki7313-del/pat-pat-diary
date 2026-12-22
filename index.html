@@ -605,10 +605,10 @@
           <button class="tool" id="eraser"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 16l9-9 7 7-6 6H8z"/><path d="M9 11l6 6" /><path d="M8 20h12" stroke-linecap="round"/></svg><span data-i18n="eraser">지우개</span></button>
           <span class="spacer"></span>
           <button class="tool" id="undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/></svg><span data-i18n="undo">되돌리기</span></button>
-          <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">다 지우기</span></button>
+          <button class="tool" id="clearPad"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span data-i18n="clear">그림 지우기</span></button>
         </div>
 
-        <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span><span class="spacer"></span><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">다 지우기</span></button></div>
+        <div class="write-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l4-1 11-11-3-3L5 16z"/></svg><span data-i18n="writeLabel">글로 써 보기</span><span class="spacer"></span><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div>
         <textarea class="lined" id="story" rows="3" data-i18n-ph="storyPh" placeholder="예) 친구랑 놀이터에서 놀아서 신났다."></textarea>
         <button class="helper-toggle" id="helperToggle" aria-expanded="false"></button>
         <div class="helper hidden" id="helper">
@@ -833,7 +833,7 @@
       prevAria:'어제 일기', calAria:'달력 열기', nextAria:'다음 날 일기', weather:'날씨', goToday:'오늘로 돌아가기',
       q1:'오늘 내 마음에 동그라미! <small class="q-note">(여러 개 골라도 돼요)</small>',
       q2:'오늘 이야기를 그려 봐요',
-      padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'다 지우기',
+      padHint:'여기에 손가락으로 그려 보세요', eraser:'지우개', undo:'되돌리기', clear:'그림 지우기', clearStoryBtn:'글 지우기',
       sizes:['얇게','보통','굵게'], writeLabel:'글로 써 보기', penTip:'<b>손으로 써도 돼요!</b> 키보드 위쪽 줄에서 <b>펜 모양 버튼</b>(손글씨)을 누르고 쓰면 글자로 바뀌어요. S펜이 있으면 칸에 바로 써도 돼요.', penTipOk:'알겠어요', startersLabel:'이렇게 시작해 봐요 →',
       storyPh:'예) 친구랑 놀이터에서 놀아서 신났다.',
       q3:'오늘 고마웠던 일 하나',
@@ -878,7 +878,7 @@
       prevAria:'Previous day', calAria:'Open calendar', nextAria:'Next day', weather:'Weather', goToday:'Back to today',
       q1:'Circle how I felt today! <small class="q-note">(You can pick many)</small>',
       q2:'Draw my day',
-      padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear all',
+      padHint:'Draw here with your finger', eraser:'Eraser', undo:'Undo', clear:'Clear drawing', clearStoryBtn:'Clear writing',
       sizes:['Thin','Medium','Thick'], writeLabel:'Write about it', penTip:'<b>You can write by hand!</b> Tap the <b>pen button</b> (handwriting) on the top bar of the keyboard, then write. It turns into letters. With an S Pen, you can write right in the box.', penTipOk:'Got it', startersLabel:'Try starting like this →',
       storyPh:'e.g. I played tag at the park with my friend. It was fun!',
       q3:'One thing I\'m thankful for',
@@ -1254,7 +1254,7 @@
     const b = $('clearStory'); if (!b) return;
     const restore = storyBackup !== null;
     b.classList.toggle('restore', restore);
-    $('clearStoryLbl').textContent = restore ? t('storyRestore') : t('clear');
+    $('clearStoryLbl').textContent = restore ? t('storyRestore') : t('clearStoryBtn');
   }
   function setStory(v){ const ta = $('story'); ta.value = v; autoGrow(ta); update({story: v}); }
   $('clearStory').onclick = () => {
