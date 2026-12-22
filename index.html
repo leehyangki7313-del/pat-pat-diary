@@ -106,7 +106,11 @@
   .q{
     font-size:20px;line-height:1.45;margin:0 0 12px;display:flex;gap:8px;align-items:flex-start;
   }
-  .q .heart{flex:none;width:22px;height:22px;margin-top:3px;color:var(--heart)}
+  /* 소제목 앞 파스텔 네잎클로버 (섹션마다 민트→버터→살구→라벤더) */
+  .q .clover{flex:none;width:24px;height:24px;margin-top:2px;overflow:visible}
+  .clover circle{fill:var(--leaf);stroke:#4A4458;stroke-width:1.3}
+  .clover .mid{fill:#fffdf5;stroke-width:1.1}
+  .clover .stem{fill:none;stroke:#4A4458;stroke-width:1.6;stroke-linecap:round}
   .q em{font-style:normal;color:var(--pink-ink)}
   .q > span{font-weight:700;-webkit-text-stroke:.35px currentColor;paint-order:stroke fill}  /* 하트 뒤 소제목은 굵게 */
   .q-note{font-size:17px;color:#5d5246;font-weight:500;white-space:nowrap;-webkit-text-stroke:0}
@@ -261,7 +265,7 @@
   .sub-box.blue{border-color:#c8d4ee}
   .sub-box.green{border-color:#cfe3c6}
   .q-row{align-items:center}
-  .q-row .heart{margin-top:0}
+  .q-row .clover{margin-top:0}
   .q-spacer{flex:1}
   /* 손글씨(Gaegu)는 글자가 작고 가늘게 보여서 조금 크고 굵게 */
   html.df-hand .lined,html.df-hand .card .txt,html.df-hand .hf-input{font-weight:700}
@@ -666,7 +670,7 @@
 
     <!-- 2. 감정 -->
     <section class="sec">
-      <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#A8DEC4"><path class="stem" d="M12.6 13.2q3.4 3.6 3 9"/><circle cx="12" cy="6.9" r="4.3"/><circle cx="17.1" cy="12" r="4.3"/><circle cx="12" cy="17.1" r="4.3"/><circle cx="6.9" cy="12" r="4.3"/><circle class="mid" cx="12" cy="12" r="1.5"/></svg>
         <span data-i18n="q1">오늘 내 마음에 동그라미 <small class="q-note">(여러 개 골라도 돼요)</small></span></p>
       <div class="chips" id="chips"></div>
       <div class="picked" id="picked"></div>
@@ -674,7 +678,7 @@
 
     <!-- 2. 그림 -->
     <section class="sec">
-      <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem" d="M12.6 13.2q3.4 3.6 3 9"/><circle cx="12" cy="6.9" r="4.3"/><circle cx="17.1" cy="12" r="4.3"/><circle cx="12" cy="17.1" r="4.3"/><circle cx="6.9" cy="12" r="4.3"/><circle class="mid" cx="12" cy="12" r="1.5"/></svg>
         <span data-i18n="q2">오늘 이야기를 그려 봐요</span></p>
       <div class="box">
         <div class="draw-wrap">
@@ -697,7 +701,7 @@
 
     <!-- 3. 글 -->
     <section class="sec">
-      <div class="q q-row"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
+      <div class="q q-row"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#F8C4AE"><path class="stem" d="M12.6 13.2q3.4 3.6 3 9"/><circle cx="12" cy="6.9" r="4.3"/><circle cx="17.1" cy="12" r="4.3"/><circle cx="12" cy="17.1" r="4.3"/><circle cx="6.9" cy="12" r="4.3"/><circle class="mid" cx="12" cy="12" r="1.5"/></svg>
         <span data-i18n="qMoment">기억하고 싶은 순간</span><span class="q-spacer"></span><button class="font-btn" id="fontBtn" aria-expanded="false" aria-controls="fontPop"></button><button class="tool story-clear" id="clearStory"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg><span id="clearStoryLbl">글 지우기</span></button></div>
       <div class="font-pop hidden" id="fontPop" role="group"></div>
       <div class="box">
@@ -710,14 +714,14 @@
 
     <!-- 4. 감사 -->
     <section class="sec">
-      <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#D4CAF4"><path class="stem" d="M12.6 13.2q3.4 3.6 3 9"/><circle cx="12" cy="6.9" r="4.3"/><circle cx="17.1" cy="12" r="4.3"/><circle cx="12" cy="17.1" r="4.3"/><circle cx="6.9" cy="12" r="4.3"/><circle class="mid" cx="12" cy="12" r="1.5"/></svg>
         <span data-i18n="q3">오늘 감사한 일</span></p>
       <div class="sub-box"><textarea class="lined one" id="thanks" rows="1" data-i18n-ph="thanksPh" placeholder="예) 엄마가 맛있는 간식을 만들어 주셔서 고마웠다."></textarea></div>
     </section>
 
     <!-- 5. 따뜻한 말 -->
     <section class="sec">
-      <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#A8DEC4"><path class="stem" d="M12.6 13.2q3.4 3.6 3 9"/><circle cx="12" cy="6.9" r="4.3"/><circle cx="17.1" cy="12" r="4.3"/><circle cx="12" cy="17.1" r="4.3"/><circle cx="6.9" cy="12" r="4.3"/><circle class="mid" cx="12" cy="12" r="1.5"/></svg>
         <span data-i18n="q5">수고한 나를 토닥토닥</span></p>
       <div class="kind-hints" id="hints"></div>
       <div class="sub-box blue"><textarea class="lined one" id="kind" rows="1" data-i18n-ph="kindPh" placeholder="예) 속상했지만 끝까지 참은 내가 멋져!"></textarea></div>
@@ -725,7 +729,7 @@
 
     <!-- 6. 내일 -->
     <section class="sec">
-      <p class="q"><svg class="heart" viewBox="0 0 24 24"><path fill="currentColor" d="M12 21C5 16 2 12 2 8.5 2 5.5 4.4 3 7.3 3c2 0 3.6 1 4.7 2.7C13.1 4 14.7 3 16.7 3 19.6 3 22 5.5 22 8.5 22 12 19 16 12 21z"/></svg>
+      <p class="q"><svg class="clover" viewBox="0 0 24 24" aria-hidden="true" style="--leaf:#FFE28A"><path class="stem" d="M12.6 13.2q3.4 3.6 3 9"/><circle cx="12" cy="6.9" r="4.3"/><circle cx="17.1" cy="12" r="4.3"/><circle cx="12" cy="17.1" r="4.3"/><circle cx="6.9" cy="12" r="4.3"/><circle class="mid" cx="12" cy="12" r="1.5"/></svg>
         <span data-i18n="q6">내일 해 보고 싶은 일 <small class="q-note">(선택)</small></span></p>
       <div class="sub-box green"><textarea class="lined one" id="tomorrow" rows="1" data-i18n-ph="tomorrowPh" placeholder="예) 줄넘기 10번 연속으로 넘기"></textarea></div>
     </section>
