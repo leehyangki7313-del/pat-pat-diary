@@ -97,7 +97,8 @@
   }
   .q .heart{flex:none;width:22px;height:22px;margin-top:3px;color:var(--heart)}
   .q em{font-style:normal;color:var(--pink-ink)}
-  .q-note{font-size:17px;color:#5d5246;font-weight:500;white-space:nowrap}
+  .q > span{font-weight:700;-webkit-text-stroke:.35px currentColor;paint-order:stroke fill}  /* 하트 뒤 소제목은 굵게 */
+  .q-note{font-size:17px;color:#5d5246;font-weight:500;white-space:nowrap;-webkit-text-stroke:0}
   .q b{font-weight:normal;color:var(--blue-ink)}
   .num{
     flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;
