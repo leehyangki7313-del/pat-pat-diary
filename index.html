@@ -574,7 +574,7 @@
     .pw.on{outline:0.5mm solid #e2474b;outline-offset:-0.2mm}
     .pw.on svg{opacity:1;filter:none}
     .pp-mood{display:flex;align-items:center;gap:3mm}
-    .pp-mood b,.pp-small b{flex:none;font-size:10pt;font-weight:600;color:#5a5f86}
+    .pp-mood b,.pp-main > b,.pp-small b{flex:none;font-size:10pt;font-weight:600;color:#5a5f86}
     .pp-chips{display:flex;flex-wrap:wrap;gap:1.5mm}
     .pchip{font-size:10.5pt;font-weight:600;padding:1mm 2.6mm;border-radius:2.5mm}
     .pp-none{font-size:10pt;color:#a99c8d}
@@ -2424,7 +2424,7 @@
       ${pageHead(k, e, true)}
       <div class="pp-mood"><b>${dayize(t('ppMood'), k)}</b><div class="pp-chips">${chips}</div></div>
       ${e.mode === 'text' ? '' : `<div class="pp-draw">${e.drawing ? `<img src="${e.drawing}" alt="">` : ''}</div>`}
-      <div class="pp-box pp-main"><div class="pp-lines"></div><div class="pp-next" hidden>${t('ppNext')}</div></div>
+      <div class="pp-box pp-main"><b>${dayize(t('ppMoment'), k)}</b><div class="pp-lines"></div><div class="pp-next" hidden>${t('ppNext')}</div></div>
       ${(two => two.length ? `<div class="pp-two">${two.map(smallHtml).join('')}</div>` : '')(smalls)}
       <div class="pp-foot">
         <div class="pp-quote"><span>✦ ${t('pp4')} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
