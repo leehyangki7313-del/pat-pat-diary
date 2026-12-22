@@ -678,8 +678,8 @@
     {bg:'#e0e7f0', fg:'#435a74', on:'#7088a6', ring:'#2f4560', list:['미안했다','후회했다','심심했다','지루했다','지쳤다','졸렸다']},
   ];
   const EMOTIONS = EMOTION_GROUPS.flatMap(g => g.list);
-  // 처음엔 대표 감정 12개만, '더 보기'로 전부
-  const MAIN_EMOTIONS = ['기뻤다','행복했다','신났다','재미있다','뿌듯했다','고마웠다','편안했다','슬펐다','속상했다','화났다','무서웠다','미안했다'];
+  // 처음엔 대표 감정 12개만 (따뜻한 마음 6 + 차분·속상한 마음 6 → 넓은 화면에서 분홍 한 줄, 파랑 한 줄), '더 보기'로 전부
+  const MAIN_EMOTIONS = ['기뻤다','신났다','재미있다','뿌듯했다','고마웠다','편안했다','슬펐다','속상했다','화났다','무서웠다','걱정됐다','미안했다'];
   const emoGroup = n => EMOTION_GROUPS.find(g => g.list.includes(n)) || EMOTION_GROUPS[0];
   const RING_COLORS = ['#e2474b','#ee8b2f','#3f8fd6','#4caf6d','#9b5fd0'];
 
