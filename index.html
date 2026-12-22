@@ -3,15 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#fdf6ec">
-<title>마음 그림일기</title>
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="마음 그림일기">
+<meta name="theme-color" content="#faf3e9">
+<link rel="icon" type="image/png" sizes="64x64" href="/icons/favicon-64.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon-180.png">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="토닥토닥 마음일기">
+<title>토닥토닥 마음일기</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Poor+Story&display=swap" rel="stylesheet">
@@ -24,7 +21,7 @@
   @font-face{font-family:'Cafe24Ssurround';src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2105_2@1.0/Cafe24Ssurround.woff') format('woff');font-weight:normal;font-display:swap}
   :root{
     --paper:#fffdf8;
-    --desk:#f6ecdf;
+    --desk:#faf3e9;
     --ink:#4a4038;
     --ink-soft:#655a4f;
     --line:#dfe6f3;
@@ -49,9 +46,14 @@
     font-family:var(--body);letter-spacing:-.01em;line-height:1.5;word-break:keep-all;
     color:var(--ink);
     background:
-      radial-gradient(circle at 12% 8%, #fde3e3 0 120px, transparent 121px),
-      radial-gradient(circle at 92% 30%, #e1ebfb 0 150px, transparent 151px),
-      radial-gradient(circle at 5% 85%, #e6f4e1 0 130px, transparent 131px),
+      /* 앱 아이콘처럼: 크림 바탕에 분홍·하늘·살구빛이 흐릿하게 번짐 */
+      radial-gradient(circle at 14% 12%, rgba(248,207,200,.75) 0, rgba(248,207,200,0) 220px),
+      radial-gradient(circle at 88% 22%, rgba(205,224,236,.85) 0, rgba(205,224,236,0) 240px),
+      radial-gradient(circle at 92% 78%, rgba(246,214,182,.7) 0, rgba(246,214,182,0) 230px),
+      radial-gradient(circle at 8% 82%, rgba(214,230,238,.8) 0, rgba(214,230,238,0) 200px),
+      radial-gradient(circle at 50% 100%, rgba(249,222,206,.55) 0, rgba(249,222,206,0) 260px),
+      radial-gradient(circle at 4% 48%, rgba(205,222,240,.9) 0 14px, rgba(205,222,240,0) 22px),
+      radial-gradient(circle at 96% 52%, rgba(244,214,184,.9) 0 10px, rgba(244,214,184,0) 17px),
       var(--desk);
     background-attachment:fixed;
     min-height:100vh;
@@ -81,6 +83,7 @@
   .brand{font-size:clamp(19px,5.4vw,26px);flex:1;min-width:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
   .brand span{overflow:hidden;text-overflow:ellipsis}
   .brand svg{width:34px;height:34px;flex:none}
+  .brand-icon{width:40px;height:40px;flex:none;border-radius:11px;box-shadow:0 1px 3px rgba(120,90,60,.18)}
   .tab-btn{
     border:0;background:#fff;border-radius:999px;padding:12px 18px;font-size:18px;
     box-shadow:0 3px 0 #e6d6c3;min-height:50px;
@@ -165,6 +168,8 @@
     .chips{gap:9px 5px}
     .chips .chip{font-size:15px;letter-spacing:-.04em;padding:7px 3px;min-height:52px;border-radius:11px;line-height:1.15}
     .chips .chip .m-br{display:inline}
+    html[lang=en] .chips .chip{padding-left:1px;padding-right:1px;letter-spacing:-.06em}   /* 영어 긴 단어(thankful)도 크게 */
+    .chips .chip.on{font-weight:600}   /* 골라도 글자 굵기가 같아야 크기가 줄지 않음 (동그라미·색으로 표시) */
     .chips .chip .ring{left:-2px;top:-4px;width:calc(100% + 4px);height:calc(100% + 8px)}   /* 칸 사이가 좁아 동그라미를 칩 안쪽으로 */
     .chips .chip .ring path{stroke-width:3.5}
   }
@@ -448,7 +453,7 @@
     .brand{font-size:clamp(15px,4.1vw,26px)}
     .who-btn{max-width:30vw;font-size:15px;padding:6px 10px 6px 6px;min-height:44px}
     .who-btn i{width:30px;height:30px;font-size:15px}
-    .brand{gap:5px}.brand svg{width:26px;height:26px}
+    .brand{gap:5px}.brand svg{width:26px;height:26px}.brand-icon{width:30px;height:30px;border-radius:8px}
     .topbar{gap:6px}
     .mini-stamp{transform:rotate(-14deg) scale(.32);top:-20px;right:4px}
     .tab-btn{padding:10px 14px;font-size:16px;min-height:46px}
@@ -570,8 +575,8 @@
 
 <header class="topbar">
   <div class="brand">
-    <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="6" y="4" width="28" height="33" rx="5" fill="#f8d9df"/><rect x="6" y="4" width="7" height="33" rx="3" fill="#ee8b6f"/><path d="M23 25c-5-3-7-6-5-8.5 1.5-1.8 4-1.2 5 .7 1-1.9 3.5-2.5 5-.7 2 2.5 0 5.5-5 8.5z" fill="#e2474b"/></svg>
-    <span data-i18n="title">마음 그림일기</span>
+    <img class="brand-icon" src="/icons/icon-192.png" alt="" aria-hidden="true">
+    <span data-i18n="title">토닥토닥 마음일기</span>
   </div>
   <button class="lang-btn" id="langBtn">English</button>
   <button class="who-btn" id="whoBtn" data-i18n-aria="whoAria" aria-label="아이 바꾸기"><i id="whoDot"></i><span id="whoName"></span></button>
@@ -1057,7 +1062,7 @@
 
   const I18N = {
     ko: {
-      title:'마음 그림일기', whoAria:'아이 바꾸기', tabWrite:'일기 쓰기', tabAlbum:'지난 일기', langBtn:'English',
+      title:'토닥토닥 마음일기', whoAria:'아이 바꾸기', tabWrite:'일기 쓰기', tabAlbum:'지난 일기', langBtn:'English',
       pTitle:'누가 일기를 쓸까요?', pSub:'내 이름을 눌러서 시작해요', pAdd:'+ 새 친구 추가하기',
       prevAria:'어제 일기', calAria:'달력 열기', nextAria:'다음 날 일기', weather:'날씨', goToday:'오늘로 돌아가기',
       q1:'오늘 내 마음에 동그라미! <small class="q-note">(여러 개 골라도 돼요)</small>',
@@ -1116,7 +1121,7 @@
       deleteDay:'오늘 일기 지우기', deleteDayQ:'오늘 일기를 지울까요?', deleteDayText:'그림, 글, 고른 마음이 모두 지워지고 되살릴 수 없어요.', deleteDayOk:'지우기', dayDeleted:'일기를 지웠어요.',
     },
     en: {
-      title:'My Feelings Diary', whoAria:'Change child', tabWrite:'Write', tabAlbum:'My Diaries', langBtn:'한국어',
+      title:'Pat Pat Diary', whoAria:'Change child', tabWrite:'Write', tabAlbum:'My Diaries', langBtn:'한국어',
       pTitle:'Who is writing today?', pSub:'Tap your name to start', pAdd:'+ Add a new friend',
       prevAria:'Previous day', calAria:'Open calendar', nextAria:'Next day', weather:'Weather', goToday:'Back to today',
       q1:'Circle how I felt today! <small class="q-note">(You can pick many)</small>',
@@ -1474,30 +1479,40 @@
     const r = canvas.getBoundingClientRect();
     return { x:(ev.clientX - r.left) * W / r.width, y:(ev.clientY - r.top) * H / r.height };
   }
-  // 크레파스 느낌: 기본 선 + 결이 보이는 작은 점들
-  function stroke(a, b){
+  // 크레파스 느낌: 매끈한 곡선 + 선 안쪽에만 결이 보이는 작은 점들
+  // a→b 구간을 c(조절점)를 따라 둥글게 그림. 한 획 안에서 겹쳐 그려져도 진하기가 얼룩지지 않도록 불투명하게 그림
+  function stroke(a, b, c){
     const w = SIZES[size].w * (erasing ? 2.2 : 1);
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.strokeStyle = erasing ? '#fff' : color;
-    ctx.globalAlpha = erasing ? 1 : 0.88;
+    ctx.globalAlpha = 1;
     ctx.lineWidth = w;
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-    if (erasing) { ctx.globalAlpha = 1; return; }
+    ctx.beginPath(); ctx.moveTo(a.x, a.y);
+    if (c) ctx.quadraticCurveTo(c.x, c.y, b.x, b.y); else ctx.lineTo(b.x, b.y);
+    ctx.stroke();
+    if (erasing) return;
     const dist = Math.hypot(b.x-a.x, b.y-a.y);
-    const n = Math.ceil(dist / 2) * (size + 1);
-    ctx.fillStyle = color;
-    for (let i = 0; i < n; i++){
-      const t = Math.random();
-      ctx.globalAlpha = 0.25 + Math.random()*0.35;
-      ctx.fillRect(a.x + (b.x-a.x)*t + (Math.random()-.5)*w*1.1, a.y + (b.y-a.y)*t + (Math.random()-.5)*w*1.1, 1.6, 1.6);
-    }
-    ctx.fillStyle = '#fff'; // 종이 결처럼 군데군데 하얀 틈
-    for (let i = 0; i < n/3; i++){
-      const t = Math.random();
-      ctx.globalAlpha = 0.35;
-      ctx.fillRect(a.x + (b.x-a.x)*t + (Math.random()-.5)*w*.6, a.y + (b.y-a.y)*t + (Math.random()-.5)*w*.6, 1.3, 1.3);
+    const n = Math.ceil(dist / 3) * (size + 1);
+    const at = t => c
+      ? { x:(1-t)*(1-t)*a.x + 2*(1-t)*t*c.x + t*t*b.x, y:(1-t)*(1-t)*a.y + 2*(1-t)*t*c.y + t*t*b.y }
+      : { x:a.x + (b.x-a.x)*t, y:a.y + (b.y-a.y)*t };
+    ctx.fillStyle = '#fff'; // 종이 결처럼 선 안쪽에 군데군데 옅은 틈 (가장자리는 매끈하게 둠)
+    for (let i = 0; i < n/2; i++){
+      const q = at(Math.random());
+      ctx.globalAlpha = 0.18;
+      ctx.fillRect(q.x + (Math.random()-.5)*w*.55, q.y + (Math.random()-.5)*w*.55, 1.3, 1.3);
     }
     ctx.globalAlpha = 1;
+  }
+  // 손가락 떨림을 살짝 걸러 내고, 점과 점 사이를 곡선으로 이음
+  let sm = null, mid = null;
+  function addPoint(p){
+    const k = 0.55;
+    const ns = { x: sm.x + (p.x - sm.x)*k, y: sm.y + (p.y - sm.y)*k };
+    if (Math.hypot(ns.x - sm.x, ns.y - sm.y) < 0.8) return;
+    const nm = { x:(sm.x + ns.x)/2, y:(sm.y + ns.y)/2 };
+    stroke(mid, nm, sm);
+    sm = ns; mid = nm; last = p;
   }
   canvas.addEventListener('pointerdown', ev => {
     ev.preventDefault();
@@ -1506,7 +1521,7 @@
     history.push(ctx.getImageData(0,0,W,H));
     if (history.length > 20) history.shift();
     refreshUndo();
-    drawing = true; last = pos(ev);
+    drawing = true; last = pos(ev); sm = {...last}; mid = {...last};
     stroke(last, {x:last.x+0.1, y:last.y+0.1});
     $('padHint').classList.add('hidden');
   });
@@ -1515,10 +1530,10 @@
     ev.preventDefault();
     let evs = ev.getCoalescedEvents ? ev.getCoalescedEvents() : [];
     if (!evs.length) evs = [ev];
-    for (const e of evs){ const p = pos(e); stroke(last, p); last = p; }
+    for (const e of evs) addPoint(pos(e));
     dirty = true;
   });
-  const endStroke = () => { if (!drawing) return; drawing = false; dirty = true; saveDrawing(); };
+  const endStroke = () => { if (!drawing) return; drawing = false; if (mid && last) stroke(mid, last, sm); dirty = true; saveDrawing(); };
   canvas.addEventListener('pointerup', endStroke);
   canvas.addEventListener('pointercancel', endStroke);
   canvas.addEventListener('lostpointercapture', endStroke);

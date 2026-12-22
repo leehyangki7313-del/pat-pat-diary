@@ -1,17 +1,14 @@
 {
-  "name": "마음 그림일기",
-  "short_name": "마음 그림일기",
-  "description": "그림과 글로 오늘 내 마음을 남기는 어린이 그림일기",
-  "lang": "ko",
+  "name": "토닥토닥 마음일기",
+  "short_name": "토닥토닥 마음일기",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "orientation": "any",
-  "background_color": "#f6ecdf",
-  "theme_color": "#fdf6ec",
+  "background_color": "#faf3e9",
+  "theme_color": "#faf3e9",
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ]
 }
