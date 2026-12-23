@@ -2,8 +2,9 @@
    - 화면(index.html): 인터넷이 되면 늘 새것, 안 되거나 3초 넘게 느리면 저장해 둔 것 → 새로 배포하면 다음에 열 때 바로 적용
    - 열려 있는 화면을 강제로 새로고침하지 않으므로 쓰던 글은 그대로
    - 일기(IndexedDB, localStorage)는 건드리지 않음 */
-const CORE = 'maeum-core-v2', FONTS = 'maeum-fonts-v1';   // FONTS 이름은 index.html의 FONT_CACHE와 같아야 함
-const CORE_FILES = ['/', '/manifest.webmanifest', '/icons/favicon-64.png?v=2', '/icons/apple-touch-icon-180.png?v=2', '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2', '/icons/icon-maskable-512.png?v=2'];
+const CORE = 'maeum-core-v3', FONTS = 'maeum-fonts-v1';   // FONTS 이름은 index.html의 FONT_CACHE와 같아야 함
+const CORE_FILES = ['/', '/manifest.webmanifest', '/icons/favicon-64.png?v=2', '/icons/apple-touch-icon-180.png?v=2', '/icons/icon-192.png?v=2', '/icons/icon-512.png?v=2', '/icons/icon-maskable-512.png?v=2',
+  ...['sun','cloud','wind','rain','snow','rainbow'].map(n => `/weather/${n}.webp`)];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdn.jsdelivr.net'];
 
 self.addEventListener('install', ev => {
