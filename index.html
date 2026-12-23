@@ -1230,11 +1230,11 @@
       albumSummary:(k, d, n) => `지금까지 ${k}일 일기를 썼어요. 칭찬 도장 ${d}개!` + (n ? ` 지금 ${n}일 연속이에요.` : ''),
       oftenFelt:'자주 고른 마음', times:(f, c) => `${f} ${c}번`,
       empty:'아직 쓴 일기가 없어요.<br>오늘의 마음부터 골라 볼까요?',
-      cardStory:'기억하고 싶은 순간', cardThanks:'감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나를 칭찬해요, 토닥토닥', drawingAlt:'그림',
+      cardStory:'오늘 기억하고 싶은 순간', cardThanks:'감사한 일', cardTrace:'좋은 말 따라 쓰기', cardKind:'나를 칭찬해요, 토닥토닥', drawingAlt:'그림',
       toPrint:'인쇄할 일기 ✓', tapPick:'눌러서 고르기', openEdit:'열어서 고치기 →', selCount:n => `${n}장 골랐어요`,
       pickDates:'날짜를 골라 주세요', noneInRange:'그 기간에는 일기가 없어요', nothingYet:'아직 쓴 내용이 없어요',
       ppWho:name => `${name}의 일기`, pvTitle:n => `A4 미리보기 · ${n}장`,
-      pp4:'오늘의 긍정확언', ppMoment:'오늘의 기억', ppThanks:'감사한 일', ppKind:'나를 칭찬해요, 토닥토닥',   // 감사·칭찬 칸 이름은 지난 일기 카드(cardThanks·cardKind)와 같게
+      pp4:'오늘의 긍정확언', pp4Past:'오늘날의 긍정확언', ppMoment:'오늘 기억하고 싶은 순간', ppThanks:'감사한 일', ppKind:'나를 칭찬해요, 토닥토닥',   // 칸 이름은 지난 일기 카드(cardStory·cardThanks·cardKind)와 같게
       ppCont:'이어서', ppNext:'다음 장에 이어져요 →', ppPage:(a, b) => `${a}/${b}쪽`,
       saveFail:'저장하지 못했어요. 잠시 뒤 다시 해 볼게요.', saveFailToast:'일기를 저장하지 못했어요!',
       storeFail:'이 브라우저에서는 일기를 저장할 수 없어요. 다른 브라우저로 열어 주세요.', loadFail:'일기를 불러오지 못했어요. 다시 눌러 주세요.',
@@ -1294,11 +1294,11 @@
       albumSummary:(k, d, n) => `You wrote ${k} diar${k === 1 ? 'y' : 'ies'} and got ${d} stamp${d === 1 ? '' : 's'}!` + (n ? ` ${n} days in a row now.` : ''),
       oftenFelt:'Feelings I picked most', times:(f, c) => `${f} ×${c}`,
       empty:"No diaries yet.<br>Let's start by picking today's feelings!",
-      cardStory:'A moment to remember', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'A gentle pat for myself', drawingAlt:'drawing',
+      cardStory:'A moment I want to remember', cardThanks:'Thankful for', cardTrace:'Good words I copied', cardKind:'A gentle pat for myself', drawingAlt:'drawing',
       toPrint:'Will print ✓', tapPick:'Tap to pick', openEdit:'Open and edit →', selCount:n => `${n} picked`,
       pickDates:'Please pick the dates', noneInRange:'No diaries on those days', nothingYet:'Nothing written yet',
       ppWho:name => `${name}'s diary`, pvTitle:n => `A4 preview · ${n} page${n === 1 ? '' : 's'}`,
-      pp4:"Today's affirmation", ppMoment:'Today\'s memory', ppThanks:'Thankful for', ppKind:'A gentle pat for myself',
+      pp4:"Today's affirmation", pp4Past:"That day's affirmation", ppMoment:'A moment I want to remember', ppThanks:'Thankful for', ppKind:'A gentle pat for myself',
       ppCont:'continued', ppNext:'Continued on the next page →', ppPage:(a, b) => `Page ${a}/${b}`,
       saveFail:"Couldn't save. I'll try again soon.", saveFailToast:"Couldn't save your diary!",
       storeFail:"This browser can't save diaries. Please open it in another browser.", loadFail:"Couldn't open the diary. Please tap again.",
@@ -2842,7 +2842,7 @@
       <div class="pp-box pp-main"><b>${dayize(t('ppMoment'), k)}</b><div class="pp-lines"></div><div class="pp-next" hidden>${t('ppNext')}</div></div>
       ${(two => two.length ? `<div class="pp-two">${two.map(smallHtml).join('')}</div>` : '')(smalls)}
       <div class="pp-foot">
-        <div class="pp-quote"><span>✦ ${dayize(t('pp4'), k)} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
+        <div class="pp-quote"><span>✦ ${t(isPastDay(k) ? 'pp4Past' : 'pp4')} ✦</span><b>${escapeHtml(dayize(quoteFor(k), k))}</b></div>
         ${e.done ? `<div class="p-stamp">${stampHtml()}</div>` : ''}
       </div>
     </section>`;
